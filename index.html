@@ -1,0 +1,1102 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شرح قاعدة Have got و Has got | تعلم الإنجليزية بذكاء</title>
+  <!-- خط تجوال العربي وخط Inter الإنجليزي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Tajawal', 'sans-serif'],
+            english: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1e3a5f',
+              900: '#0f2342',
+            },
+            teal: {
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f4f7fa;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    .en-text {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    /* تأثير النبض أثناء نطق الجملة */
+    @keyframes speakPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45);
+        border-color: #0d9488;
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(13, 148, 136, 0);
+        border-color: #14b8a6;
+      }
+    }
+    .speaking-active {
+      animation: speakPulse 1.3s infinite;
+      background-color: #f0fdfa !important;
+      border-color: #0d9488 !important;
+    }
+    /* حركة ظهور سلسة */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- الشريط العلوي (Header) -->
+  <header class="bg-gradient-to-l from-navy-900 via-navy-800 to-teal-700 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-white/15 backdrop-blur-sm p-2.5 rounded-xl border border-white/20">
+          <svg class="w-7 h-7 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+            قواعد الإنجليزية: <span class="en-text text-teal-300 font-bold">Have got / Has got</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-200">التعبير عن الملكية والامتلاك مع النطق الصوتي والاختبار التفاعلي</p>
+        </div>
+      </div>
+
+      <!-- أداة التحكم بسرعة النطق -->
+      <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-white/15">
+        <span class="text-xs sm:text-sm text-teal-100 font-medium flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          سرعة النطق:
+        </span>
+        <button id="speedNormalBtn" onclick="setSpeechRate(0.95)" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-teal-500 text-white transition cursor-pointer">
+          عادي
+        </button>
+        <button id="speedSlowBtn" onclick="setSpeechRate(0.62)" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-transparent text-slate-200 hover:bg-white/10 transition cursor-pointer">
+          بطيء 🐢
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط التنقل بين الأقسام -->
+    <nav class="bg-navy-900/60 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 flex gap-2 sm:gap-4 overflow-x-auto py-2">
+        <button onclick="switchTab('lesson')" id="tab-lesson" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm sm:text-base bg-white text-navy-900 shadow-sm transition whitespace-nowrap cursor-pointer">
+          <span>📘</span> شرح القاعدة
+        </button>
+        <button onclick="switchTab('examples')" id="tab-examples" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm sm:text-base text-slate-200 hover:bg-white/10 transition whitespace-nowrap cursor-pointer">
+          <span>🎧</span> أمثلة تفاعلية (نطق وترجمة)
+        </button>
+        <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm sm:text-base text-slate-200 hover:bg-white/10 transition whitespace-nowrap cursor-pointer">
+          <span>🎯</span> اختبار تفاعلي (12 سؤالاً)
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- تنبيه دعم الصوت (يظهر فقط إذا كان المتصفح لا يدعم Web Speech API) -->
+  <div id="speechWarning" class="hidden max-w-6xl mx-auto mt-4 px-4">
+    <div class="bg-amber-50 border border-amber-300 text-amber-800 px-4 py-3 rounded-xl text-sm flex items-center gap-2">
+      <span>⚠️</span>
+      <span>متصفحك الحالي لا يدعم ميزة النطق الصوتي التلقائي، ولكن يمكنك الاستفادة من الشرح والترجمة والاختبار بشكل كامل.</span>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== القسم الأول: شرح القاعدة ==================== -->
+    <section id="section-lesson" class="fade-in space-y-6">
+      <!-- بطاقة المقدمة -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+          <div>
+            <span class="inline-block bg-teal-50 text-teal-700 text-xs font-bold px-3 py-1 rounded-full mb-2">الاستخدام الأساسي</span>
+            <h2 class="text-2xl font-extrabold text-navy-900">متى نستخدم <span class="en-text text-teal-600">have got</span> و <span class="en-text text-navy-800">has got</span>؟</h2>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-center">
+            <span class="text-xs text-slate-500 block mb-1">التركيب العام للجملة</span>
+            <p class="en-text font-bold text-sm sm:text-base text-navy-900">
+              Subject + <span class="text-teal-600">have got</span> / <span class="text-blue-700">has got</span> + Object
+            </p>
+          </div>
+        </div>
+        <p class="text-slate-600 leading-relaxed text-base sm:text-lg">
+          نستخدم <strong class="en-text text-teal-700">have got</strong> و <strong class="en-text text-blue-800">has got</strong> للتعبير عن <strong>الملكية أو الامتلاك</strong> (مثل امتلاك الأشياء)، أو لوصف <strong>العلاقات العائلية</strong> والسمات الشكلية في الزمن الحاضر. ويعتمد الاختيار بينهما على <strong>الفاعل (Subject)</strong> في بداية الجملة.
+        </p>
+      </div>
+
+      <!-- بطاقتا المقارنة البصرية: HAVE GOT vs HAS GOT -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- بطاقة HAVE GOT -->
+        <div class="bg-white rounded-2xl shadow-sm border-2 border-teal-500/30 overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-l from-teal-600 to-teal-500 text-white p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="en-text text-2xl sm:text-3xl font-extrabold tracking-wide">HAVE GOT</h3>
+              <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">المتكلم، المخاطب، والجمع</span>
+            </div>
+            <p class="text-teal-50 text-sm mt-1">تُستخدم مع ضمائر الجمع والمتكلم والمخاطب والأسماء الجمع</p>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-5 flex-1">
+            <!-- الضمائر القابلة للنطق -->
+            <div>
+              <h4 class="text-sm font-bold text-slate-500 mb-2.5 flex items-center gap-1.5">
+                <span>🔊</span> اضغط على الضمير لسماع نطقه مع <span class="en-text text-teal-700">have got</span>:
+              </h4>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="speakPhrase('I have got', this)" class="p-3 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50/70 hover:bg-teal-50/50 transition text-right flex items-center justify-between group cursor-pointer">
+                  <div>
+                    <span class="en-text font-extrabold text-lg text-navy-900 block">I</span>
+                    <span class="text-xs text-slate-500">أنا (المتكلم)</span>
+                  </div>
+                  <span class="text-teal-600 opacity-75 group-hover:opacity-100 text-lg">🔊</span>
+                </button>
+
+                <button onclick="speakPhrase('You have got', this)" class="p-3 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50/70 hover:bg-teal-50/50 transition text-right flex items-center justify-between group cursor-pointer">
+                  <div>
+                    <span class="en-text font-extrabold text-lg text-navy-900 block">You</span>
+                    <span class="text-xs text-slate-500">أنتَ / أنتِ / أنتم</span>
+                  </div>
+                  <span class="text-teal-600 opacity-75 group-hover:opacity-100 text-lg">🔊</span>
+                </button>
+
+                <button onclick="speakPhrase('We have got', this)" class="p-3 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50/70 hover:bg-teal-50/50 transition text-right flex items-center justify-between group cursor-pointer">
+                  <div>
+                    <span class="en-text font-extrabold text-lg text-navy-900 block">We</span>
+                    <span class="text-xs text-slate-500">نحن</span>
+                  </div>
+                  <span class="text-teal-600 opacity-75 group-hover:opacity-100 text-lg">🔊</span>
+                </button>
+
+                <button onclick="speakPhrase('They have got', this)" class="p-3 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50/70 hover:bg-teal-50/50 transition text-right flex items-center justify-between group cursor-pointer">
+                  <div>
+                    <span class="en-text font-extrabold text-lg text-navy-900 block">They</span>
+                    <span class="text-xs text-slate-500">هم / هنّ / الجمع</span>
+                  </div>
+                  <span class="text-teal-600 opacity-75 group-hover:opacity-100 text-lg">🔊</span>
+                </button>
+              </div>
+              <p class="text-xs text-slate-500 mt-2 bg-teal-50/70 text-teal-800 px-3 py-2 rounded-lg">
+                💡 <strong>ملاحظة:</strong> تُستخدم أيضاً مع الأسماء الجمع مثل: <span class="en-text font-semibold">The students</span> (الطلاب) أو <span class="en-text font-semibold">Ali and Sara</span>.
+              </p>
+            </div>
+
+            <!-- الاختصارات -->
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+              <h4 class="text-xs font-bold text-slate-500 uppercase mb-2">الاختصارات الشائعة (Contractions) - اضغط للاستماع</h4>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="speakPhrase('I\'ve got', this)" class="en-text px-3 py-1.5 bg-white border border-slate-200 hover:border-teal-500 rounded-lg text-sm font-bold text-teal-700 shadow-2xs cursor-pointer">I've got 🔊</button>
+                <button onclick="speakPhrase('You\'ve got', this)" class="en-text px-3 py-1.5 bg-white border border-slate-200 hover:border-teal-500 rounded-lg text-sm font-bold text-teal-700 shadow-2xs cursor-pointer">You've got 🔊</button>
+                <button onclick="speakPhrase('We\'ve got', this)" class="en-text px-3 py-1.5 bg-white border border-slate-200 hover:border-teal-500 rounded-lg text-sm font-bold text-teal-700 shadow-2xs cursor-pointer">We've got 🔊</button>
+                <button onclick="speakPhrase('They\'ve got', this)" class="en-text px-3 py-1.5 bg-white border border-slate-200 hover:border-teal-500 rounded-lg text-sm font-bold text-teal-700 shadow-2xs cursor-pointer">They've got 🔊</button>
+              </div>
+            </div>
+
+            <!-- النفي والسؤال -->
+            <div class="space-y-2.5 pt-1">
+              <div onclick="speakPhrase('I haven\'t got a car.', this)" class="p-3 rounded-xl bg-rose-50/70 border border-rose-200/70 hover:border-rose-400 cursor-pointer transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-rose-700">النفي (Negative): <span class="en-text">have not got / haven't got</span></span>
+                  <span class="text-sm">🔊</span>
+                </div>
+                <p class="en-text font-bold text-slate-800 text-sm mt-1">I haven't got a car.</p>
+                <p class="text-xs text-slate-600 mt-0.5">ليس لديّ سيارة.</p>
+              </div>
+
+              <div onclick="speakPhrase('Have you got a pen?', this)" class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 hover:border-amber-400 cursor-pointer transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-amber-800">السؤال (Question): <span class="en-text">Have + Subject + got...?</span></span>
+                  <span class="text-sm">🔊</span>
+                </div>
+                <p class="en-text font-bold text-slate-800 text-sm mt-1">Have you got a pen?</p>
+                <p class="text-xs text-slate-600 mt-0.5">هل لديك قلم؟</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقة HAS GOT -->
+        <div class="bg-white rounded-2xl shadow-sm border-2 border-navy-800/25 overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-l from-navy-900 to-navy-800 text-white p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="en-text text-2xl sm:text-3xl font-extrabold tracking-wide">HAS GOT</h3>
+              <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">المفرد الغائب</span>
+            </div>
+            <p class="text-slate-200 text-sm mt-1">تُستخدم مع ضمائر المفرد الغائب والأسماء المفردة</p>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-5 flex-1">
+            <!-- الضمائر القابلة للنطق -->
+            <div>
+              <h4 class="text-sm font-bold text-slate-500 mb-2.5 flex items-center gap-1.5">
+                <span>🔊</span> اضغط على الضمير لسماع نطقه مع <span class="en-text text-navy-800">has got</span>:
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button onclick="speakPhrase('He has got', this)" class="p-3 rounded-xl border border-slate-200 hover:border-navy-800 bg-slate-50/70 hover:bg-blue-50/50 transition text-right flex items-center justify-between group cursor-pointer">
+                  <div>
+                    <span class="en-text font-extrabold text-lg text-navy-900 block">He</span>
+                    <span class="text-xs text-slate-500">هو (للمذكر)</span>
+                  </div>
+                  <span class="text-navy-800 opacity-75 group-hover:opacity-100 text-lg">🔊</span>
+                </button>
+
+                <button onclick="speakPhrase('She has got', this)" class="p-3 rounded-xl border border-slate-200 hover:border-navy-800 bg-slate-50/70 hover:bg-blue-50/50 transition text-right flex items-center justify-between group cursor-pointer">
+                  <div>
+                    <span class="en-text font-extrabold text-lg text-navy-900 block">She</span>
+                    <span class="text-xs text-slate-500">هي (للمؤنث)</span>
+                  </div>
+                  <span class="text-navy-800 opacity-75 group-hover:opacity-100 text-lg">🔊</span>
+                </button>
+
+                <button onclick="speakPhrase('It has got', this)" class="p-3 rounded-xl border border-slate-200 hover:border-navy-800 bg-slate-50/70 hover:bg-blue-50/50 transition text-right flex items-center justify-between group cursor-pointer">
+                  <div>
+                    <span class="en-text font-extrabold text-lg text-navy-900 block">It</span>
+                    <span class="text-xs text-slate-500">هو/هي لغير العاقل</span>
+                  </div>
+                  <span class="text-navy-800 opacity-75 group-hover:opacity-100 text-lg">🔊</span>
+                </button>
+              </div>
+              <p class="text-xs text-slate-500 mt-2 bg-blue-50/80 text-navy-900 px-3 py-2 rounded-lg">
+                💡 <strong>ملاحظة:</strong> تُستخدم أيضاً مع أي اسم مفرد مثل: <span class="en-text font-semibold">Ahmad</span>، <span class="en-text font-semibold">My sister</span> (أختي)، أو <span class="en-text font-semibold">The cat</span> (القطة).
+              </p>
+            </div>
+
+            <!-- الاختصارات -->
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+              <h4 class="text-xs font-bold text-slate-500 uppercase mb-2">الاختصارات الشائعة (Contractions) - اضغط للاستماع</h4>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="speakPhrase('He\'s got', this)" class="en-text px-3 py-1.5 bg-white border border-slate-200 hover:border-navy-800 rounded-lg text-sm font-bold text-navy-800 shadow-2xs cursor-pointer">He's got 🔊</button>
+                <button onclick="speakPhrase('She\'s got', this)" class="en-text px-3 py-1.5 bg-white border border-slate-200 hover:border-navy-800 rounded-lg text-sm font-bold text-navy-800 shadow-2xs cursor-pointer">She's got 🔊</button>
+                <button onclick="speakPhrase('It\'s got', this)" class="en-text px-3 py-1.5 bg-white border border-slate-200 hover:border-navy-800 rounded-lg text-sm font-bold text-navy-800 shadow-2xs cursor-pointer">It's got 🔊</button>
+              </div>
+            </div>
+
+            <!-- النفي والسؤال -->
+            <div class="space-y-2.5 pt-1">
+              <div onclick="speakPhrase('She hasn\'t got a bike.', this)" class="p-3 rounded-xl bg-rose-50/70 border border-rose-200/70 hover:border-rose-400 cursor-pointer transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-rose-700">النفي (Negative): <span class="en-text">has not got / hasn't got</span></span>
+                  <span class="text-sm">🔊</span>
+                </div>
+                <p class="en-text font-bold text-slate-800 text-sm mt-1">She hasn't got a bike.</p>
+                <p class="text-xs text-slate-600 mt-0.5">ليس لديها دراجة.</p>
+              </div>
+
+              <div onclick="speakPhrase('Has he got a brother?', this)" class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 hover:border-amber-400 cursor-pointer transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-amber-800">السؤال (Question): <span class="en-text">Has + Subject + got...?</span></span>
+                  <span class="text-sm">🔊</span>
+                </div>
+                <p class="en-text font-bold text-slate-800 text-sm mt-1">Has he got a brother?</p>
+                <p class="text-xs text-slate-600 mt-0.5">هل لديه أخ؟</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- زر الانتقال السريع للأمثلة -->
+      <div class="bg-gradient-to-l from-teal-50 to-blue-50 border border-teal-200/70 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-right">
+          <h3 class="font-bold text-navy-900 text-lg">هل فهمت القاعدة؟ جرّب الاستماع للأمثلة الآن!</h3>
+          <p class="text-sm text-slate-600">اضغط على أي جملة إنجليزية لسماع نطقها الصحيح وإظهار ترجمتها العربية.</p>
+        </div>
+        <button onclick="switchTab('examples')" class="px-6 py-3 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl shadow-sm transition flex items-center gap-2 whitespace-nowrap cursor-pointer">
+          <span>الانتقال إلى الأمثلة التفاعلية</span>
+          <span>←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== القسم الثاني: الأمثلة التفاعلية ==================== -->
+    <section id="section-examples" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-navy-900">أمثلة تفاعلية (نطق وترجمة فورية)</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              اضغط على أي بطاقة جملة لسماع نطقها باللغة الإنجليزية وإظهار ترجمتها العربية.
+            </p>
+          </div>
+
+          <!-- أزرار التصفية وإظهار/إخفاء الترجمة -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <button onclick="filterExamples('all')" id="filter-all" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-navy-900 shadow-2xs transition cursor-pointer">
+                الكل (14)
+              </button>
+              <button onclick="filterExamples('have')" id="filter-have" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition cursor-pointer">
+                have got
+              </button>
+              <button onclick="filterExamples('has')" id="filter-has" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition cursor-pointer">
+                has got
+              </button>
+            </div>
+
+            <button onclick="toggleAllTranslations()" id="toggleAllTransBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 transition flex items-center gap-1.5 cursor-pointer">
+              <span>👁️</span>
+              <span id="toggleAllTransText">إظهار كل الترجمات</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- شبكة بطاقات الأمثلة -->
+      <div id="examplesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== القسم الثالث: الاختبار التفاعلي ==================== -->
+    <section id="section-quiz" class="hidden fade-in max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        
+        <!-- رأس الاختبار وشريط التقدم -->
+        <div class="bg-navy-900 text-white p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold">اختبر فهمك للقاعدة</h2>
+              <p class="text-xs sm:text-sm text-slate-300">اختر الإجابة الصحيحة لإكمال كل جملة</p>
+            </div>
+            <div class="bg-white/10 border border-white/15 px-4 py-2 rounded-xl text-center">
+              <span class="text-xs text-teal-300 block">النقاط</span>
+              <span id="quizScoreDisplay" class="font-extrabold text-lg">0 / 12</span>
+            </div>
+          </div>
+
+          <!-- شريط التقدم -->
+          <div class="w-full bg-white/15 rounded-full h-2.5 overflow-hidden">
+            <div id="quizProgressBar" class="bg-teal-400 h-2.5 rounded-full transition-all duration-300" style="width: 8.33%"></div>
+          </div>
+          <div class="flex justify-between text-xs text-slate-300 mt-1.5">
+            <span id="quizQuestionCounter">السؤال 1 من 12</span>
+            <span id="quizTypeBadge" class="text-teal-300 font-medium">جملة مثبتة</span>
+          </div>
+        </div>
+
+        <!-- منطقة السؤال النشط -->
+        <div id="quizBody" class="p-6 sm:p-8 space-y-6">
+          <!-- الجملة الإنجليزية مع زر الاستماع -->
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 text-center relative">
+            <button onclick="speakCurrentQuizQuestion()" title="استمع للجملة" class="mb-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-teal-500 text-teal-700 text-xs font-bold shadow-2xs transition cursor-pointer">
+              <span>🔊</span> استمع للنطق
+            </button>
+            <p id="quizSentence" class="en-text text-xl sm:text-2xl md:text-3xl font-extrabold text-navy-900 leading-relaxed tracking-wide">
+              She <span class="inline-block border-b-4 border-teal-500 text-teal-600 px-3">_____</span> a blue car.
+            </p>
+            <p id="quizHint" class="text-xs text-slate-500 mt-3">تلميح: انظر إلى الفاعل في بداية الجملة (مفرد أم جمع؟)</p>
+          </div>
+
+          <!-- خيارات الإجابة -->
+          <div id="quizOptionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- يتم توليد الأزرار ديناميكياً -->
+          </div>
+
+          <!-- صندوق التغذية الراجعة الفورية -->
+          <div id="quizFeedback" class="hidden rounded-2xl p-5 border transition-all">
+            <div class="flex items-start gap-3">
+              <span id="feedbackIcon" class="text-2xl mt-0.5">✅</span>
+              <div class="flex-1">
+                <h4 id="feedbackTitle" class="font-extrabold text-lg">إجابة صحيحة!</h4>
+                <p id="feedbackCompleteSentence" class="en-text font-bold text-base text-navy-900 mt-1"></p>
+                <p id="feedbackArabicTranslation" class="text-sm font-semibold text-slate-700 mt-0.5"></p>
+                <p id="feedbackExplanation" class="text-sm text-slate-600 mt-2 pt-2 border-t border-black/10"></p>
+              </div>
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button onclick="nextQuizQuestion()" id="nextQuestionBtn" class="px-6 py-2.5 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl transition flex items-center gap-2 cursor-pointer">
+                <span>السؤال التالي</span>
+                <span>←</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- شاشة النتيجة النهائية -->
+        <div id="quizResultScreen" class="hidden p-8 text-center space-y-6">
+          <div id="resultEmoji" class="text-6xl">🏆</div>
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-navy-900">أحسنت! لقد أنهيت الاختبار</h3>
+            <p id="resultMessage" class="text-slate-600 mt-2 text-base">نتيجتك النهائية في قاعدة Have got / Has got</p>
+          </div>
+
+          <div class="inline-flex items-center gap-6 bg-slate-50 border border-slate-200 px-8 py-5 rounded-2xl">
+            <div>
+              <span class="text-xs text-slate-500 block">الدرجة النهائية</span>
+              <span id="finalScoreText" class="text-3xl font-extrabold text-teal-600">12 / 12</span>
+            </div>
+            <div class="h-10 w-px bg-slate-200"></div>
+            <div>
+              <span class="text-xs text-slate-500 block">النسبة المئوية</span>
+              <span id="finalPercentText" class="text-3xl font-extrabold text-navy-900">100%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="restartQuiz()" class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
+              <span>🔄</span> إعادة الاختبار بأسئلة عشوائية
+            </button>
+            <button onclick="switchTab('lesson')" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold rounded-xl transition cursor-pointer">
+              مراجعة الشرح
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs sm:text-sm text-slate-500 mt-auto">
+    <p>تطبيق تفاعلي لتعلم قواعد اللغة الإنجليزية • اضغط على أي جملة للاستماع للنطق والترجمة</p>
+  </footer>
+
+  <!-- المنطق البرمجي التفاعلي (JavaScript) -->
+  <script>
+    // ==================== 1. بيانات الأمثلة التفاعلية ====================
+    const examplesData = [
+      {
+        id: 1,
+        category: 'have',
+        type: 'مثبت (Affirmative)',
+        en: 'I have got a new book.',
+        highlight: 'have got',
+        ar: 'لديّ كتاب جديد.',
+        icon: '📖'
+      },
+      {
+        id: 2,
+        category: 'has',
+        type: 'مثبت (Affirmative)',
+        en: 'She has got a blue car.',
+        highlight: 'has got',
+        ar: 'لديها سيارة زرقاء.',
+        icon: '🚗'
+      },
+      {
+        id: 3,
+        category: 'have',
+        type: 'مثبت (Affirmative)',
+        en: 'We have got a big dog.',
+        highlight: 'have got',
+        ar: 'لدينا كلب كبير.',
+        icon: '🐕'
+      },
+      {
+        id: 4,
+        category: 'has',
+        type: 'مثبت (Affirmative)',
+        en: 'He has got a sister.',
+        highlight: 'has got',
+        ar: 'لديه أخت.',
+        icon: '👧'
+      },
+      {
+        id: 5,
+        category: 'have',
+        type: 'مثبت (Affirmative)',
+        en: 'They have got two tickets.',
+        highlight: 'have got',
+        ar: 'لديهم تذكرتان.',
+        icon: '🎟️'
+      },
+      {
+        id: 6,
+        category: 'has',
+        type: 'مثبت (Affirmative)',
+        en: 'It has got a long tail.',
+        highlight: 'has got',
+        ar: 'له ذيل طويل (للحيوان).',
+        icon: '🐈'
+      },
+      {
+        id: 7,
+        category: 'have',
+        type: 'مثبت (Affirmative)',
+        en: 'You have got a great idea.',
+        highlight: 'have got',
+        ar: 'لديك فكرة رائعة.',
+        icon: '💡'
+      },
+      {
+        id: 8,
+        category: 'has',
+        type: 'مثبت (Affirmative)',
+        en: 'Ahmad has got a modern phone.',
+        highlight: 'has got',
+        ar: 'أحمد لديه هاتف حديث.',
+        icon: '📱'
+      },
+      {
+        id: 9,
+        category: 'have',
+        type: 'منفي (Negative)',
+        en: "I haven't got enough time.",
+        highlight: "haven't got",
+        ar: 'ليس لديّ وقت كافٍ.',
+        icon: '⏳'
+      },
+      {
+        id: 10,
+        category: 'has',
+        type: 'منفي (Negative)',
+        en: "She hasn't got any brothers.",
+        highlight: "hasn't got",
+        ar: 'ليس لديها أي إخوة.',
+        icon: '🚫'
+      },
+      {
+        id: 11,
+        category: 'have',
+        type: 'سؤال (Question)',
+        en: 'Have you got a dictionary?',
+        highlight: 'Have ... got',
+        ar: 'هل لديك قاموس؟',
+        icon: '❓'
+      },
+      {
+        id: 12,
+        category: 'has',
+        type: 'سؤال (Question)',
+        en: 'Has your brother got a bicycle?',
+        highlight: 'Has ... got',
+        ar: 'هل لدى أخيك دراجة هوائية؟',
+        icon: '🚲'
+      },
+      {
+        id: 13,
+        category: 'have',
+        type: 'اختصار (Contraction)',
+        en: "We've got an English exam tomorrow.",
+        highlight: "'ve got",
+        ar: 'لدينا امتحان لغة إنجليزية غداً.',
+        icon: '📝'
+      },
+      {
+        id: 14,
+        category: 'has',
+        type: 'اختصار (Contraction)',
+        en: "He's got brown eyes and black hair.",
+        highlight: "'s got",
+        ar: 'لديه عينان بنيتان وشعر أسود.',
+        icon: '👦'
+      }
+    ];
+
+    // ==================== 2. بيانات أسئلة الاختبار التفاعلي ====================
+    const baseQuizQuestions = [
+      {
+        sentenceParts: ['She ', ' a new laptop.'],
+        options: ['have got', 'has got'],
+        correct: 'has got',
+        fullSentence: 'She has got a new laptop.',
+        translation: 'لديها حاسوب محمول جديد.',
+        typeLabel: 'ضمائر المفرد',
+        explanation: 'الفاعل هو (She) ويعني "هي" للمفرد الغائب، لذلك نستخدم معها has got.'
+      },
+      {
+        sentenceParts: ['They ', ' a big house in the city.'],
+        options: ['have got', 'has got'],
+        correct: 'have got',
+        fullSentence: 'They have got a big house in the city.',
+        translation: 'لديهم منزل كبير في المدينة.',
+        typeLabel: 'ضمائر الجمع',
+        explanation: 'الفاعل هو (They) ويعني "هم" للجمع، لذلك نستخدم معه have got.'
+      },
+      {
+        sentenceParts: ['I ', ' two brothers and one sister.'],
+        options: ['have got', 'has got'],
+        correct: 'have got',
+        fullSentence: 'I have got two brothers and one sister.',
+        translation: 'لديّ أخوان وأخت واحدة.',
+        typeLabel: 'ضمير المتكلم',
+        explanation: 'الضمير (I) بمعنى "أنا" يُعامل معاملة الجمع في هذه القاعدة ويأخذ have got.'
+      },
+      {
+        sentenceParts: ['My cat ', ' green eyes.'],
+        options: ['have got', 'has got'],
+        correct: 'has got',
+        fullSentence: 'My cat has got green eyes.',
+        translation: 'قطتي لديها عينان خضراوان.',
+        typeLabel: 'اسم مفرد غير عاقل',
+        explanation: 'كلمة (My cat) اسم مفرد (تُعادل الضمير It)، لذا نستخدم has got.'
+      },
+      {
+        sentenceParts: ['We ', ' an important meeting today.'],
+        options: ['have got', 'has got'],
+        correct: 'have got',
+        fullSentence: 'We have got an important meeting today.',
+        translation: 'لدينا اجتماع مهم اليوم.',
+        typeLabel: 'ضمير المتكلمين',
+        explanation: 'الضمير (We) بمعنى "نحن" للجمع، ويأخذ دائماً have got.'
+      },
+      {
+        sentenceParts: ['Omar ', ' a red bicycle.'],
+        options: ['have got', 'has got'],
+        correct: 'has got',
+        fullSentence: 'Omar has got a red bicycle.',
+        translation: 'عمر لديه دراجة حمراء.',
+        typeLabel: 'اسم علم مفرد',
+        explanation: '(Omar) اسم مفرد مذكر يُعادل الضمير (He)، لذلك نستخدم معه has got.'
+      },
+      {
+        sentenceParts: ['The students ', ' their books on the desks.'],
+        options: ['have got', 'has got'],
+        correct: 'have got',
+        fullSentence: 'The students have got their books on the desks.',
+        translation: 'الطلاب لديهم كتبهم على المقاعد.',
+        typeLabel: 'اسم جمع',
+        explanation: 'كلمة (The students) جمع (تُعادل الضمير They)، لذلك نستخدم have got.'
+      },
+      {
+        sentenceParts: ['You ', ' a very nice smile!'],
+        options: ['have got', 'has got'],
+        correct: 'have got',
+        fullSentence: 'You have got a very nice smile!',
+        translation: 'لديك ابتسامة جميلة جداً!',
+        typeLabel: 'ضمير المخاطب',
+        explanation: 'الضمير (You) للمخاطب المفرد أو الجمع يأخذ دائماً have got.'
+      },
+      {
+        sentenceParts: ['He ', ' any money in his wallet. (نفي)'],
+        options: ["haven't got", "hasn't got"],
+        correct: "hasn't got",
+        fullSentence: "He hasn't got any money in his wallet.",
+        translation: 'ليس لديه أي نقود في محفظته.',
+        typeLabel: 'صيغة النفي',
+        explanation: 'مع الضمير المفرد (He) نستخدم صيغة النفي hasn\'t got.'
+      },
+      {
+        sentenceParts: ['We ', ' homework this weekend. (نفي)'],
+        options: ["haven't got", "hasn't got"],
+        correct: "haven't got",
+        fullSentence: "We haven't got homework this weekend.",
+        translation: 'ليس لدينا واجب منزلي في عطلة نهاية الأسبوع هذه.',
+        typeLabel: 'صيغة النفي',
+        explanation: 'مع ضمير الجمع (We) نستخدم صيغة النفي haven\'t got.'
+      },
+      {
+        sentenceParts: ['Ali and Rami ', ' a football match today.'],
+        options: ['have got', 'has got'],
+        correct: 'have got',
+        fullSentence: 'Ali and Rami have got a football match today.',
+        translation: 'علي ورامي لديهما مباراة كرة قدم اليوم.',
+        typeLabel: 'فاعل جمع (شخصان)',
+        explanation: '(Ali and Rami) شخصان أي جمع (يُعادلان They)، لذلك نستخدم have got.'
+      },
+      {
+        sentenceParts: ['This phone ', ' a very good camera.'],
+        options: ['have got', 'has got'],
+        correct: 'has got',
+        fullSentence: 'This phone has got a very good camera.',
+        translation: 'هذا الهاتف لديه كاميرا جيدة جداً.',
+        typeLabel: 'اسم مفرد',
+        explanation: '(This phone) اسم مفرد غير عاقل (يُعادل It)، لذا نستخدم has got.'
+      }
+    ];
+
+    // ==================== 3. المتغيرات العامة وإعداد النطق الصوتي ====================
+    let speechRate = 0.95;
+    let currentFilter = 'all';
+    let showAllTranslations = false;
+    let revealedIds = new Set();
+    let activeSpeakingElement = null;
+
+    // متغيرات الاختبار
+    let quizQuestions = [];
+    let currentQuestionIndex = 0;
+    let quizScore = 0;
+    let questionAnswered = false;
+
+    // التحقق من دعم Web Speech API
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('speechWarning').classList.remove('hidden');
+      }
+      renderExamples();
+      initQuiz();
+    });
+
+    // ضبط سرعة النطق
+    function setSpeechRate(rate) {
+      speechRate = rate;
+      const normalBtn = document.getElementById('speedNormalBtn');
+      const slowBtn = document.getElementById('speedSlowBtn');
+
+      if (rate >= 0.9) {
+        normalBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-teal-500 text-white transition cursor-pointer';
+        slowBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-transparent text-slate-200 hover:bg-white/10 transition cursor-pointer';
+      } else {
+        slowBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-teal-500 text-white transition cursor-pointer';
+        normalBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-transparent text-slate-200 hover:bg-white/10 transition cursor-pointer';
+      }
+    }
+
+    // دالة نطق النص الإنجليزي مع تمييز العنصر بصرياً
+    function speakPhrase(text, element = null) {
+      if (!('speechSynthesis' in window)) return;
+
+      try {
+        window.speechSynthesis.cancel();
+
+        if (activeSpeakingElement) {
+          activeSpeakingElement.classList.remove('speaking-active');
+        }
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = speechRate;
+        utterance.pitch = 1;
+
+        // محاولة اختيار صوت إنجليزي واضح إن توفر
+        const voices = window.speechSynthesis.getVoices();
+        const preferredVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Natural') || v.lang === 'en-GB' || v.lang === 'en-US'));
+        if (preferredVoice) {
+          utterance.voice = preferredVoice;
+        }
+
+        if (element) {
+          activeSpeakingElement = element;
+          element.classList.add('speaking-active');
+        }
+
+        utterance.onend = () => {
+          if (element) element.classList.remove('speaking-active');
+          activeSpeakingElement = null;
+        };
+
+        utterance.onerror = () => {
+          if (element) element.classList.remove('speaking-active');
+          activeSpeakingElement = null;
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.error('Speech synthesis error:', err);
+      }
+    }
+
+    // ==================== 4. التنقل بين الأقسام (Tabs) ====================
+    function switchTab(tabName) {
+      const sections = ['lesson', 'examples', 'quiz'];
+      sections.forEach(sec => {
+        const secEl = document.getElementById(`section-${sec}`);
+        const tabEl = document.getElementById(`tab-${sec}`);
+        if (sec === tabName) {
+          secEl.classList.remove('hidden');
+          tabEl.className = 'tab-btn flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm sm:text-base bg-white text-navy-900 shadow-sm transition whitespace-nowrap cursor-pointer';
+        } else {
+          secEl.classList.add('hidden');
+          tabEl.className = 'tab-btn flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm sm:text-base text-slate-200 hover:bg-white/10 transition whitespace-nowrap cursor-pointer';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 5. إدارة وعرض الأمثلة التفاعلية ====================
+    function renderExamples() {
+      const grid = document.getElementById('examplesGrid');
+      const filtered = examplesData.filter(item => {
+        if (currentFilter === 'all') return true;
+        return item.category === currentFilter;
+      });
+
+      grid.innerHTML = filtered.map(item => {
+        const isHave = item.category === 'have';
+        const badgeColor = isHave ? 'bg-teal-50 text-teal-700 border-teal-200' : 'bg-blue-50 text-navy-800 border-blue-200';
+        const highlightColor = isHave ? 'text-teal-600' : 'text-blue-700';
+        const isTranslated = showAllTranslations || revealedIds.has(item.id);
+
+        // تمييز الكلمة المفتاحية داخل الجملة الإنجليزية
+        const highlightedEn = item.en.replace(
+          new RegExp(`(${item.highlight.replace(' ... ', '|')})`, 'gi'),
+          `<span class="${highlightColor} underline decoration-2 underline-offset-4">$1</span>`
+        );
+
+        return `
+          <div id="example-card-${item.id}"
+               onclick="handleExampleClick(${item.id}, this)"
+               class="bg-white rounded-2xl p-5 border-2 border-slate-200/80 hover:border-teal-500 shadow-2xs hover:shadow-md transition-all cursor-pointer select-none flex flex-col justify-between gap-3 group">
+            
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">${item.icon}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeColor}">
+                  ${isHave ? 'have got' : 'has got'} • ${item.type}
+                </span>
+              </div>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-teal-700 bg-teal-50 group-hover:bg-teal-600 group-hover:text-white px-2.5 py-1 rounded-lg transition">
+                <span>🔊</span> استمع وترجم
+              </span>
+            </div>
+
+            <!-- الجملة الإنجليزية -->
+            <p class="en-text text-lg sm:text-xl font-extrabold text-navy-900 py-1">
+              ${highlightedEn}
+            </p>
+
+            <!-- الترجمة العربية (تظهر عند الضغط) -->
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+              ${
+                isTranslated
+                  ? `<p class="text-sm sm:text-base font-bold text-teal-800 fade-in flex items-center gap-1.5">
+                       <span>🇸🇦</span> <span>${item.ar}</span>
+                     </p>`
+                  : `<p class="text-xs text-slate-400 flex items-center gap-1">
+                       <span>👆</span> اضغط على البطاقة لسماع النطق وإظهار الترجمة
+                     </p>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleExampleClick(id, cardElement) {
+      const item = examplesData.find(ex => ex.id === id);
+      if (!item) return;
+
+      // إظهار الترجمة لهذه البطاقة
+      if (!revealedIds.has(id)) {
+        revealedIds.add(id);
+        renderExamples();
+        // إعادة الحصول على العنصر المحدث لتطبيق تأثير النبض الصوتي
+        const updatedCard = document.getElementById(`example-card-${id}`);
+        speakPhrase(item.en, updatedCard);
+      } else {
+        speakPhrase(item.en, cardElement);
+      }
+    }
+
+    function filterExamples(filter) {
+      currentFilter = filter;
+      ['all', 'have', 'has'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (f === filter) {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-navy-900 shadow-2xs transition cursor-pointer';
+        } else {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition cursor-pointer';
+        }
+      });
+      renderExamples();
+    }
+
+    function toggleAllTranslations() {
+      showAllTranslations = !showAllTranslations;
+      const label = document.getElementById('toggleAllTransText');
+      label.textContent = showAllTranslations ? 'إخفاء الترجمات' : 'إظهار كل الترجمات';
+      if (!showAllTranslations) {
+        revealedIds.clear();
+      }
+      renderExamples();
+    }
+
+    // ==================== 6. منطق الاختبار التفاعلي (Quiz) ====================
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initQuiz() {
+      quizQuestions = shuffleArray(baseQuizQuestions);
+      currentQuestionIndex = 0;
+      quizScore = 0;
+      questionAnswered = false;
+
+      document.getElementById('quizBody').classList.remove('hidden');
+      document.getElementById('quizResultScreen').classList.add('hidden');
+      updateQuizUI();
+    }
+
+    function updateQuizUI() {
+      const total = quizQuestions.length;
+      const q = quizQuestions[currentQuestionIndex];
+      questionAnswered = false;
+
+      // تحديث العداد وشريط التقدم
+      document.getElementById('quizScoreDisplay').textContent = `${quizScore} / ${total}`;
+      document.getElementById('quizQuestionCounter').textContent = `السؤال ${currentQuestionIndex + 1} من ${total}`;
+      document.getElementById('quizTypeBadge').textContent = q.typeLabel;
+      const progressPercent = ((currentQuestionIndex + 1) / total) * 100;
+      document.getElementById('quizProgressBar').style.width = `${progressPercent}%`;
+
+      // عرض الجملة الناقصة
+      const sentenceEl = document.getElementById('quizSentence');
+      sentenceEl.innerHTML = `${q.sentenceParts[0]}<span id="blankSlot" class="inline-block border-b-4 border-teal-500 text-teal-600 px-3 min-w-[110px]">_____</span>${q.sentenceParts[1]}`;
+
+      // إخفاء صندوق التغذية الراجعة
+      const feedbackEl = document.getElementById('quizFeedback');
+      feedbackEl.classList.add('hidden');
+
+      // توليد أزرار الخيارات
+      const optionsContainer = document.getElementById('quizOptionsContainer');
+      optionsContainer.innerHTML = q.options.map(opt => `
+        <button onclick="selectQuizOption('${opt.replace(/'/g, "\\'")}', this)"
+                class="quiz-opt-btn en-text py-4 px-6 rounded-2xl border-2 border-slate-200 bg-white hover:border-teal-500 hover:bg-teal-50/40 text-navy-900 font-extrabold text-xl shadow-2xs transition-all cursor-pointer">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function speakCurrentQuizQuestion() {
+      const q = quizQuestions[currentQuestionIndex];
+      if (!q) return;
+      // إذا لم يُجب الطالب بعد، ننطق الجملة مع وقفة قصيرة مكان الفراغ، وإذا أجاب ننطقها كاملة
+      const textToSpeak = questionAnswered
+        ? q.fullSentence
+        : `${q.sentenceParts[0]} ... ${q.sentenceParts[1]}`;
+      speakPhrase(textToSpeak);
+    }
+
+    function selectQuizOption(selectedOption, btnElement) {
+      if (questionAnswered) return;
+      questionAnswered = true;
+
+      const q = quizQuestions[currentQuestionIndex];
+      const isCorrect = selectedOption === q.correct;
+
+      if (isCorrect) {
+        quizScore++;
+        document.getElementById('quizScoreDisplay').textContent = `${quizScore} / ${quizQuestions.length}`;
+      }
+
+      // تحديث الفراغ في الجملة بالإجابة الصحيحة
+      const blankSlot = document.getElementById('blankSlot');
+      blankSlot.textContent = q.correct;
+      blankSlot.className = isCorrect
+        ? 'inline-block border-b-4 border-emerald-500 text-emerald-700 px-2 font-extrabold'
+        : 'inline-block border-b-4 border-rose-500 text-rose-700 px-2 font-extrabold';
+
+      // تلوين أزرار الخيارات وتعطيلها
+      const allBtns = document.querySelectorAll('.quiz-opt-btn');
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        btn.classList.remove('cursor-pointer', 'hover:border-teal-500', 'hover:bg-teal-50/40');
+        const val = btn.textContent.trim();
+
+        if (val === q.correct) {
+          btn.className = 'quiz-opt-btn en-text py-4 px-6 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-extrabold text-xl shadow-sm';
+        } else if (val === selectedOption && !isCorrect) {
+          btn.className = 'quiz-opt-btn en-text py-4 px-6 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-800 font-extrabold text-xl';
+        } else {
+          btn.className = 'quiz-opt-btn en-text py-4 px-6 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-400 font-bold text-xl opacity-60';
+        }
+      });
+
+      // إظهار التغذية الراجعة
+      const feedbackEl = document.getElementById('quizFeedback');
+      const feedbackIcon = document.getElementById('feedbackIcon');
+      const feedbackTitle = document.getElementById('feedbackTitle');
+      const nextBtn = document.getElementById('nextQuestionBtn');
+
+      feedbackEl.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+
+      if (isCorrect) {
+        feedbackEl.classList.add('bg-emerald-50', 'border-emerald-300', 'fade-in');
+        feedbackIcon.textContent = '🎉';
+        feedbackTitle.textContent = 'إجابة صحيحة وممتازة!';
+        feedbackTitle.className = 'font-extrabold text-lg text-emerald-800';
+      } else {
+        feedbackEl.classList.add('bg-rose-50', 'border-rose-300', 'fade-in');
+        feedbackIcon.textContent = '💡';
+        feedbackTitle.textContent = `إجابة غير صحيحة — الصواب هو: ${q.correct}`;
+        feedbackTitle.className = 'font-extrabold text-lg text-rose-800';
+      }
+
+      document.getElementById('feedbackCompleteSentence').textContent = `🔊 ${q.fullSentence}`;
+      document.getElementById('feedbackArabicTranslation').textContent = `الترجمة: ${q.translation}`;
+      document.getElementById('feedbackExplanation').textContent = `السبب: ${q.explanation}`;
+
+      if (currentQuestionIndex === quizQuestions.length - 1) {
+        nextBtn.innerHTML = '<span>عرض النتيجة النهائية</span> <span>🏆</span>';
+      } else {
+        nextBtn.innerHTML = '<span>السؤال التالي</span> <span>←</span>';
+      }
+
+      // نطق الجملة كاملة تلقائياً بعد الإجابة لتعزيز التعلم السمعي
+      speakPhrase(q.fullSentence);
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuestionIndex < quizQuestions.length - 1) {
+        currentQuestionIndex++;
+        updateQuizUI();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      document.getElementById('quizBody').classList.add('hidden');
+      const resultScreen = document.getElementById('quizResultScreen');
+      resultScreen.classList.remove('hidden');
+      resultScreen.classList.add('fade-in');
+
+      const total = quizQuestions.length;
+      const percent = Math.round((quizScore / total) * 100);
+
+      document.getElementById('finalScoreText').textContent = `${quizScore} / ${total}`;
+      document.getElementById('finalPercentText').textContent = `${percent}%`;
+
+      const emojiEl = document.getElementById('resultEmoji');
+      const msgEl = document.getElementById('resultMessage');
+
+      if (percent === 100) {
+        emojiEl.textContent = '🏆';
+        msgEl.textContent = 'إتقان تام! أجبت على جميع الأسئلة بشكل صحيح 100%.';
+      } else if (percent >= 75) {
+        emojiEl.textContent = '🌟';
+        msgEl.textContent = 'أداء رائع جداً! لديك فهم قوي لاستخدام have got و has got.';
+      } else if (percent >= 50) {
+        emojiEl.textContent = '👍';
+        msgEl.textContent = 'جيد! يمكنك مراجعة قسم الشرح والأمثلة لتحقيق درجة كاملة.';
+      } else {
+        emojiEl.textContent = '📚';
+        msgEl.textContent = 'بداية جيدة! ننصحك بمراجعة الضمائر في قسم الشرح ثم إعادة المحاولة.';
+      }
+    }
+
+    function restartQuiz() {
+      initQuiz();
+    }
+  </script>
+</body>
+</html>
+```
