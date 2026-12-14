@@ -1,0 +1,1538 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الزمن الحاضر البسيط | Present Simple Tense التفاعلي</title>
+  <!-- خطوط Google: Tajawal للعربية و Inter للإنجليزية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Tajawal', 'sans-serif'],
+            english: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            indigoDeep: {
+              800: '#1e1b4b',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .en-text {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    /* نبض بصري أثناء نطق الجملة */
+    @keyframes speakGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+        border-color: #10b981;
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+        border-color: #6366f1;
+      }
+    }
+    .speaking-active {
+      animation: speakGlow 1.2s infinite;
+      background-color: #ecfdf5 !important;
+      border-color: #10b981 !important;
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .shake-anim {
+      animation: shake 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== الشريط العلوي والتنقل ==================== -->
+  <header class="bg-gradient-to-l from-indigo-950 via-indigo-900 to-purple-900 text-white shadow-xl sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- الشعار والعنوان -->
+      <div class="flex items-center gap-3">
+        <div class="bg-gradient-to-br from-emerald-400 to-indigo-500 p-2.5 rounded-2xl shadow-md">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight flex items-center gap-2 flex-wrap">
+            <span>الزمن الحاضر البسيط</span>
+            <span class="en-text text-emerald-300 text-base sm:text-xl font-bold bg-white/10 px-2.5 py-0.5 rounded-lg">Present Simple</span>
+          </h1>
+          <p class="text-xs text-indigo-200">شرح تفاعلي • نطق صوتي • ألعاب تعليمية • اختبار شامل</p>
+        </div>
+      </div>
+
+      <!-- أداة التحكم بالصوت -->
+      <div class="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15">
+        <span id="audioIndicator" class="text-xs sm:text-sm text-emerald-200 font-bold flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+          سرعة النطق:
+        </span>
+        <button id="rateNormalBtn" onclick="setSpeechRate(1.0)" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-500 text-white shadow-xs transition cursor-pointer">
+          عادي 1.0x
+        </button>
+        <button id="rateSlowBtn" onclick="setSpeechRate(0.7)" class="px-2.5 py-1 text-xs font-bold rounded-lg text-indigo-100 hover:bg-white/15 transition cursor-pointer">
+          بطيء 0.7x 🐢
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط التنقل بين الأقسام الخمسة -->
+    <nav class="bg-indigo-950/70 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 flex gap-2 overflow-x-auto py-2 no-scrollbar">
+        <button onclick="switchSection('rules')" id="nav-rules" class="nav-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigo-950 shadow-sm transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+          <span>📘</span> الشرح والقواعد
+        </button>
+        <button onclick="switchSection('spelling')" id="nav-spelling" class="nav-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+          <span>✍️</span> قواعد إضافة s / es / ies
+        </button>
+        <button onclick="switchSection('examples')" id="nav-examples" class="nav-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+          <span>🎧</span> الأمثلة التفاعلية (18)
+        </button>
+        <button onclick="switchSection('games')" id="nav-games" class="nav-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+          <span>🎮</span> الألعاب التعليمية (3)
+        </button>
+        <button onclick="switchSection('quiz')" id="nav-quiz" class="nav-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+          <span>🏆</span> الاختبار النهائي
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- تنبيه عدم دعم الصوت -->
+  <div id="speechAlert" class="hidden max-w-7xl mx-auto mt-4 px-4">
+    <div class="bg-amber-50 border border-amber-300 text-amber-800 px-4 py-3 rounded-xl text-sm">
+      ⚠️ متصفحك لا يدعم ميزة النطق الصوتي (Web Speech API)، ولكن جميع الشروحات والأمثلة والألعاب تعمل بكفاءة كاملة.
+    </div>
+  </div>
+
+  <!-- ==================== المحتوى الرئيسي ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- =========================================================
+         القسم الأول: الشرح والقواعد التفاعلية (Grammar Rules)
+         ========================================================= -->
+    <section id="sec-rules" class="fade-in space-y-8">
+      
+      <!-- 1. متى نستخدم الحاضر البسيط؟ -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+        <div class="mb-5">
+          <span class="inline-block bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full mb-2">الاستخدامات الرئيسية</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">متى نستخدم الزمن الحاضر البسيط (<span class="en-text text-indigo-700">Present Simple</span>)؟</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div onclick="speakText('I wake up at seven o\'clock every day.', this)" class="p-5 rounded-2xl bg-gradient-to-br from-indigo-50 to-white border border-indigo-200/80 hover:border-indigo-500 cursor-pointer transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-3xl">🔄</span>
+              <span class="text-xs font-bold text-indigo-600 bg-indigo-100 px-2.5 py-1 rounded-lg group-hover:bg-indigo-600 group-hover:text-white transition">🔊 استمع</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-indigo-950 mb-1">1. العادات والروتين اليومي</h3>
+            <p class="text-sm text-slate-600 mb-3">الأفعال التي تتكرر بانتظام في حياتنا اليومية.</p>
+            <div class="bg-white p-3 rounded-xl border border-indigo-100">
+              <p class="en-text font-bold text-sm text-indigo-900">I wake up at 7:00 every day.</p>
+              <p class="text-xs text-slate-500 mt-1">أستيقظ الساعة السابعة كل يوم.</p>
+            </div>
+          </div>
+
+          <div onclick="speakText('The sun rises in the east.', this)" class="p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-200/80 hover:border-emerald-500 cursor-pointer transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-3xl">🌍</span>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg group-hover:bg-emerald-600 group-hover:text-white transition">🔊 استمع</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-emerald-950 mb-1">2. الحقائق العلمية والعامة</h3>
+            <p class="text-sm text-slate-600 mb-3">القوانين الثابتة في الطبيعة والحقائق الدائمة.</p>
+            <div class="bg-white p-3 rounded-xl border border-emerald-100">
+              <p class="en-text font-bold text-sm text-emerald-900">The sun rises in the east.</p>
+              <p class="text-xs text-slate-500 mt-1">تشرق الشمس من الشرق.</p>
+            </div>
+          </div>
+
+          <div onclick="speakText('The train leaves at nine PM.', this)" class="p-5 rounded-2xl bg-gradient-to-br from-purple-50 to-white border border-purple-200/80 hover:border-purple-500 cursor-pointer transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-3xl">🗓️</span>
+              <span class="text-xs font-bold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-lg group-hover:bg-purple-600 group-hover:text-white transition">🔊 استمع</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-purple-950 mb-1">3. الجداول الزمنية الثابتة</h3>
+            <p class="text-sm text-slate-600 mb-3">مواعيد القطارات، الطائرات، والدروس الرسمية.</p>
+            <div class="bg-white p-3 rounded-xl border border-purple-100">
+              <p class="en-text font-bold text-sm text-purple-900">The train leaves at 9:00 PM.</p>
+              <p class="text-xs text-slate-500 mt-1">يغادر القطار الساعة التاسعة مساءً.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. جدول صيغ الجملة الثلاث التفاعلي -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-2">تركيب الجملة</span>
+            <h2 class="text-2xl font-extrabold text-slate-900">صيغ الجملة الثلاث (الإثبات، النفي، السؤال)</h2>
+          </div>
+
+          <!-- أزرار التبديل التفاعلية لصيغ الجملة -->
+          <div class="inline-flex bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+            <button onclick="selectSentenceForm('affirmative')" id="form-btn-affirmative" class="form-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition cursor-pointer">
+              ✅ الإثبات
+            </button>
+            <button onclick="selectSentenceForm('negative')" id="form-btn-negative" class="form-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              ❌ النفي
+            </button>
+            <button onclick="selectSentenceForm('question')" id="form-btn-question" class="form-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              ❓ السؤال
+            </button>
+          </div>
+        </div>
+
+        <!-- محتوى الصيغة المختارة -->
+        <div id="sentenceFormDisplay" class="fade-in">
+          <!-- يُملأ ديناميكياً عبر JS -->
+        </div>
+      </div>
+
+      <!-- 3. الكلمات الدالة وظروف التكرار مع شريط النسبة -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+        <div class="mb-5">
+          <span class="inline-block bg-purple-50 text-purple-700 text-xs font-bold px-3 py-1 rounded-full mb-2">الكلمات المفتاحية</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">ظروف التكرار (<span class="en-text text-purple-700">Adverbs of Frequency</span>)</h2>
+          <p class="text-sm text-slate-600 mt-1">تأتي عادةً <strong>قبل الفعل الأساسي</strong> (مثل: <span class="en-text font-bold text-indigo-700">She always drinks tea</span>). اضغط على أي ظرف لسماع نطقه ومثاله:</p>
+        </div>
+
+        <div id="frequencyGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- يُملأ ديناميكياً -->
+        </div>
+
+        <div class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">⏰</span>
+            <span class="font-bold text-slate-800 text-sm">تعبيرات زمنية أخرى (تأتي في نهاية أو بداية الجملة):</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="speakText('every day', this)" class="en-text px-3 py-1 bg-white border border-slate-200 hover:border-indigo-500 rounded-lg text-xs sm:text-sm font-bold text-indigo-800 cursor-pointer">every day (كل يوم) 🔊</button>
+            <button onclick="speakText('every week', this)" class="en-text px-3 py-1 bg-white border border-slate-200 hover:border-indigo-500 rounded-lg text-xs sm:text-sm font-bold text-indigo-800 cursor-pointer">every week (كل أسبوع) 🔊</button>
+            <button onclick="speakText('on Fridays', this)" class="en-text px-3 py-1 bg-white border border-slate-200 hover:border-indigo-500 rounded-lg text-xs sm:text-sm font-bold text-indigo-800 cursor-pointer">on Fridays (أيام الجمعة) 🔊</button>
+            <button onclick="speakText('once a month', this)" class="en-text px-3 py-1 bg-white border border-slate-200 hover:border-indigo-500 rounded-lg text-xs sm:text-sm font-bold text-indigo-800 cursor-pointer">once a month (مرة بالشهر) 🔊</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         القسم الثاني: قواعد إضافة (s / es / ies)
+         ========================================================= -->
+    <section id="sec-spelling" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+        <span class="inline-block bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-2">قواعد الإملاء مع He / She / It</span>
+        <h2 class="text-2xl font-extrabold text-slate-900">كيف نضيف <span class="en-text text-emerald-600">-s / -es / -ies</span> للفعل؟</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1">
+          عندما يكون الفاعل مفرداً غائباً (<span class="en-text font-bold text-indigo-700">He, She, It</span> أو اسم مفرد) في الجملة المثبتة، نضيف نهاية للفعل حسب الحرف الأخير منه. اضغط على أي مثال لسماع النطق:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- القاعدة 1: إضافة s -->
+        <div class="bg-white rounded-2xl border-2 border-indigo-200/80 overflow-hidden shadow-sm">
+          <div class="bg-indigo-700 text-white p-4 flex items-center justify-between">
+            <h3 class="font-extrabold text-lg">1. القاعدة العامة: نضيف <span class="en-text bg-white/20 px-2 py-0.5 rounded-lg">-s</span></h3>
+            <span class="text-xs bg-indigo-900/60 px-3 py-1 rounded-full">معظم الأفعال</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <p class="text-sm text-slate-600">نضيف حرف <strong class="en-text text-indigo-700">s</strong> مباشرة إلى نهاية معظم الأفعال دون أي تغيير.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="speakText('work, works. He works in a bank.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">work ➔ <span class="text-indigo-600">works</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يعمل (He works in a bank)</p>
+              </button>
+              <button onclick="speakText('read, reads. She reads a book.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">read ➔ <span class="text-indigo-600">reads</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يقرأ (She reads a book)</p>
+              </button>
+              <button onclick="speakText('eat, eats. The cat eats fish.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">eat ➔ <span class="text-indigo-600">eats</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يأكل (The cat eats fish)</p>
+              </button>
+              <button onclick="speakText('sleep, sleeps. He sleeps early.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">sleep ➔ <span class="text-indigo-600">sleeps</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">ينام (He sleeps early)</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- القاعدة 2: إضافة es -->
+        <div class="bg-white rounded-2xl border-2 border-emerald-200/80 overflow-hidden shadow-sm">
+          <div class="bg-emerald-700 text-white p-4 flex items-center justify-between">
+            <h3 class="font-extrabold text-lg">2. النهايات الخاصة: نضيف <span class="en-text bg-white/20 px-2 py-0.5 rounded-lg">-es</span></h3>
+            <span class="en-text text-xs bg-emerald-950/50 px-3 py-1 rounded-full font-bold">o, ch, sh, ss, x, z</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <p class="text-sm text-slate-600">إذا انتهى الفعل بأحد هذه الحروف (<span class="en-text font-bold text-emerald-700">o, ch, sh, ss, x, z</span>) نضيف <strong class="en-text text-emerald-700">es</strong> لتسهيل النطق.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="speakText('go, goes. She goes to school.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">go ➔ <span class="text-emerald-600">goes</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يذهب (منتهي بـ o)</p>
+              </button>
+              <button onclick="speakText('watch, watches. He watches TV.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">watch ➔ <span class="text-emerald-600">watches</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يشاهد (منتهي بـ ch)</p>
+              </button>
+              <button onclick="speakText('wash, washes. She washes her hands.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">wash ➔ <span class="text-emerald-600">washes</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يغسل (منتهي بـ sh)</p>
+              </button>
+              <button onclick="speakText('fix, fixes. Dad fixes the car.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">fix ➔ <span class="text-emerald-600">fixes</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يُصلح (منتهي بـ x)</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- القاعدة 3: حرف y قبله حرف ساكن -->
+        <div class="bg-white rounded-2xl border-2 border-purple-200/80 overflow-hidden shadow-sm">
+          <div class="bg-purple-700 text-white p-4 flex items-center justify-between">
+            <h3 class="font-extrabold text-lg">3. ساكن + <span class="en-text">y</span> ➔ نحولها إلى <span class="en-text bg-white/20 px-2 py-0.5 rounded-lg">-ies</span></h3>
+            <span class="text-xs bg-purple-950/50 px-3 py-1 rounded-full">Consonant + y</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <p class="text-sm text-slate-600">إذا انتهى الفعل بحرف <strong class="en-text">y</strong> وكان قبله <strong>حرف ساكن</strong>، نحذف <span class="en-text font-bold">y</span> ونضيف <strong class="en-text text-purple-700">ies</strong>.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="speakText('study, studies. Ali studies English.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200 hover:border-purple-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">study ➔ <span class="text-purple-600">studies</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يدرس (قبلها حرف d ساكن)</p>
+              </button>
+              <button onclick="speakText('fly, flies. The bird flies high.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200 hover:border-purple-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">fly ➔ <span class="text-purple-600">flies</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يطير (قبلها حرف l ساكن)</p>
+              </button>
+              <button onclick="speakText('cry, cries. The baby cries.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200 hover:border-purple-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">cry ➔ <span class="text-purple-600">cries</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يبكي (قبلها حرف r ساكن)</p>
+              </button>
+              <button onclick="speakText('try, tries. She tries her best.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200 hover:border-purple-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">try ➔ <span class="text-purple-600">tries</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يحاول (قبلها حرف r ساكن)</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- القاعدة 4: حرف y قبله حرف علة + أفعال شاذة -->
+        <div class="bg-white rounded-2xl border-2 border-amber-200/80 overflow-hidden shadow-sm">
+          <div class="bg-amber-600 text-white p-4 flex items-center justify-between">
+            <h3 class="font-extrabold text-lg">4. حرف علة + <span class="en-text">y</span> ➔ نضيف <span class="en-text bg-white/20 px-2 py-0.5 rounded-lg">-s</span> فقط</h3>
+            <span class="en-text text-xs bg-amber-950/40 px-3 py-1 rounded-full font-bold">a, e, i, o, u + y</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <p class="text-sm text-slate-600">إذا سبق حرف <strong class="en-text">y</strong> أحد حروف العلة (<span class="en-text font-bold text-amber-700">a, e, i, o, u</span>)، لا نحذفها بل نضيف <strong class="en-text text-amber-700">s</strong> فقط!</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="speakText('play, plays. He plays football.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">play ➔ <span class="text-amber-600">plays</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يلعب (قبلها حرف a علة)</p>
+              </button>
+              <button onclick="speakText('buy, buys. Mom buys fruit.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">buy ➔ <span class="text-amber-600">buys</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يشتري (قبلها حرف u علة)</p>
+              </button>
+              <button onclick="speakText('say, says. She says hello.', this)" class="p-3.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-slate-900">say ➔ <span class="text-amber-600">says</span> 🔊</div>
+                <p class="text-xs text-slate-500 mt-1">يقول (قبلها حرف a علة)</p>
+              </button>
+              <button onclick="speakText('have, has. He has a car.', this)" class="p-3.5 rounded-xl bg-rose-50/70 hover:bg-rose-100 border border-rose-200 text-right transition cursor-pointer">
+                <div class="en-text font-extrabold text-base text-rose-900">have ➔ <span class="text-rose-600">has</span> (شاذ) 🔊</div>
+                <p class="text-xs text-rose-700 mt-1">يملك (تتغير إلى has مع المفرد)</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         القسم الثالث: مكتبة الأمثلة التفاعلية (18 مثالاً)
+         ========================================================= -->
+    <section id="sec-examples" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full mb-1">الاستماع والفهم</span>
+            <h2 class="text-2xl font-extrabold text-slate-900">مكتبة الأمثلة التفاعلية (18 مثالاً)</h2>
+            <p class="text-sm text-slate-600 mt-1">اضغط على أي بطاقة لسماع نطق الجملة بالإنجليزية وإظهار الترجمة العربية والشرح النحوي.</p>
+          </div>
+
+          <!-- أزرار التصفية -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex flex-wrap bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1">
+              <button onclick="filterExamples('all')" id="ex-filter-all" class="ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-2xs cursor-pointer">الكل (18)</button>
+              <button onclick="filterExamples('routine')" id="ex-filter-routine" class="ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">العادات اليومية</button>
+              <button onclick="filterExamples('facts')" id="ex-filter-facts" class="ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">الحقائق العلمية</button>
+              <button onclick="filterExamples('negative')" id="ex-filter-negative" class="ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">النفي</button>
+              <button onclick="filterExamples('question')" id="ex-filter-question" class="ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">الأسئلة</button>
+            </div>
+            <button onclick="toggleRevealAllExamples()" id="revealAllBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">
+              👁️ إظهار كل الترجمات
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- شبكة الأمثلة -->
+      <div id="examplesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- يُملأ ديناميكياً -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         القسم الرابع: الألعاب التعليمية التفاعلية (3 ألعاب)
+         ========================================================= -->
+    <section id="sec-games" class="hidden fade-in space-y-6">
+      <!-- شريط اختيار اللعبة -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block bg-purple-50 text-purple-700 text-xs font-bold px-3 py-1 rounded-full mb-1">تعلّم باللعب</span>
+            <h2 class="text-2xl font-extrabold text-slate-900">الألعاب التعليمية التفاعلية</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button onclick="switchGame(1)" id="game-tab-1" class="game-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-indigo-600 text-white shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>⚡</span> 1. تصنيف الأفعال السريع
+            </button>
+            <button onclick="switchGame(2)" id="game-tab-2" class="game-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>🧩</span> 2. ترتيب الكلمات
+            </button>
+            <button onclick="switchGame(3)" id="game-tab-3" class="game-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>🕵️</span> 3. صائد الأخطاء
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- اللعبة 1: تصنيف الأفعال السريعة (S or No-S) -->
+      <div id="game-panel-1" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden max-w-3xl mx-auto">
+        <div class="bg-gradient-to-l from-indigo-800 to-purple-800 text-white p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-extrabold flex items-center gap-2"><span>⚡</span> لعبة تصنيف الأفعال السريعة</h3>
+            <p class="text-xs text-indigo-200">اختر صيغة الفعل الصحيحة بأسرع وقت لبناء سلسلة انتصارات!</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-white/15 px-3.5 py-1.5 rounded-xl text-center">
+              <span class="text-[11px] text-indigo-200 block">النقاط</span>
+              <span id="g1-score" class="font-extrabold text-lg">0</span>
+            </div>
+            <div class="bg-amber-500/25 border border-amber-400/40 px-3.5 py-1.5 rounded-xl text-center">
+              <span class="text-[11px] text-amber-200 block">سلسلة الفوز 🔥</span>
+              <span id="g1-streak" class="font-extrabold text-lg text-amber-300">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 text-center space-y-6">
+          <div id="g1-card" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 transition-all">
+            <span id="g1-ar-hint" class="inline-block bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full mb-3">هي تشرب القهوة كل صباح</span>
+            <p id="g1-sentence" class="en-text text-2xl sm:text-3xl font-extrabold text-slate-900">
+              She <span class="text-indigo-600 underline decoration-wavy">_____</span> coffee every morning.
+            </p>
+          </div>
+
+          <div id="g1-options" class="grid grid-cols-2 gap-4 max-w-md mx-auto">
+            <!-- أزرار الاختيار -->
+          </div>
+
+          <div id="g1-feedback" class="h-8 text-sm font-extrabold"></div>
+        </div>
+      </div>
+
+      <!-- اللعبة 2: ترتيب الكلمات لتكوين جملة (Sentence Scramble) -->
+      <div id="game-panel-2" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden max-w-3xl mx-auto">
+        <div class="bg-gradient-to-l from-emerald-800 to-teal-700 text-white p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-extrabold flex items-center gap-2"><span>🧩</span> لعبة ترتيب الكلمات لتكوين جملة</h3>
+            <p class="text-xs text-emerald-100">اضغط على الكلمات المبعثرة بالترتيب الصحيح لتكوين الجملة الإنجليزية</p>
+          </div>
+          <div class="bg-white/15 px-4 py-1.5 rounded-xl text-center">
+            <span class="text-[11px] text-emerald-100 block">الجملة</span>
+            <span id="g2-progress" class="font-extrabold text-base">1 / 6</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- الترجمة العربية المطلوبة -->
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 text-center">
+            <span class="text-xs font-bold text-emerald-700 block mb-1">كوّن الجملة الإنجليزية التي تعني:</span>
+            <p id="g2-arabic-target" class="text-lg sm:text-xl font-extrabold text-emerald-950">هو يذهب إلى المدرسة كل يوم.</p>
+          </div>
+
+          <!-- منطقة بناء الجملة (الكلمات المختارة) -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-500">جملتك (اضغط على الكلمة لإزالتها):</span>
+              <button onclick="resetGame2Current()" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">🔄 إعادة ترتيب</button>
+            </div>
+            <div id="g2-answer-zone" class="en-text min-h-[64px] p-3.5 rounded-2xl bg-slate-50 border-2 border-dashed border-indigo-300 flex flex-wrap items-center gap-2">
+              <!-- الكلمات المختارة تظهر هنا -->
+            </div>
+          </div>
+
+          <!-- بنك الكلمات المبعثرة -->
+          <div>
+            <span class="text-xs font-bold text-slate-500 block mb-2">اختر الكلمات بالترتيب:</span>
+            <div id="g2-word-bank" class="en-text flex flex-wrap items-center justify-center gap-2.5 p-4 bg-slate-100/70 rounded-2xl min-h-[70px]">
+              <!-- الكلمات المبعثرة -->
+            </div>
+          </div>
+
+          <!-- تغذية راجعة وزر التالي -->
+          <div id="g2-feedback" class="hidden rounded-2xl p-4 text-center space-y-3">
+            <p id="g2-feedback-msg" class="font-extrabold text-base"></p>
+            <button id="g2-next-btn" onclick="nextGame2()" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition cursor-pointer">
+              الجملة التالية ←
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- اللعبة 3: صائد الأخطاء النحوية (Spot the Mistake) -->
+      <div id="game-panel-3" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden max-w-3xl mx-auto">
+        <div class="bg-gradient-to-l from-purple-900 to-indigo-900 text-white p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-extrabold flex items-center gap-2"><span>🕵️</span> لعبة صائد الأخطاء النحوية</h3>
+            <p class="text-xs text-purple-200">اكتشف الخطأ في الجملة واختر التصحيح الصحيح</p>
+          </div>
+          <div class="bg-white/15 px-4 py-1.5 rounded-xl text-center">
+            <span class="text-[11px] text-purple-200 block">التحدي</span>
+            <span id="g3-progress" class="font-extrabold text-base">1 / 6</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-5 text-center">
+            <span class="inline-block bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1 rounded-full mb-2">⚠️ جملة تحتوي على خطأ نحوي</span>
+            <p id="g3-wrong-sentence" class="en-text text-xl sm:text-2xl font-extrabold text-rose-900">
+              Does she plays tennis?
+            </p>
+            <p id="g3-ar-meaning" class="text-xs text-slate-600 mt-2">المعنى المقصود: هل هي تلعب التنس؟</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <span class="text-xs font-bold text-slate-500 block">اختر الجملة الصحيحة نحوياً:</span>
+            <div id="g3-options" class="space-y-3">
+              <!-- خيارات التصحيح -->
+            </div>
+          </div>
+
+          <div id="g3-feedback" class="hidden rounded-2xl p-4 border space-y-2">
+            <p id="g3-feedback-title" class="font-extrabold text-base"></p>
+            <p id="g3-feedback-explain" class="text-sm text-slate-700"></p>
+            <div class="pt-2 text-left">
+              <button onclick="nextGame3()" class="px-5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-xl transition cursor-pointer">
+                التحدي التالي ←
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         القسم الخامس: الاختبار النهائي الشامل (10 أسئلة)
+         ========================================================= -->
+    <section id="sec-quiz" class="hidden fade-in max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        
+        <!-- رأس الاختبار -->
+        <div class="bg-gradient-to-l from-indigo-950 to-indigo-800 text-white p-6">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold">الاختبار النهائي الشامل</h2>
+              <p class="text-xs sm:text-sm text-indigo-200">10 أسئلة متنوعة تغطي الإثبات، النفي، السؤال، وإضافة s/es/ies</p>
+            </div>
+            <div class="bg-white/10 border border-white/15 px-4 py-2 rounded-xl text-center">
+              <span class="text-xs text-emerald-300 block">النتيجة</span>
+              <span id="quiz-score" class="font-extrabold text-lg">0 / 10</span>
+            </div>
+          </div>
+
+          <div class="w-full bg-white/15 rounded-full h-2.5 overflow-hidden">
+            <div id="quiz-progress-bar" class="bg-emerald-400 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+          <div class="flex justify-between text-xs text-indigo-200 mt-1.5">
+            <span id="quiz-counter">السؤال 1 من 10</span>
+            <span id="quiz-category" class="text-emerald-300 font-bold">الإثبات</span>
+          </div>
+        </div>
+
+        <!-- جسم السؤال -->
+        <div id="quiz-body" class="p-6 sm:p-8 space-y-6">
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 text-center">
+            <button onclick="speakQuizQuestion()" class="mb-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:border-indigo-500 text-indigo-700 text-xs font-bold shadow-2xs transition cursor-pointer">
+              <span>🔊</span> استمع للجملة
+            </button>
+            <p id="quiz-question-text" class="en-text text-xl sm:text-2xl font-extrabold text-slate-900 leading-relaxed">
+              <!-- نص السؤال -->
+            </p>
+          </div>
+
+          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- الخيارات -->
+          </div>
+
+          <div id="quiz-feedback" class="hidden rounded-2xl p-5 border">
+            <div class="flex items-start gap-3">
+              <span id="quiz-fb-icon" class="text-2xl">✅</span>
+              <div class="flex-1">
+                <h4 id="quiz-fb-title" class="font-extrabold text-base"></h4>
+                <p id="quiz-fb-sentence" class="en-text font-bold text-sm text-slate-900 mt-1"></p>
+                <p id="quiz-fb-ar" class="text-xs font-bold text-indigo-800 mt-0.5"></p>
+                <p id="quiz-fb-explain" class="text-xs sm:text-sm text-slate-600 mt-2 pt-2 border-t border-black/10"></p>
+              </div>
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button onclick="nextQuizStep()" id="quiz-next-btn" class="px-6 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white font-bold rounded-xl transition cursor-pointer">
+                السؤال التالي ←
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- شاشة التقييم النهائي -->
+        <div id="quiz-result" class="hidden p-8 text-center space-y-6">
+          <div id="quiz-result-emoji" class="text-6xl">🏆</div>
+          <div>
+            <h3 id="quiz-result-level" class="text-2xl sm:text-3xl font-extrabold text-slate-900">ممتاز! مستوى متقن</h3>
+            <p id="quiz-result-desc" class="text-slate-600 mt-2 text-sm sm:text-base"></p>
+          </div>
+
+          <div class="inline-flex items-center gap-6 bg-slate-50 border border-slate-200 px-8 py-5 rounded-2xl">
+            <div>
+              <span class="text-xs text-slate-500 block">الدرجة</span>
+              <span id="quiz-final-score" class="text-3xl font-extrabold text-emerald-600">10 / 10</span>
+            </div>
+            <div class="h-10 w-px bg-slate-200"></div>
+            <div>
+              <span class="text-xs text-slate-500 block">النسبة</span>
+              <span id="quiz-final-percent" class="text-3xl font-extrabold text-indigo-900">100%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="startQuiz()" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
+              <span>🔄</span> إعادة الاختبار بترتيب عشوائي
+            </button>
+            <button onclick="switchSection('games')" class="px-6 py-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-bold rounded-xl transition cursor-pointer">
+              🎮 العودة للألعاب التعليمية
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs sm:text-sm text-slate-500 mt-auto">
+    <p>منصة تعلم قواعد اللغة الإنجليزية التفاعلية • الزمن الحاضر البسيط (<span class="en-text font-semibold">Present Simple Tense</span>)</p>
+  </footer>
+
+  <!-- ==================== المنطق البرمجي الشامل ==================== -->
+  <script>
+    // ==================== 1. إعداد الصوت والنطق (Web Speech API) ====================
+    let speechRate = 1.0;
+    let currentSpeakingEl = null;
+
+    function setSpeechRate(rate) {
+      speechRate = rate;
+      const normBtn = document.getElementById('rateNormalBtn');
+      const slowBtn = document.getElementById('rateSlowBtn');
+      if (rate === 1.0) {
+        normBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-500 text-white shadow-xs transition cursor-pointer';
+        slowBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg text-indigo-100 hover:bg-white/15 transition cursor-pointer';
+      } else {
+        slowBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-500 text-white shadow-xs transition cursor-pointer';
+        normBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg text-indigo-100 hover:bg-white/15 transition cursor-pointer';
+      }
+    }
+
+    function speakText(text, el = null) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        if (currentSpeakingEl) currentSpeakingEl.classList.remove('speaking-active');
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = speechRate;
+
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Natural') || v.lang === 'en-US' || v.lang === 'en-GB'));
+        if (enVoice) utterance.voice = enVoice;
+
+        if (el) {
+          currentSpeakingEl = el;
+          el.classList.add('speaking-active');
+        }
+
+        const indicator = document.getElementById('audioIndicator');
+        indicator.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping inline-block"></span> ينطق الآن...`;
+
+        utterance.onend = () => {
+          if (el) el.classList.remove('speaking-active');
+          currentSpeakingEl = null;
+          indicator.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> سرعة النطق:`;
+        };
+        utterance.onerror = () => {
+          if (el) el.classList.remove('speaking-active');
+          currentSpeakingEl = null;
+          indicator.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> سرعة النطق:`;
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // ==================== 2. التنقل بين الأقسام ====================
+    function switchSection(secId) {
+      ['rules', 'spelling', 'examples', 'games', 'quiz'].forEach(id => {
+        const sec = document.getElementById(`sec-${id}`);
+        const nav = document.getElementById(`nav-${id}`);
+        if (id === secId) {
+          sec.classList.remove('hidden');
+          nav.className = 'nav-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigo-950 shadow-sm transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
+        } else {
+          sec.classList.add('hidden');
+          nav.className = 'nav-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-indigo-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 3. القسم الأول: صيغ الجملة وظروف التكرار ====================
+    const sentenceFormsData = {
+      affirmative: `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full">المجموعة الأولى (الجمع + I / You)</span>
+              <span class="en-text font-extrabold text-indigo-900 text-sm">Subject + Verb (Base)</span>
+            </div>
+            <p class="en-text font-extrabold text-lg text-slate-900">I / You / We / They + <span class="text-indigo-600">play</span></p>
+            <p class="text-xs sm:text-sm text-slate-600">يبقى الفعل في <strong>المصدر (بدون أي إضافات)</strong>.</p>
+            <div onclick="speakText('They play football every Friday.', this)" class="p-3 bg-white rounded-xl border border-indigo-100 hover:border-indigo-400 cursor-pointer flex items-center justify-between">
+              <div>
+                <p class="en-text font-bold text-sm text-slate-900">They <span class="text-indigo-600">play</span> football every Friday.</p>
+                <p class="text-xs text-slate-500">هم يلعبون كرة القدم كل جمعة.</p>
+              </div>
+              <span>🔊</span>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">المجموعة الثانية (المفرد الغائب)</span>
+              <span class="en-text font-extrabold text-emerald-900 text-sm">Subject + Verb + s/es/ies</span>
+            </div>
+            <p class="en-text font-extrabold text-lg text-slate-900">He / She / It + <span class="text-emerald-600">plays</span></p>
+            <p class="text-xs sm:text-sm text-slate-600">نضيف <strong>(s / es / ies)</strong> لنهاية الفعل مع المفرد الغائب.</p>
+            <div onclick="speakText('She plays tennis every Friday.', this)" class="p-3 bg-white rounded-xl border border-emerald-100 hover:border-emerald-400 cursor-pointer flex items-center justify-between">
+              <div>
+                <p class="en-text font-bold text-sm text-slate-900">She <span class="text-emerald-600">plays</span> tennis every Friday.</p>
+                <p class="text-xs text-slate-500">هي تلعب التنس كل جمعة.</p>
+              </div>
+              <span>🔊</span>
+            </div>
+          </div>
+        </div>
+      `,
+      negative: `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-rose-50/60 border-2 border-rose-200 space-y-3">
+              <span class="bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-full">مع I / You / We / They</span>
+              <p class="en-text font-extrabold text-lg text-slate-900">Subject + <span class="text-rose-600">don't</span> + Verb (المصدر)</p>
+              <div onclick="speakText('We do not like cold weather.', this)" class="p-3 bg-white rounded-xl border border-rose-100 hover:border-rose-400 cursor-pointer flex items-center justify-between">
+                <div>
+                  <p class="en-text font-bold text-sm text-slate-900">We <span class="text-rose-600">don't like</span> cold weather.</p>
+                  <p class="text-xs text-slate-500">نحن لا نحب الطقس البارد. (don't = do not)</p>
+                </div>
+                <span>🔊</span>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-amber-50/60 border-2 border-amber-200 space-y-3">
+              <span class="bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">مع He / She / It</span>
+              <p class="en-text font-extrabold text-lg text-slate-900">Subject + <span class="text-amber-700">doesn't</span> + Verb (المصدر)</p>
+              <div onclick="speakText('He doesn\'t drink coffee at night.', this)" class="p-3 bg-white rounded-xl border border-amber-100 hover:border-amber-400 cursor-pointer flex items-center justify-between">
+                <div>
+                  <p class="en-text font-bold text-sm text-slate-900">He <span class="text-amber-700">doesn't drink</span> coffee at night.</p>
+                  <p class="text-xs text-slate-500">هو لا يشرب القهوة ليلاً. (doesn't = does not)</p>
+                </div>
+                <span>🔊</span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-rose-100/80 border border-rose-300 text-rose-900 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+            <span>⚠️</span>
+            <span>تنبيه ذهبي: عند استخدام <span class="en-text underline">doesn't</span> في النفي، نحذف حرف <span class="en-text">s</span> من الفعل الأساسي ويعود للمصدر! (نقول: <span class="en-text text-emerald-800">He doesn't play</span> وليس <span class="en-text line-through text-rose-700">doesn't plays</span>).</span>
+          </div>
+        </div>
+      `,
+      question: `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-purple-50/70 border-2 border-purple-200 space-y-3">
+              <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">السؤال مع I / You / We / They</span>
+              <p class="en-text font-extrabold text-lg text-slate-900"><span class="text-purple-700">Do</span> + Subject + Verb (المصدر)?</p>
+              <div onclick="speakText('Do you speak English? Yes, I do.', this)" class="p-3 bg-white rounded-xl border border-purple-100 hover:border-purple-400 cursor-pointer flex items-center justify-between">
+                <div>
+                  <p class="en-text font-bold text-sm text-slate-900"><span class="text-purple-700">Do</span> you <span class="text-purple-700">speak</span> English?</p>
+                  <p class="text-xs text-slate-500">هل تتحدث الإنجليزية؟ (الجواب: Yes, I do / No, I don't)</p>
+                </div>
+                <span>🔊</span>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 space-y-3">
+              <span class="bg-indigo-700 text-white text-xs font-bold px-3 py-1 rounded-full">السؤال مع He / She / It</span>
+              <p class="en-text font-extrabold text-lg text-slate-900"><span class="text-indigo-700">Does</span> + Subject + Verb (المصدر)?</p>
+              <div onclick="speakText('Does she live in London? Yes, she does.', this)" class="p-3 bg-white rounded-xl border border-indigo-100 hover:border-indigo-400 cursor-pointer flex items-center justify-between">
+                <div>
+                  <p class="en-text font-bold text-sm text-slate-900"><span class="text-indigo-700">Does</span> she <span class="text-indigo-700">live</span> in London?</p>
+                  <p class="text-xs text-slate-500">هل هي تعيش في لندن؟ (لاحظ حذف s من live)</p>
+                </div>
+                <span>🔊</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+    };
+
+    function selectSentenceForm(formKey) {
+      ['affirmative', 'negative', 'question'].forEach(k => {
+        const btn = document.getElementById(`form-btn-${k}`);
+        if (k === formKey) {
+          btn.className = 'form-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-xs transition cursor-pointer';
+        } else {
+          btn.className = 'form-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        }
+      });
+      const container = document.getElementById('sentenceFormDisplay');
+      container.innerHTML = sentenceFormsData[formKey];
+    }
+
+    const frequencyAdverbs = [
+      { word: 'always', ar: 'دائماً', percent: 100, color: 'bg-emerald-500', example: 'I always brush my teeth.', exampleAr: 'أنا دائماً أنظف أسناني.' },
+      { word: 'usually', ar: 'عادةً', percent: 85, color: 'bg-teal-500', example: 'She usually walks to school.', exampleAr: 'هي عادةً تمشي إلى المدرسة.' },
+      { word: 'often', ar: 'غالباً', percent: 70, color: 'bg-indigo-500', example: 'We often visit our grandparents.', exampleAr: 'نحن غالباً نزور أجدادنا.' },
+      { word: 'sometimes', ar: 'أحياناً', percent: 50, color: 'bg-purple-500', example: 'He sometimes cooks dinner.', exampleAr: 'هو أحياناً يطبخ العشاء.' },
+      { word: 'rarely', ar: 'نادراً', percent: 15, color: 'bg-amber-500', example: 'They rarely eat fast food.', exampleAr: 'هم نادراً ما يأكلون الوجبات السريعة.' },
+      { word: 'never', ar: 'أبداً', percent: 0, color: 'bg-rose-500', example: 'I never drink soda.', exampleAr: 'أنا لا أشرب المشروبات الغازية أبداً.' }
+    ];
+
+    function renderFrequencyAdverbs() {
+      const grid = document.getElementById('frequencyGrid');
+      grid.innerHTML = frequencyAdverbs.map(item => `
+        <div onclick="speakText('${item.word}. ${item.example}', this)" class="p-4 rounded-xl border border-slate-200 hover:border-purple-400 bg-slate-50/60 hover:bg-purple-50/40 transition cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <span class="en-text font-extrabold text-base text-slate-900">${item.word}</span>
+              <span class="text-xs font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-md">${item.ar}</span>
+            </div>
+            <span class="en-text text-xs font-extrabold text-slate-600">${item.percent}% 🔊</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-2.5">
+            <div class="${item.color} h-2 rounded-full" style="width: ${item.percent}%"></div>
+          </div>
+          <p class="en-text text-xs font-bold text-slate-800">${item.example}</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">${item.exampleAr}</p>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 4. القسم الثالث: مكتبة الأمثلة التفاعلية (18 مثالاً) ====================
+    const examplesLibrary = [
+      { id: 1, cat: 'routine', catLabel: 'عادات يومية', en: 'I drink a cup of tea every morning.', ar: 'أشرب كوباً من الشاي كل صباح.', note: 'الفاعل I يأخذ الفعل في المصدر (drink) بدون s.' },
+      { id: 2, cat: 'routine', catLabel: 'عادات يومية', en: 'She goes to the gym three times a week.', ar: 'هي تذهب إلى النادي الرياضي ثلاث مرات في الأسبوع.', note: 'الفعل go ينتهي بـ o فأضفنا es مع الفاعل المفرد She.' },
+      { id: 3, cat: 'routine', catLabel: 'عادات يومية', en: 'Ahmad studies English every evening.', ar: 'أحمد يدرس اللغة الإنجليزية كل مساء.', note: 'الفعل study ينتهي بـ y قبلها ساكن، فحولناها إلى studies.' },
+      { id: 4, cat: 'routine', catLabel: 'عادات يومية', en: 'We usually have dinner at eight o\'clock.', ar: 'نحن عادةً نتناول العشاء في الساعة الثامنة.', note: 'الفاعل الجمع We يأخذ الفعل have بدون تغيير.' },
+      { id: 5, cat: 'routine', catLabel: 'عادات يومية', en: 'My father watches the news every night.', ar: 'والدي يشاهد الأخبار كل ليلة.', note: 'الفعل watch ينتهي بـ ch فأضفنا es مع المفرد My father.' },
+      { id: 6, cat: 'facts', catLabel: 'حقائق علمية', en: 'Water boils at 100 degrees Celsius.', ar: 'يغلي الماء عند درجة حرارة 100 مئوية.', note: 'الماء (Water) اسم غير معدود يعامل معاملة المفرد (boils).' },
+      { id: 7, cat: 'facts', catLabel: 'حقائق علمية', en: 'The Earth revolves around the Sun.', ar: 'تدور الأرض حول الشمس.', note: 'حقيقة علمية ثابتة، والفاعل مفرد (The Earth) لذا أضفنا s.' },
+      { id: 8, cat: 'facts', catLabel: 'حقائق علمية', en: 'Cats like milk and fish.', ar: 'القطط تحب الحليب والسمك.', note: 'الفاعل جمع (Cats) لذا جاء الفعل like في المصدر.' },
+      { id: 9, cat: 'facts', catLabel: 'حقائق علمية', en: 'Plants need water and sunlight to grow.', ar: 'تحتاج النباتات إلى الماء وضوء الشمس لتنمو.', note: 'الفاعل جمع (Plants) يأخذ الفعل need بدون s.' },
+      { id: 10, cat: 'facts', catLabel: 'حقائق علمية', en: 'A magnet attracts iron.', ar: 'المغناطيس يجذب الحديد.', note: 'حقيقة علمية، الفاعل مفرد (A magnet) يأخذ attracts.' },
+      { id: 11, cat: 'negative', catLabel: 'النفي', en: 'I don\'t eat meat because I am vegetarian.', ar: 'أنا لا آكل اللحم لأنني نباتي.', note: 'نستخدم don\'t لنفي الجملة مع الضمير I.' },
+      { id: 12, cat: 'negative', catLabel: 'النفي', en: 'Sara doesn\'t drive a car to work.', ar: 'سارة لا تقود سيارة إلى العمل.', note: 'استخدمنا doesn\'t للمفرد وحذفنا s من الفعل drive.' },
+      { id: 13, cat: 'negative', catLabel: 'النفي', en: 'They don\'t live in this city anymore.', ar: 'هم لم يعودوا يعيشون في هذه المدينة.', note: 'نستخدم don\'t مع ضمير الجمع They.' },
+      { id: 14, cat: 'negative', catLabel: 'النفي', en: 'It doesn\'t rain much in the desert.', ar: 'لا تمطر السماء كثيراً في الصحراء.', note: 'مع الضمير It نستخدم doesn\'t ثم الفعل في المصدر rain.' },
+      { id: 15, cat: 'question', catLabel: 'الأسئلة', en: 'Do you play any musical instruments?', ar: 'هل تعزف على أي آلة موسيقية؟', note: 'نبدأ السؤال بـ Do لأن الفاعل هو you.' },
+      { id: 16, cat: 'question', catLabel: 'الأسئلة', en: 'Does your brother work in a hospital?', ar: 'هل يعمل أخوك في مستشفى؟', note: 'بدأنا السؤال بـ Does لأن الفاعل (your brother) مفرد.' },
+      { id: 17, cat: 'question', catLabel: 'الأسئلة', en: 'Where do they spend their summer holiday?', ar: 'أين يقضون عطلتهم الصيفية؟', note: 'أداة الاستفهام Where تسبق الفعل المساعد do.' },
+      { id: 18, cat: 'question', catLabel: 'الأسئلة', en: 'What time does the lesson start?', ar: 'في أي وقت يبدأ الدرس؟', note: 'الدرس مفرد (the lesson) لذا استخدمنا does وجاء start في المصدر.' }
+    ];
+
+    let activeExFilter = 'all';
+    let revealAllEx = false;
+    let revealedExIds = new Set();
+
+    function renderExamplesLibrary() {
+      const container = document.getElementById('examplesContainer');
+      const filtered = examplesLibrary.filter(item => activeExFilter === 'all' || item.cat === activeExFilter);
+
+      const badgeStyles = {
+        routine: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        facts: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        negative: 'bg-rose-50 text-rose-700 border-rose-200',
+        question: 'bg-purple-50 text-purple-700 border-purple-200'
+      };
+
+      container.innerHTML = filtered.map(item => {
+        const isShown = revealAllEx || revealedExIds.has(item.id);
+        return `
+          <div id="ex-card-${item.id}" onclick="onExampleCardClick(${item.id}, this)"
+               class="bg-white rounded-2xl p-5 border-2 border-slate-200/80 hover:border-indigo-500 shadow-2xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3 group">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeStyles[item.cat]}">${item.catLabel}</span>
+              <span class="text-xs font-bold text-indigo-600 bg-indigo-50 group-hover:bg-indigo-600 group-hover:text-white px-2.5 py-1 rounded-lg transition">🔊 انطق وترجم</span>
+            </div>
+
+            <p class="en-text text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+              ${item.en}
+            </p>
+
+            <div class="pt-2.5 border-t border-slate-100">
+              ${
+                isShown
+                  ? `<div class="fade-in space-y-1.5">
+                       <p class="text-sm font-extrabold text-emerald-800">🇸🇦 ${item.ar}</p>
+                       <p class="text-xs text-slate-500 bg-slate-50 p-2 rounded-lg border border-slate-100">💡 ${item.note}</p>
+                     </div>`
+                  : `<p class="text-xs text-slate-400">👆 اضغط للاستماع وإظهار الترجمة والشرح</p>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function onExampleCardClick(id, cardEl) {
+      const item = examplesLibrary.find(x => x.id === id);
+      if (!item) return;
+      if (!revealedExIds.has(id)) {
+        revealedExIds.add(id);
+        renderExamplesLibrary();
+        const freshCard = document.getElementById(`ex-card-${id}`);
+        speakText(item.en, freshCard);
+      } else {
+        speakText(item.en, cardEl);
+      }
+    }
+
+    function filterExamples(cat) {
+      activeExFilter = cat;
+      ['all', 'routine', 'facts', 'negative', 'question'].forEach(c => {
+        const btn = document.getElementById(`ex-filter-${c}`);
+        btn.className = c === cat
+          ? 'ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-2xs cursor-pointer'
+          : 'ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer';
+      });
+      renderExamplesLibrary();
+    }
+
+    function toggleRevealAllExamples() {
+      revealAllEx = !revealAllEx;
+      document.getElementById('revealAllBtn').textContent = revealAllEx ? '🙈 إخفاء الترجمات' : '👁️ إظهار كل الترجمات';
+      if (!revealAllEx) revealedExIds.clear();
+      renderExamplesLibrary();
+    }
+
+    // ==================== 5. القسم الرابع: الألعاب التعليمية الثلاث ====================
+    function switchGame(num) {
+      [1, 2, 3].forEach(n => {
+        const panel = document.getElementById(`game-panel-${n}`);
+        const tab = document.getElementById(`game-tab-${n}`);
+        if (n === num) {
+          panel.classList.remove('hidden');
+          tab.className = 'game-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-indigo-600 text-white shadow-sm transition flex items-center justify-center gap-2 cursor-pointer';
+        } else {
+          panel.classList.add('hidden');
+          tab.className = 'game-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center gap-2 cursor-pointer';
+        }
+      });
+    }
+
+    // --- اللعبة 1: تصنيف الأفعال السريعة ---
+    const game1Pool = [
+      { before: 'She ', after: ' coffee every morning.', ar: 'هي تشرب القهوة كل صباح.', opts: ['drink', 'drinks'], ans: 'drinks' },
+      { before: 'They ', after: ' football in the park.', ar: 'هم يلعبون كرة القدم في الحديقة.', opts: ['play', 'plays'], ans: 'play' },
+      { before: 'My brother ', after: ' to school by bus.', ar: 'أخي يذهب إلى المدرسة بالحافلة.', opts: ['go', 'goes'], ans: 'goes' },
+      { before: 'I ', after: ' my homework every day.', ar: 'أنا أؤدي واجبي المنزلي كل يوم.', opts: ['do', 'does'], ans: 'do' },
+      { before: 'The baby ', after: ' when he is hungry.', ar: 'الطفل يبكي عندما يكون جائعاً.', opts: ['cry', 'cries'], ans: 'cries' },
+      { before: 'We ', after: ' English at school.', ar: 'نحن ندرس الإنجليزية في المدرسة.', opts: ['study', 'studies'], ans: 'study' },
+      { before: 'Ali ', after: ' TV in the evening.', ar: 'علي يشاهد التلفاز في المساء.', opts: ['watch', 'watches'], ans: 'watches' },
+      { before: 'Birds ', after: ' south in winter.', ar: 'تطير الطيور جنوباً في الشتاء.', opts: ['fly', 'flies'], ans: 'fly' },
+      { before: 'Sara ', after: ' a very nice voice.', ar: 'سارة لديها صوت جميل جداً.', opts: ['have', 'has'], ans: 'has' },
+      { before: 'You ', after: ' very fast!', ar: 'أنت تركض بسرعة كبيرة!', opts: ['run', 'runs'], ans: 'run' }
+    ];
+
+    let g1Index = 0;
+    let g1Score = 0;
+    let g1Streak = 0;
+    let g1Locked = false;
+
+    function loadGame1() {
+      g1Locked = false;
+      const item = game1Pool[g1Index % game1Pool.length];
+      document.getElementById('g1-ar-hint').textContent = item.ar;
+      document.getElementById('g1-sentence').innerHTML = `${item.before}<span id="g1-blank" class="text-indigo-600 underline decoration-wavy px-2">_____</span>${item.after}`;
+      document.getElementById('g1-feedback').textContent = '';
+
+      const optsEl = document.getElementById('g1-options');
+      optsEl.innerHTML = item.opts.map(opt => `
+        <button onclick="checkGame1('${opt}')" class="en-text py-4 px-6 rounded-2xl border-2 border-slate-200 hover:border-indigo-600 bg-white hover:bg-indigo-50 text-slate-900 font-extrabold text-xl shadow-2xs transition cursor-pointer">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function checkGame1(choice) {
+      if (g1Locked) return;
+      g1Locked = true;
+      const item = game1Pool[g1Index % game1Pool.length];
+      const fb = document.getElementById('g1-feedback');
+      const card = document.getElementById('g1-card');
+      const fullSentence = `${item.before}${item.ans}${item.after}`;
+
+      document.getElementById('g1-blank').textContent = item.ans;
+
+      if (choice === item.ans) {
+        g1Score += 10;
+        g1Streak++;
+        fb.textContent = '🎉 أحسنت! إجابة صحيحة (+10 نقاط)';
+        fb.className = 'h-8 text-sm font-extrabold text-emerald-600';
+        card.classList.add('border-emerald-400', 'bg-emerald-50/50');
+      } else {
+        g1Streak = 0;
+        fb.textContent = `❌ خطأ! الصواب هو (${item.ans})`;
+        fb.className = 'h-8 text-sm font-extrabold text-rose-600';
+        card.classList.add('border-rose-400', 'bg-rose-50/50', 'shake-anim');
+      }
+
+      document.getElementById('g1-score').textContent = g1Score;
+      document.getElementById('g1-streak').textContent = g1Streak;
+      speakText(fullSentence);
+
+      setTimeout(() => {
+        card.className = 'bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 transition-all';
+        g1Index++;
+        loadGame1();
+      }, 1500);
+    }
+
+    // --- اللعبة 2: ترتيب الكلمات لتكوين جملة ---
+    const game2Levels = [
+      { words: ['He', 'goes', 'to', 'school', 'every day.'], ar: 'هو يذهب إلى المدرسة كل يوم.' },
+      { words: ['She', 'always', 'drinks', 'milk', 'in the morning.'], ar: 'هي دائماً تشرب الحليب في الصباح.' },
+      { words: ['They', "don't", 'play', 'tennis', 'on Mondays.'], ar: 'هم لا يلعبون التنس أيام الإثنين.' },
+      { words: ['Does', 'your father', 'work', 'in', 'a bank?'], ar: 'هل يعمل والدك في بنك؟' },
+      { words: ['The sun', 'rises', 'in', 'the east.'], ar: 'تشرق الشمس من الشرق.' },
+      { words: ['We', 'usually', 'visit', 'our grandparents', 'on Fridays.'], ar: 'نحن عادةً نزور أجدادنا أيام الجمعة.' }
+    ];
+
+    let g2Idx = 0;
+    let g2Bank = [];
+    let g2Selected = [];
+    let g2Solved = false;
+
+    function initGame2() {
+      g2Solved = false;
+      const lvl = game2Levels[g2Idx];
+      document.getElementById('g2-progress').textContent = `${g2Idx + 1} / ${game2Levels.length}`;
+      document.getElementById('g2-arabic-target').textContent = lvl.ar;
+      document.getElementById('g2-feedback').classList.add('hidden');
+
+      g2Selected = [];
+      g2Bank = lvl.words.map((w, i) => ({ id: i, text: w }));
+      // خلط الكلمات
+      for (let i = g2Bank.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [g2Bank[i], g2Bank[j]] = [g2Bank[j], g2Bank[i]];
+      }
+      renderGame2();
+    }
+
+    function renderGame2() {
+      const answerZone = document.getElementById('g2-answer-zone');
+      const bankZone = document.getElementById('g2-word-bank');
+
+      if (g2Selected.length === 0) {
+        answerZone.innerHTML = `<span class="text-xs text-slate-400 font-arabic mx-auto">اضغط على الكلمات في الأسفل لترتيبها هنا...</span>`;
+      } else {
+        answerZone.innerHTML = g2Selected.map((wObj, idx) => `
+          <button onclick="removeWordFromG2(${idx})" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm sm:text-base shadow-xs hover:bg-indigo-700 transition cursor-pointer">
+            ${wObj.text}
+          </button>
+        `).join('');
+      }
+
+      bankZone.innerHTML = g2Bank.map(wObj => {
+        const isUsed = g2Selected.some(s => s.id === wObj.id);
+        return `
+          <button onclick="addWordToG2(${wObj.id})" ${isUsed || g2Solved ? 'disabled' : ''}
+                  class="px-3.5 py-2 rounded-xl font-bold text-sm sm:text-base border-2 transition ${
+                    isUsed
+                      ? 'bg-slate-200 border-slate-200 text-slate-400 opacity-40 cursor-default'
+                      : 'bg-white border-slate-300 hover:border-emerald-500 text-slate-900 shadow-2xs cursor-pointer'
+                  }">
+            ${wObj.text}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function addWordToG2(id) {
+      if (g2Solved) return;
+      const wordObj = g2Bank.find(w => w.id === id);
+      if (!wordObj || g2Selected.some(s => s.id === id)) return;
+      g2Selected.push(wordObj);
+      renderGame2();
+
+      const lvl = game2Levels[g2Idx];
+      if (g2Selected.length === lvl.words.length) {
+        checkGame2Completion();
+      }
+    }
+
+    function removeWordFromG2(selectedIdx) {
+      if (g2Solved) return;
+      g2Selected.splice(selectedIdx, 1);
+      document.getElementById('g2-feedback').classList.add('hidden');
+      renderGame2();
+    }
+
+    function resetGame2Current() {
+      if (g2Solved) return;
+      g2Selected = [];
+      document.getElementById('g2-feedback').classList.add('hidden');
+      renderGame2();
+    }
+
+    function checkGame2Completion() {
+      const lvl = game2Levels[g2Idx];
+      const userSentence = g2Selected.map(w => w.text).join(' ');
+      const targetSentence = lvl.words.join(' ');
+      const fbBox = document.getElementById('g2-feedback');
+      const fbMsg = document.getElementById('g2-feedback-msg');
+      const nextBtn = document.getElementById('g2-next-btn');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+
+      if (userSentence === targetSentence) {
+        g2Solved = true;
+        fbBox.classList.add('bg-emerald-50', 'border', 'border-emerald-300', 'fade-in');
+        fbMsg.textContent = `🎉 رائع! الجملة صحيحة: "${targetSentence}"`;
+        fbMsg.className = 'font-extrabold text-base text-emerald-800';
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = g2Idx === game2Levels.length - 1 ? 'إعادة اللعبة من البداية 🔄' : 'الجملة التالية ←';
+        speakText(targetSentence);
+        renderGame2();
+      } else {
+        fbBox.classList.add('bg-rose-50', 'border', 'border-rose-300', 'fade-in');
+        fbMsg.textContent = '❌ الترتيب غير صحيح بعد، اضغط على الكلمات لتعديل الترتيب!';
+        fbMsg.className = 'font-extrabold text-sm text-rose-700';
+        nextBtn.classList.add('hidden');
+      }
+    }
+
+    function nextGame2() {
+      g2Idx = (g2Idx + 1) % game2Levels.length;
+      initGame2();
+    }
+
+    // --- اللعبة 3: صائد الأخطاء النحوية ---
+    const game3Challenges = [
+      {
+        wrong: 'Does she plays tennis?',
+        ar: 'هل هي تلعب التنس؟',
+        options: ['Does she play tennis?', 'Do she plays tennis?', 'Does she playing tennis?'],
+        correct: 0,
+        explain: 'بعد الفعل المساعد (Does) في السؤال يجب أن يأتي الفعل الأساسي في المصدر بدون حرف s.'
+      },
+      {
+        wrong: "He don't like spicy food.",
+        ar: 'هو لا يحب الطعام الحار.',
+        options: ["He doesn't likes spicy food.", "He doesn't like spicy food.", "He not like spicy food."],
+        correct: 1,
+        explain: 'مع الضمير المفرد (He) نستخدم (doesn\'t) للنفي، ويأتي بعدها الفعل في المصدر (like).'
+      },
+      {
+        wrong: 'My sister study medicine at university.',
+        ar: 'أختي تدرس الطب في الجامعة.',
+        options: ['My sister studys medicine at university.', 'My sister studies medicine at university.', 'My sister studying medicine at university.'],
+        correct: 1,
+        explain: 'الفاعل مفرد (My sister)، والفعل (study) ينتهي بـ y قبلها حرف ساكن، لذا نحولها إلى (studies).'
+      },
+      {
+        wrong: 'Do your friends lives near here?',
+        ar: 'هل يعيش أصدقاؤك بالقرب من هنا؟',
+        options: ['Does your friends live near here?', 'Do your friends live near here?', 'Do your friends living near here?'],
+        correct: 1,
+        explain: 'الفاعل جمع (your friends) فيأخذ (Do)، ويجب أن يكون الفعل في المصدر (live) بدون s.'
+      },
+      {
+        wrong: 'The train leave at six o\'clock.',
+        ar: 'يغادر القطار في الساعة السادسة.',
+        options: ['The train leaves at six o\'clock.', 'The train leaving at six o\'clock.', 'The train are leave at six o\'clock.'],
+        correct: 0,
+        explain: 'القطار مفرد (The train) والوقت جدول ثابت، لذا نضيف s للفعل ليصبح (leaves).'
+      },
+      {
+        wrong: 'She go to work every day.',
+        ar: 'هي تذهب إلى العمل كل يوم.',
+        options: ['She gos to work every day.', 'She goes to work every day.', 'She going to work every day.'],
+        correct: 1,
+        explain: 'مع الفاعل المفرد (She) والفعل المنتهي بحرف (o)، نضيف (es) ليصبح (goes).'
+      }
+    ];
+
+    let g3Idx = 0;
+    let g3Answered = false;
+
+    function initGame3() {
+      g3Answered = false;
+      const ch = game3Challenges[g3Idx];
+      document.getElementById('g3-progress').textContent = `${g3Idx + 1} / ${game3Challenges.length}`;
+      document.getElementById('g3-wrong-sentence').textContent = ch.wrong;
+      document.getElementById('g3-ar-meaning').textContent = `المعنى المقصود: ${ch.ar}`;
+      document.getElementById('g3-feedback').classList.add('hidden');
+
+      const optsEl = document.getElementById('g3-options');
+      optsEl.innerHTML = ch.options.map((opt, i) => `
+        <button onclick="checkGame3(${i})" class="g3-opt-btn w-full text-left en-text p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-500 bg-white hover:bg-indigo-50/40 font-bold text-base text-slate-900 transition cursor-pointer">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function checkGame3(selectedIdx) {
+      if (g3Answered) return;
+      g3Answered = true;
+      const ch = game3Challenges[g3Idx];
+      const isRight = selectedIdx === ch.correct;
+
+      const btns = document.querySelectorAll('.g3-opt-btn');
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('cursor-pointer', 'hover:border-indigo-500');
+        if (idx === ch.correct) {
+          btn.className = 'g3-opt-btn w-full text-left en-text p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-extrabold text-base text-emerald-900';
+        } else if (idx === selectedIdx && !isRight) {
+          btn.className = 'g3-opt-btn w-full text-left en-text p-4 rounded-xl border-2 border-rose-500 bg-rose-50 font-bold text-base text-rose-900';
+        } else {
+          btn.className = 'g3-opt-btn w-full text-left en-text p-4 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-400 font-bold text-base opacity-60';
+        }
+      });
+
+      const fb = document.getElementById('g3-feedback');
+      const title = document.getElementById('g3-feedback-title');
+      const explain = document.getElementById('g3-feedback-explain');
+
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+      if (isRight) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-300', 'fade-in');
+        title.textContent = '🕵️ أحسنت! لقد اصطدت الخطأ وصححته بنجاح.';
+        title.className = 'font-extrabold text-base text-emerald-800';
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-300', 'fade-in');
+        title.textContent = '💡 ليست هذه الإجابة الصحيحة، انظر للتصحيح باللون الأخضر:';
+        title.className = 'font-extrabold text-base text-rose-800';
+      }
+      explain.textContent = `القاعدة: ${ch.explain}`;
+      speakText(ch.options[ch.correct]);
+    }
+
+    function nextGame3() {
+      g3Idx = (g3Idx + 1) % game3Challenges.length;
+      initGame3();
+    }
+
+    // ==================== 6. القسم الخامس: الاختبار النهائي الشامل ====================
+    const quizBank = [
+      {
+        category: 'قواعد إضافة s/es/ies',
+        q: 'Omar _____ his homework every afternoon.',
+        options: ['do', 'does', 'dos', 'doing'],
+        correct: 'does',
+        full: 'Omar does his homework every afternoon.',
+        ar: 'عمر يؤدي واجبه المنزلي كل عصر.',
+        explain: 'الفعل do ينتهي بحرف o، ومع الفاعل المفرد (Omar) نضيف es ليصبح does.'
+      },
+      {
+        category: 'النفي (Negative)',
+        q: 'Sara _____ eat fast food.',
+        options: ["don't", "doesn't", "isn't", "not"],
+        correct: "doesn't",
+        full: "Sara doesn't eat fast food.",
+        ar: 'سارة لا تأكل الوجبات السريعة.',
+        explain: 'الفاعل مفرد (Sara) لذا ننفي الجملة باستخدام doesn\'t.'
+      },
+      {
+        category: 'السؤال (Question)',
+        q: '_____ your parents live in Damascus?',
+        options: ['Does', 'Is', 'Do', 'Are'],
+        correct: 'Do',
+        full: 'Do your parents live in Damascus?',
+        ar: 'هل يعيش والداك في دمشق؟',
+        explain: 'كلمة (your parents) تعني الوالدين وهي جمع، لذا نبدأ السؤال بـ Do.'
+      },
+      {
+        category: 'قواعد إضافة s/es/ies',
+        q: 'A bird _____ in the sky.',
+        options: ['fly', 'flys', 'flies', 'flying'],
+        correct: 'flies',
+        full: 'A bird flies in the sky.',
+        ar: 'يطير الطائر في السماء.',
+        explain: 'الفعل fly ينتهي بـ y قبلها حرف ساكن (l)، فتُقلب إلى ies مع الفاعل المفرد.'
+      },
+      {
+        category: 'ظروف التكرار',
+        q: 'We _____ go to the beach in summer.',
+        options: ['usually', 'usually goes', 'are usually', 'usually going'],
+        correct: 'usually',
+        full: 'We usually go to the beach in summer.',
+        ar: 'نحن عادةً نذهب إلى الشاطئ في الصيف.',
+        explain: 'ظرف التكرار usually يأتي قبل الفعل الأساسي، والفاعل We يأخذ go بدون s.'
+      },
+      {
+        category: 'السؤال (Question)',
+        q: 'What time _____ the movie start?',
+        options: ['do', 'does', 'is', 'are'],
+        correct: 'does',
+        full: 'What time does the movie start?',
+        ar: 'في أي وقت يبدأ الفيلم؟',
+        explain: 'الفيلم (the movie) اسم مفرد، لذا نستخدم الفعل المساعد does.'
+      },
+      {
+        category: 'قواعد إضافة s/es/ies',
+        q: 'He _____ football with his friends every weekend.',
+        options: ['play', 'plaies', 'plays', 'playing'],
+        correct: 'plays',
+        full: 'He plays football with his friends every weekend.',
+        ar: 'هو يلعب كرة القدم مع أصدقائه كل عطلة نهاية أسبوع.',
+        explain: 'الفعل play ينتهي بحرف y قبله حرف علة (a)، لذا نضيف s فقط.'
+      },
+      {
+        category: 'النفي (Negative)',
+        q: 'He doesn\'t _____ early on Fridays.',
+        options: ['wakes up', 'wake up', 'waking up', 'woke up'],
+        correct: 'wake up',
+        full: "He doesn't wake up early on Fridays.",
+        ar: 'هو لا يستيقظ باكراً أيام الجمعة.',
+        explain: 'بعد doesn\'t يأتي الفعل دائماً في المصدر بدون s (wake up).'
+      },
+      {
+        category: 'الحقائق العلمية',
+        q: 'The Earth _____ around the Sun.',
+        options: ['move', 'moves', 'moving', 'is move'],
+        correct: 'moves',
+        full: 'The Earth moves around the Sun.',
+        ar: 'تتحرك الأرض حول الشمس.',
+        explain: 'حقيقة علمية ثابتة، والفاعل مفرد (The Earth) فيأخذ moves.'
+      },
+      {
+        category: 'قواعد إضافة s/es/ies',
+        q: 'My mother _____ the dishes after dinner.',
+        options: ['wash', 'washs', 'washes', 'washing'],
+        correct: 'washes',
+        full: 'My mother washes the dishes after dinner.',
+        ar: 'والدتي تغسل الأطباق بعد العشاء.',
+        explain: 'الفعل wash ينتهي بـ sh، فنضيف es مع المفرد (My mother).'
+      }
+    ];
+
+    let activeQuiz = [];
+    let qIndex = 0;
+    let qScore = 0;
+    let qLocked = false;
+
+    function startQuiz() {
+      activeQuiz = [...quizBank].sort(() => Math.random() - 0.5);
+      qIndex = 0;
+      qScore = 0;
+      qLocked = false;
+
+      document.getElementById('quiz-body').classList.remove('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      renderQuizStep();
+    }
+
+    function renderQuizStep() {
+      qLocked = false;
+      const item = activeQuiz[qIndex];
+      const total = activeQuiz.length;
+
+      document.getElementById('quiz-score').textContent = `${qScore} / ${total}`;
+      document.getElementById('quiz-counter').textContent = `السؤال ${qIndex + 1} من ${total}`;
+      document.getElementById('quiz-category').textContent = item.category;
+      document.getElementById('quiz-progress-bar').style.width = `${((qIndex + 1) / total) * 100}%`;
+
+      document.getElementById('quiz-question-text').innerHTML = item.q.replace('_____', '<span id="quiz-blank" class="text-indigo-600 border-b-4 border-indigo-500 px-3">_____</span>');
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      const optsContainer = document.getElementById('quiz-options');
+      optsContainer.innerHTML = item.options.map(opt => `
+        <button onclick="answerQuiz('${opt.replace(/'/g, "\\'")}')" class="q-opt-btn en-text py-3.5 px-5 rounded-xl border-2 border-slate-200 hover:border-indigo-500 bg-white hover:bg-indigo-50/40 font-extrabold text-lg text-slate-900 transition cursor-pointer">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function speakQuizQuestion() {
+      const item = activeQuiz[qIndex];
+      if (!item) return;
+      speakText(qLocked ? item.full : item.q.replace('_____', '...'));
+    }
+
+    function answerQuiz(selected) {
+      if (qLocked) return;
+      qLocked = true;
+      const item = activeQuiz[qIndex];
+      const isRight = selected === item.correct;
+
+      if (isRight) {
+        qScore++;
+        document.getElementById('quiz-score').textContent = `${qScore} / ${activeQuiz.length}`;
+      }
+
+      const blank = document.getElementById('quiz-blank');
+      blank.textContent = item.correct;
+      blank.className = isRight
+        ? 'text-emerald-700 border-b-4 border-emerald-500 px-2'
+        : 'text-rose-700 border-b-4 border-rose-500 px-2';
+
+      document.querySelectorAll('.q-opt-btn').forEach(btn => {
+        btn.disabled = true;
+        btn.classList.remove('cursor-pointer', 'hover:border-indigo-500');
+        const val = btn.textContent.trim();
+        if (val === item.correct) {
+          btn.className = 'q-opt-btn en-text py-3.5 px-5 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-extrabold text-lg text-emerald-900';
+        } else if (val === selected && !isRight) {
+          btn.className = 'q-opt-btn en-text py-3.5 px-5 rounded-xl border-2 border-rose-500 bg-rose-50 font-extrabold text-lg text-rose-900';
+        } else {
+          btn.className = 'q-opt-btn en-text py-3.5 px-5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-400 font-bold text-lg opacity-60';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+      fb.classList.add(isRight ? 'bg-emerald-50' : 'bg-rose-50', 'border', isRight ? 'border-emerald-300' : 'border-rose-300', 'fade-in');
+
+      document.getElementById('quiz-fb-icon').textContent = isRight ? '✅' : '❌';
+      const titleEl = document.getElementById('quiz-fb-title');
+      titleEl.textContent = isRight ? 'إجابة صحيحة!' : `إجابة خاطئة — الصواب: ${item.correct}`;
+      titleEl.className = isRight ? 'font-extrabold text-base text-emerald-800' : 'font-extrabold text-base text-rose-800';
+
+      document.getElementById('quiz-fb-sentence').textContent = `🔊 ${item.full}`;
+      document.getElementById('quiz-fb-ar').textContent = `الترجمة: ${item.ar}`;
+      document.getElementById('quiz-fb-explain').textContent = `التفسير: ${item.explain}`;
+
+      document.getElementById('quiz-next-btn').textContent = qIndex === activeQuiz.length - 1 ? 'عرض النتيجة النهائية 🏆' : 'السؤال التالي ←';
+      speakText(item.full);
+    }
+
+    function nextQuizStep() {
+      if (qIndex < activeQuiz.length - 1) {
+        qIndex++;
+        renderQuizStep();
+      } else {
+        showFinalQuizResult();
+      }
+    }
+
+    function showFinalQuizResult() {
+      document.getElementById('quiz-body').classList.add('hidden');
+      const resEl = document.getElementById('quiz-result');
+      resEl.classList.remove('hidden');
+      resEl.classList.add('fade-in');
+
+      const total = activeQuiz.length;
+      const pct = Math.round((qScore / total) * 100);
+      document.getElementById('quiz-final-score').textContent = `${qScore} / ${total}`;
+      document.getElementById('quiz-final-percent').textContent = `${pct}%`;
+
+      const emoji = document.getElementById('quiz-result-emoji');
+      const level = document.getElementById('quiz-result-level');
+      const desc = document.getElementById('quiz-result-desc');
+
+      if (pct >= 90) {
+        emoji.textContent = '🏆';
+        level.textContent = 'ممتاز! إتقان تام للزمن الحاضر البسيط';
+        desc.textContent = 'أداء استثنائي! أنت تتقن استخدام الحاضر البسيط في الإثبات والنفي والسؤال.';
+      } else if (pct >= 70) {
+        emoji.textContent = '🌟';
+        level.textContent = 'جيد جداً! مستوى متقدم';
+        desc.textContent = 'نتيجة رائعة! يمكنك تجربة الألعاب التعليمية لترسيخ القواعد بنسبة 100%.';
+      } else {
+        emoji.textContent = '📚';
+        level.textContent = 'بداية جيدة! تحتاج لمزيد من التدريب';
+        desc.textContent = 'ننصحك بمراجعة قسم القواعد وإضافة s/es/ies ثم إعادة الاختبار.';
+      }
+    }
+
+    // ==================== 7. التهيئة عند تحميل الصفحة ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('speechAlert').classList.remove('hidden');
+      }
+      selectSentenceForm('affirmative');
+      renderFrequencyAdverbs();
+      renderExamplesLibrary();
+      loadGame1();
+      initGame2();
+      initGame3();
+      startQuiz();
+    });
+  </script>
+</body>
+</html>
+```
