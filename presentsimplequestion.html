@@ -1,0 +1,1716 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الحاضر البسيط: الاستفهام والأجوبة القصيرة | Present Simple Questions & Short Answers</title>
+  <!-- خطوط Google: Cairo للعربية و Inter للإنجليزية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            deepBlue: {
+              800: '#16324F',
+              900: '#0B1D33',
+            },
+            skyBrand: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+            },
+            tealBrand: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #F3F8FC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .en-text {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    @keyframes speakRipple {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45);
+        border-color: #0D9488;
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(13, 148, 136, 0);
+        border-color: #0EA5E9;
+      }
+    }
+    .speaking-active {
+      animation: speakRipple 1.15s infinite;
+      background-color: #F0FDFA !important;
+      border-color: #0D9488 !important;
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shakeBox {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .shake-anim {
+      animation: shakeBox 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== الشريط العلوي والتنقل ==================== -->
+  <header class="bg-gradient-to-l from-deepBlue-900 via-deepBlue-800 to-skyBrand-700 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- الشعار والعنوان -->
+      <div class="flex items-center gap-3">
+        <div class="bg-white/15 backdrop-blur-xs p-2.5 rounded-2xl border border-white/20">
+          <svg class="w-7 h-7 text-tealBrand-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-2xl font-black tracking-tight leading-snug">
+            الحاضر البسيط: الاستفهام والأجوبة القصيرة
+          </h1>
+          <p class="en-text text-xs sm:text-sm text-skyBrand-100 font-semibold">
+            Present Simple: Questions &amp; Short Answers
+          </p>
+        </div>
+      </div>
+
+      <!-- أزرار التحكم بسرعة النطق والمؤثرات -->
+      <div class="flex items-center gap-2 bg-white/10 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-white/15">
+        <span id="speechIndicator" class="text-xs font-bold text-tealBrand-100 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-tealBrand-500 inline-block"></span>
+          سرعة النطق:
+        </span>
+        <button id="speedNormBtn" onclick="setSpeechSpeed(1.0)" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-tealBrand-600 text-white shadow-2xs transition cursor-pointer">
+          عادي 1.0x
+        </button>
+        <button id="speedSlowBtn" onclick="setSpeechSpeed(0.75)" class="px-2.5 py-1 text-xs font-bold rounded-lg text-skyBrand-100 hover:bg-white/15 transition cursor-pointer">
+          بطيء 0.75x 🐢
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط التبويبات الأربعة -->
+    <nav class="bg-deepBlue-900/75 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 flex gap-2 overflow-x-auto py-2">
+        <button onclick="switchTab('rules')" id="tab-rules" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-deepBlue-900 shadow-sm transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+          <span>📘</span> الشرح وباني الأسئلة
+        </button>
+        <button onclick="switchTab('dialogues')" id="tab-dialogues" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-skyBrand-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+          <span>💬</span> 16 حواراً ناطقاً
+        </button>
+        <button onclick="switchTab('games')" id="tab-games" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-skyBrand-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+          <span>🎮</span> الألعاب التفاعلية (3)
+        </button>
+        <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-skyBrand-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+          <span>🏆</span> الاختبار الشامل (20 سؤالاً)
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- تنبيه دعم النطق -->
+  <div id="speechWarning" class="hidden max-w-7xl mx-auto mt-4 px-4">
+    <div class="bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3 rounded-xl text-sm font-semibold">
+      ⚠️ متصفحك الحالي لا يدعم النطق الصوتي التلقائي، لكن يمكنك الاستفادة من الشروحات وباني الأسئلة والألعاب والاختبار بالكامل.
+    </div>
+  </div>
+
+  <!-- ==================== المحتوى الرئيسي ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- =========================================================
+         التبويب 1: الشرح والقواعد التفاعلية + باني الأسئلة والأجوبة
+         ========================================================= -->
+    <section id="sec-rules" class="fade-in space-y-7">
+
+      <!-- 1. قاعدة تكوين السؤال بـ Do / Does -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/90 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block bg-skyBrand-50 text-skyBrand-700 text-xs font-bold px-3 py-1 rounded-full mb-1.5">أولاً: أسئلة (نعم / لا) • Yes / No Questions</span>
+            <h2 class="text-2xl font-black text-deepBlue-900">كيف نكوّن السؤال باستخدام <span class="en-text text-tealBrand-600">Do</span> و <span class="en-text text-skyBrand-600">Does</span>؟</h2>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-center">
+            <span class="text-[11px] font-bold text-slate-500 block">القاعدة العامة للسؤال</span>
+            <p class="en-text font-extrabold text-sm sm:text-base text-deepBlue-900">
+              <span class="text-tealBrand-600">Do</span> / <span class="text-skyBrand-600">Does</span> + Subject + Verb (base) + ...?
+            </p>
+          </div>
+        </div>
+
+        <!-- بطاقتا المقارنة البصرية: Do vs Does -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- بطاقة Do -->
+          <div class="rounded-2xl border-2 border-tealBrand-500/40 bg-tealBrand-50/30 overflow-hidden">
+            <div class="bg-gradient-to-l from-tealBrand-700 to-tealBrand-600 text-white p-4 flex items-center justify-between">
+              <h3 class="en-text text-2xl font-extrabold">DO + Subject</h3>
+              <span class="bg-white/20 text-xs font-bold px-3 py-1 rounded-full">مع الجمع + I / You</span>
+            </div>
+            <div class="p-5 space-y-4">
+              <div class="flex flex-wrap gap-2 items-center">
+                <span class="text-xs font-bold text-slate-600">الضمائر:</span>
+                <span class="en-text px-3 py-1 rounded-lg bg-white border border-tealBrand-200 font-extrabold text-tealBrand-700 text-sm">I</span>
+                <span class="en-text px-3 py-1 rounded-lg bg-white border border-tealBrand-200 font-extrabold text-tealBrand-700 text-sm">You</span>
+                <span class="en-text px-3 py-1 rounded-lg bg-white border border-tealBrand-200 font-extrabold text-tealBrand-700 text-sm">We</span>
+                <span class="en-text px-3 py-1 rounded-lg bg-white border border-tealBrand-200 font-extrabold text-tealBrand-700 text-sm">They</span>
+                <span class="text-xs text-slate-500">+ الأسماء الجمع</span>
+              </div>
+
+              <div onclick="speakPhrase('Do you speak English? Yes, I do. No, I don\'t.', this)" class="p-4 rounded-xl bg-white border border-tealBrand-200 hover:border-tealBrand-600 cursor-pointer transition space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-tealBrand-700">مثال تطبيقي (اضغط للاستماع 🔊)</span>
+                  <span class="en-text text-xs font-bold text-slate-400">Do + you + speak</span>
+                </div>
+                <p class="en-text font-extrabold text-base text-deepBlue-900">
+                  <span class="text-tealBrand-600 underline">Do</span> you <span class="text-tealBrand-700">speak</span> English?
+                </p>
+                <p class="text-xs font-bold text-slate-600">هل تتحدث الإنجليزية؟</p>
+                <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-3 text-xs sm:text-sm font-bold">
+                  <span class="en-text text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">✅ Yes, I do. (نعم)</span>
+                  <span class="en-text text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">❌ No, I don't. (لا)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- بطاقة Does -->
+          <div class="rounded-2xl border-2 border-skyBrand-500/40 bg-skyBrand-50/30 overflow-hidden">
+            <div class="bg-gradient-to-l from-skyBrand-700 to-skyBrand-600 text-white p-4 flex items-center justify-between">
+              <h3 class="en-text text-2xl font-extrabold">DOES + Subject</h3>
+              <span class="bg-white/20 text-xs font-bold px-3 py-1 rounded-full">مع المفرد الغائب</span>
+            </div>
+            <div class="p-5 space-y-4">
+              <div class="flex flex-wrap gap-2 items-center">
+                <span class="text-xs font-bold text-slate-600">الضمائر:</span>
+                <span class="en-text px-3 py-1 rounded-lg bg-white border border-skyBrand-200 font-extrabold text-skyBrand-700 text-sm">He</span>
+                <span class="en-text px-3 py-1 rounded-lg bg-white border border-skyBrand-200 font-extrabold text-skyBrand-700 text-sm">She</span>
+                <span class="en-text px-3 py-1 rounded-lg bg-white border border-skyBrand-200 font-extrabold text-skyBrand-700 text-sm">It</span>
+                <span class="text-xs text-slate-500">+ أي اسم مفرد (Ali, Sara, The cat)</span>
+              </div>
+
+              <div onclick="speakPhrase('Does she work in a bank? Yes, she does. No, she doesn\'t.', this)" class="p-4 rounded-xl bg-white border border-skyBrand-200 hover:border-skyBrand-600 cursor-pointer transition space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-skyBrand-700">مثال تطبيقي (اضغط للاستماع 🔊)</span>
+                  <span class="en-text text-xs font-bold text-slate-400">Does + she + work</span>
+                </div>
+                <p class="en-text font-extrabold text-base text-deepBlue-900">
+                  <span class="text-skyBrand-600 underline">Does</span> she <span class="text-skyBrand-700">work</span> in a bank?
+                </p>
+                <p class="text-xs font-bold text-slate-600">هل هي تعمل في بنك؟</p>
+                <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-3 text-xs sm:text-sm font-bold">
+                  <span class="en-text text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">✅ Yes, she does. (نعم)</span>
+                  <span class="en-text text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">❌ No, she doesn't. (لا)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- القاعدة الذهبية -->
+        <div onclick="speakPhrase('Golden Rule: Does takes away the s from the verb!', this)" class="bg-amber-50 border-2 border-amber-400/70 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 cursor-pointer hover:border-amber-500 transition">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">👑</span>
+            <div>
+              <h4 class="font-extrabold text-amber-950 text-sm sm:text-base">القاعدة الذهبية: حذف حرف <span class="en-text text-rose-700">s</span> من الفعل عند وجود <span class="en-text text-skyBrand-700">Does</span></h4>
+              <p class="text-xs sm:text-sm text-amber-900 mt-0.5">
+                يعود الفعل الأساسي إلى صورته المجردة (المصدر) دائماً! نقول: <span class="en-text font-extrabold text-emerald-800 bg-white px-2 py-0.5 rounded-md">Does he play?</span> ولا نقول أبداً <span class="en-text line-through text-rose-700">Does he plays?</span>
+              </p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-amber-800 bg-white px-3 py-1.5 rounded-xl border border-amber-200 shrink-0">🔊 استمع</span>
+        </div>
+      </div>
+
+      <!-- 2. قواعد الأجوبة القصيرة (Short Answers Rules) -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/90 space-y-5">
+        <div>
+          <span class="inline-block bg-tealBrand-50 text-tealBrand-700 text-xs font-bold px-3 py-1 rounded-full mb-1.5">ثانياً: الأجوبة القصيرة • Short Answers</span>
+          <h2 class="text-2xl font-black text-deepBlue-900">كيف نجيب بإيجاز واحترافية؟</h2>
+          <p class="text-sm text-slate-600 mt-1">في اللغة الإنجليزية، من الأفضل الإجابة بجواب قصير مهذب بدلاً من قول <span class="en-text font-bold">Yes</span> أو <span class="en-text font-bold">No</span> فقط.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- جدول الإثبات -->
+          <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+            <h3 class="font-extrabold text-emerald-900 text-base flex items-center gap-2">
+              <span>✅</span> الجواب القصير المثبت (Affirmative Short Answer)
+            </h3>
+            <p class="en-text font-extrabold text-sm bg-white p-2.5 rounded-xl border border-emerald-200 text-center text-deepBlue-900">
+              Yes, + Subject Pronoun + <span class="text-emerald-700">do / does</span>.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li onclick="speakPhrase('Yes, I do.', this)" class="p-2.5 bg-white rounded-xl border border-emerald-100 hover:border-emerald-400 cursor-pointer flex justify-between items-center">
+                <span class="en-text font-bold text-slate-800">Yes, I / you / we / they <strong>do</strong>.</span>
+                <span>🔊</span>
+              </li>
+              <li onclick="speakPhrase('Yes, he does.', this)" class="p-2.5 bg-white rounded-xl border border-emerald-100 hover:border-emerald-400 cursor-pointer flex justify-between items-center">
+                <span class="en-text font-bold text-slate-800">Yes, he / she / it <strong>does</strong>.</span>
+                <span>🔊</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- جدول النفي -->
+          <div class="p-5 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-3">
+            <h3 class="font-extrabold text-rose-900 text-base flex items-center gap-2">
+              <span>❌</span> الجواب القصير المنفي (Negative Short Answer)
+            </h3>
+            <p class="en-text font-extrabold text-sm bg-white p-2.5 rounded-xl border border-rose-200 text-center text-deepBlue-900">
+              No, + Subject Pronoun + <span class="text-rose-700">don't / doesn't</span>.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li onclick="speakPhrase('No, they don\'t.', this)" class="p-2.5 bg-white rounded-xl border border-rose-100 hover:border-rose-400 cursor-pointer flex justify-between items-center">
+                <span class="en-text font-bold text-slate-800">No, I / you / we / they <strong>don't</strong>.</span>
+                <span>🔊</span>
+              </li>
+              <li onclick="speakPhrase('No, she doesn\'t.', this)" class="p-2.5 bg-white rounded-xl border border-rose-100 hover:border-rose-400 cursor-pointer flex justify-between items-center">
+                <span class="en-text font-bold text-slate-800">No, he / she / it <strong>doesn't</strong>.</span>
+                <span>🔊</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- تنبيهات مهمة جداً حول الأجوبة القصيرة -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+            <span class="font-extrabold text-deepBlue-900 block mb-1">1️⃣ لا نكرر الفعل الأساسي:</span>
+            <p class="text-slate-600">نقول <span class="en-text font-bold text-emerald-700">Yes, I do.</span> ولا نقول <span class="en-text line-through text-rose-600">Yes, I do like.</span></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+            <span class="font-extrabold text-deepBlue-900 block mb-1">2️⃣ لا نختصر الجواب المثبت:</span>
+            <p class="text-slate-600">نكتبها كاملة <span class="en-text font-bold text-emerald-700">Yes, he does.</span> (الاختصار مسموح في النفي فقط: <span class="en-text font-bold">doesn't</span>).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+            <span class="font-extrabold text-deepBlue-900 block mb-1">3️⃣ نستخدم ضميراً في الجواب:</span>
+            <p class="text-slate-600">إذا سُئل عن اسم مثل <span class="en-text font-bold">Ali</span> نجيب بضميره: <span class="en-text font-bold text-emerald-700">Yes, he does.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. الأسئلة بأدوات الاستفهام (Wh- Questions) -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/90 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block bg-deepBlue-800/10 text-deepBlue-900 text-xs font-bold px-3 py-1 rounded-full mb-1.5">ثالثاً: الأسئلة المعلوماتية • Wh- Questions</span>
+            <h2 class="text-2xl font-black text-deepBlue-900">السؤال باستخدام أدوات الاستفهام (<span class="en-text text-skyBrand-700">Wh- Words</span>)</h2>
+          </div>
+          <div class="bg-skyBrand-50 border border-skyBrand-200 rounded-2xl px-4 py-2 text-center">
+            <p class="en-text font-extrabold text-xs sm:text-sm text-deepBlue-900">
+              <span class="text-purple-700">Wh- word</span> + <span class="text-tealBrand-600">do/does</span> + Subject + Verb (base)?
+            </p>
+          </div>
+        </div>
+
+        <div id="whWordsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- تُملأ ديناميكياً -->
+        </div>
+      </div>
+
+      <!-- 4. الأداة التفاعلية: باني السؤال والجواب القصير (Interactive Builder) -->
+      <div class="bg-gradient-to-br from-deepBlue-900 via-deepBlue-800 to-skyBrand-700 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block bg-tealBrand-500/25 border border-tealBrand-500/40 text-tealBrand-100 text-xs font-bold px-3 py-1 rounded-full mb-1.5">مختبر القواعد التفاعلي 🛠️</span>
+            <h2 class="text-2xl sm:text-3xl font-black">اصنع سؤالك وجوابك القصير بنفسك!</h2>
+            <p class="text-xs sm:text-sm text-skyBrand-100 mt-1">اختر مكونات الجملة من القوائم أدناه وشاهد كيف تتغير القاعدة تلقائياً مع النطق الصوتي</p>
+          </div>
+        </div>
+
+        <!-- القوائم المنسدلة التفاعلية -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-white/10 backdrop-blur-xs p-5 rounded-2xl border border-white/15">
+          <!-- اختيار أداة الاستفهام -->
+          <div>
+            <label class="block text-xs font-bold text-tealBrand-100 mb-1.5">1. نوع السؤال / أداة الاستفهام</label>
+            <select id="builderWh" onchange="updateQuestionBuilder()" class="en-text w-full p-3 rounded-xl bg-white text-deepBlue-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-tealBrand-500 cursor-pointer">
+              <option value="">(بدون أداة - سؤال نعم/لا)</option>
+              <option value="Where">Where (أين)</option>
+              <option value="When">When (متى)</option>
+              <option value="Why">Why (لماذا)</option>
+              <option value="How often">How often (كم مرة)</option>
+              <option value="What time">What time (في أي وقت)</option>
+            </select>
+          </div>
+
+          <!-- اختيار الفاعل -->
+          <div>
+            <label class="block text-xs font-bold text-tealBrand-100 mb-1.5">2. الفاعل (Subject)</label>
+            <select id="builderSubject" onchange="updateQuestionBuilder()" class="en-text w-full p-3 rounded-xl bg-white text-deepBlue-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-tealBrand-500 cursor-pointer">
+              <option value="you|I|do|أنت">you (أنت)</option>
+              <option value="he|he|does|هو">he (هو)</option>
+              <option value="she|she|does|هي">she (هي)</option>
+              <option value="they|they|do|هم">they (هم)</option>
+              <option value="we|you|do|نحن">we (نحن)</option>
+              <option value="Ahmad|he|does|أحمد">Ahmad (أحمد - مفرد)</option>
+              <option value="the students|they|do|الطلاب">the students (الطلاب - جمع)</option>
+            </select>
+          </div>
+
+          <!-- اختيار الفعل والتكملة -->
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-tealBrand-100 mb-1.5">3. الفعل المجرد والتكملة (Base Verb + Object)</label>
+            <select id="builderAction" onchange="updateQuestionBuilder()" class="en-text w-full p-3 rounded-xl bg-white text-deepBlue-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-tealBrand-500 cursor-pointer">
+              <option value="study English|يدرس الإنجليزية|at school">study English (يدرس الإنجليزية)</option>
+              <option value="drink coffee|يشرب القهوة|every morning">drink coffee (يشرب القهوة)</option>
+              <option value="play football|يلعب كرة القدم|on Fridays">play football (يلعب كرة القدم)</option>
+              <option value="live in Damascus|يعيش في دمشق|with family">live in Damascus (يعيش في دمشق)</option>
+              <option value="go to the gym|يذهب للنادي الرياضي|twice a week">go to the gym (يذهب للنادي الرياضي)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- نتيجة الباني التفاعلي -->
+        <div id="builderOutputCard" class="bg-white text-slate-900 rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <span id="builderAuxBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-tealBrand-50 text-tealBrand-700 border border-tealBrand-200">
+              الفعل المساعد المختار تلقائياً: Do
+            </span>
+            <button onclick="speakBuiltDialogue()" class="px-4 py-2 rounded-xl bg-tealBrand-600 hover:bg-tealBrand-700 text-white text-xs sm:text-sm font-bold shadow-2xs transition flex items-center gap-1.5 cursor-pointer">
+              <span>🔊</span> استمع للسؤال والجواب
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-xs font-bold text-slate-400">السؤال المتكوّن:</span>
+            <p id="builderQuestionEn" class="en-text text-xl sm:text-2xl font-black text-deepBlue-900"></p>
+            <p id="builderQuestionAr" class="text-sm font-bold text-skyBrand-700"></p>
+          </div>
+
+          <div id="builderAnswersSection" class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- الأجوبة القصيرة أو الإجابة المعلوماتية -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         التبويب 2: مكتبة الحوارات القصيرة الناطقة (16 حواراً)
+         ========================================================= -->
+    <section id="sec-dialogues" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/90">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block bg-skyBrand-50 text-skyBrand-700 text-xs font-bold px-3 py-1 rounded-full mb-1">تدريب الاستماع والمحادثة</span>
+            <h2 class="text-2xl font-black text-deepBlue-900">16 حواراً قصيراً ناطقاً ومترجماً</h2>
+            <p class="text-sm text-slate-600 mt-1">اضغط على السؤال أو الجواب لسماع نطقه باللغة الإنجليزية، أو اضغط على البطاقة لإظهار الترجمة والشرح.</p>
+          </div>
+
+          <!-- أزرار التصفية والتحكم بالترجمة -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex flex-wrap bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1">
+              <button onclick="filterDialogues('all')" id="d-filter-all" class="d-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-deepBlue-900 text-white cursor-pointer">الكل (16)</button>
+              <button onclick="filterDialogues('do')" id="d-filter-do" class="d-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-deepBlue-900 cursor-pointer">أسئلة Do (6)</button>
+              <button onclick="filterDialogues('does')" id="d-filter-does" class="d-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-deepBlue-900 cursor-pointer">أسئلة Does (6)</button>
+              <button onclick="filterDialogues('wh')" id="d-filter-wh" class="d-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-deepBlue-900 cursor-pointer">أدوات Wh- (4)</button>
+            </div>
+            <button onclick="toggleAllDialogueTranslations()" id="toggleTransBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-tealBrand-50 text-tealBrand-700 border border-tealBrand-200 hover:bg-tealBrand-100 transition cursor-pointer">
+              👁️ إظهار كل الترجمات
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- شبكة الحوارات -->
+      <div id="dialoguesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- تُملأ ديناميكياً -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         التبويب 3: الألعاب التعليمية التفاعلية (3 ألعاب)
+         ========================================================= -->
+    <section id="sec-games" class="hidden fade-in space-y-6">
+      <!-- شريط اختيار اللعبة -->
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/90">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block bg-tealBrand-50 text-tealBrand-700 text-xs font-bold px-3 py-1 rounded-full mb-1">تعلّم بمتعة</span>
+            <h2 class="text-2xl font-black text-deepBlue-900">الألعاب التعليمية التفاعلية</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button onclick="selectGame(1)" id="g-tab-1" class="g-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-deepBlue-900 text-white shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>⚡</span> 1. طابق السؤال بالجواب
+            </button>
+            <button onclick="selectGame(2)" id="g-tab-2" class="g-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>🧩</span> 2. رتّب كلمات السؤال
+            </button>
+            <button onclick="selectGame(3)" id="g-tab-3" class="g-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>🕵️</span> 3. اكتشف الخطأ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- اللعبة 1: طابق السؤال بالجواب القصير الصحيح -->
+      <div id="g-panel-1" class="bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden max-w-3xl mx-auto">
+        <div class="bg-gradient-to-l from-deepBlue-900 to-tealBrand-700 text-white p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-extrabold flex items-center gap-2"><span>⚡</span> طابق السؤال بالجواب القصير الصحيح</h3>
+            <p class="text-xs text-tealBrand-100">اقرأ أو استمع للسؤال ثم اختر الجواب القصير المطابق للفاعل والفعل المساعد!</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-white/15 px-3.5 py-1.5 rounded-xl text-center">
+              <span class="text-[11px] text-skyBrand-100 block">النقاط</span>
+              <span id="g1Score" class="font-extrabold text-lg">0</span>
+            </div>
+            <div class="bg-amber-400/25 border border-amber-300/40 px-3.5 py-1.5 rounded-xl text-center">
+              <span class="text-[11px] text-amber-200 block">سلسلة الفوز 🔥</span>
+              <span id="g1Streak" class="font-extrabold text-lg text-amber-300">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 text-center space-y-6">
+          <div id="g1Card" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 transition-all space-y-2">
+            <button onclick="speakGame1Question()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-tealBrand-700 text-xs font-bold shadow-2xs cursor-pointer">
+              <span>🔊</span> استمع للسؤال
+            </button>
+            <p id="g1QuestionEn" class="en-text text-2xl sm:text-3xl font-black text-deepBlue-900">
+              Does Sara like chocolate?
+            </p>
+            <p id="g1QuestionAr" class="text-xs sm:text-sm font-bold text-slate-500">هل تحب سارة الشوكولاتة؟</p>
+          </div>
+
+          <div id="g1Options" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- خيارات الأجوبة القصيرة -->
+          </div>
+
+          <div id="g1Feedback" class="min-h-[32px] text-sm font-extrabold"></div>
+        </div>
+      </div>
+
+      <!-- اللعبة 2: رتّب الكلمات لتكوين سؤال صحيح -->
+      <div id="g-panel-2" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden max-w-3xl mx-auto">
+        <div class="bg-gradient-to-l from-skyBrand-700 to-deepBlue-900 text-white p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-extrabold flex items-center gap-2"><span>🧩</span> رتّب الكلمات لتكوين سؤال صحيح</h3>
+            <p class="text-xs text-skyBrand-100">اضغط على الكلمات المبعثرة بالترتيب الصحيح لبناء السؤال</p>
+          </div>
+          <div class="bg-white/15 px-4 py-1.5 rounded-xl text-center">
+            <span class="text-[11px] text-skyBrand-100 block">التحدي</span>
+            <span id="g2Counter" class="font-extrabold text-base">1 / 6</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="bg-skyBrand-50 border border-skyBrand-200 rounded-2xl p-4 text-center">
+            <span class="text-xs font-bold text-skyBrand-700 block mb-1">كوّن السؤال الإنجليزي الذي يعني:</span>
+            <p id="g2TargetAr" class="text-lg sm:text-xl font-extrabold text-deepBlue-900"></p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-500">سؤالك (اضغط على الكلمة لإرجاعها):</span>
+              <button onclick="resetG2Current()" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">🔄 إعادة المحاولة</button>
+            </div>
+            <div id="g2DropZone" class="en-text min-h-[64px] p-3.5 rounded-2xl bg-slate-50 border-2 border-dashed border-skyBrand-500 flex flex-wrap items-center gap-2">
+              <!-- الكلمات المختارة -->
+            </div>
+          </div>
+
+          <div>
+            <span class="text-xs font-bold text-slate-500 block mb-2">بنك الكلمات المبعثرة:</span>
+            <div id="g2WordPool" class="en-text flex flex-wrap items-center justify-center gap-2.5 p-4 bg-slate-100/80 rounded-2xl min-h-[70px]">
+              <!-- الكلمات -->
+            </div>
+          </div>
+
+          <div id="g2Feedback" class="hidden rounded-2xl p-4 text-center space-y-3">
+            <p id="g2FbText" class="font-extrabold text-base"></p>
+            <button id="g2NextBtn" onclick="nextG2Level()" class="px-6 py-2.5 bg-deepBlue-900 hover:bg-deepBlue-800 text-white font-bold rounded-xl transition cursor-pointer">
+              السؤال التالي ←
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- اللعبة 3: اكتشف الخطأ في السؤال أو الجواب -->
+      <div id="g-panel-3" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden max-w-3xl mx-auto">
+        <div class="bg-gradient-to-l from-tealBrand-700 to-deepBlue-900 text-white p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-extrabold flex items-center gap-2"><span>🕵️</span> اكتشف الخطأ في السؤال أو الجواب</h3>
+            <p class="text-xs text-tealBrand-100">ابحث عن الخطأ النحوي الشائع واختر الصياغة الصحيحة</p>
+          </div>
+          <div class="bg-white/15 px-4 py-1.5 rounded-xl text-center">
+            <span class="text-[11px] text-tealBrand-100 block">التحدي</span>
+            <span id="g3Counter" class="font-extrabold text-base">1 / 6</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-5 text-center space-y-1.5">
+            <span class="inline-block bg-rose-100 text-rose-700 text-xs font-bold px-3 py-0.5 rounded-full">⚠️ حوار يحتوي على خطأ نحوي</span>
+            <p id="g3WrongText" class="en-text text-xl sm:text-2xl font-extrabold text-rose-950"></p>
+            <p id="g3HintAr" class="text-xs font-semibold text-slate-600"></p>
+          </div>
+
+          <div class="space-y-2.5">
+            <span class="text-xs font-bold text-slate-500 block">اختر التصحيح الصحيح:</span>
+            <div id="g3Options" class="space-y-3">
+              <!-- الخيارات -->
+            </div>
+          </div>
+
+          <div id="g3Feedback" class="hidden rounded-2xl p-4 border space-y-2">
+            <p id="g3FbTitle" class="font-extrabold text-base"></p>
+            <p id="g3FbExplain" class="text-sm text-slate-700"></p>
+            <div class="pt-2 text-left">
+              <button onclick="nextG3Level()" class="px-5 py-2 bg-deepBlue-900 hover:bg-deepBlue-800 text-white text-sm font-bold rounded-xl transition cursor-pointer">
+                التحدي التالي ←
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         التبويب 4: الاختبار الشامل (20 سؤالاً)
+         ========================================================= -->
+    <section id="sec-quiz" class="hidden fade-in max-w-3xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-md border border-slate-200/90 overflow-hidden">
+        
+        <!-- رأس الاختبار -->
+        <div class="bg-gradient-to-l from-deepBlue-900 via-deepBlue-800 to-skyBrand-700 text-white p-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="inline-block bg-white/15 text-tealBrand-100 text-xs font-bold px-3 py-1 rounded-full mb-1">اختبار الإتقان الشامل</span>
+              <h2 class="text-2xl sm:text-3xl font-black">اختبار الاستفهام والأجوبة القصيرة (20 سؤالاً)</h2>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <div class="bg-white/15 border border-white/20 px-4 py-2 rounded-2xl text-center">
+                <span class="text-xs text-tealBrand-100 block">الدرجة</span>
+                <span id="quizScoreDisplay" class="font-black text-xl">0 / 20</span>
+              </div>
+              <button onclick="initQuiz(true)" title="إعادة بترتيب عشوائي" class="p-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/20 transition cursor-pointer">
+                🔄
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full bg-white/20 rounded-full h-3 overflow-hidden">
+            <div id="quizProgress" class="bg-tealBrand-500 h-3 rounded-full transition-all duration-300" style="width: 5%"></div>
+          </div>
+          <div class="flex justify-between text-xs font-bold text-skyBrand-100 mt-2">
+            <span id="quizCounter">السؤال 1 من 20</span>
+            <span id="quizTopicTag" class="bg-white/15 px-2.5 py-0.5 rounded-md">Do / Does</span>
+          </div>
+        </div>
+
+        <!-- جسم السؤال -->
+        <div id="quizBody" class="p-6 sm:p-8 space-y-6">
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 text-center space-y-3">
+            <button onclick="speakQuizItem()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-slate-300 hover:border-tealBrand-600 text-tealBrand-700 text-xs font-bold shadow-2xs transition cursor-pointer">
+              <span>🔊</span> استمع للنطق
+            </button>
+            <p id="quizPrompt" class="en-text text-xl sm:text-2xl font-extrabold text-deepBlue-900 leading-relaxed"></p>
+            <p id="quizContextAr" class="text-xs sm:text-sm font-bold text-slate-500"></p>
+          </div>
+
+          <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- الخيارات -->
+          </div>
+
+          <!-- التغذية الراجعة -->
+          <div id="quizFeedback" class="hidden rounded-2xl p-5 border-2">
+            <div class="flex items-start gap-3">
+              <span id="qFbIcon" class="text-3xl shrink-0">✅</span>
+              <div class="flex-1 space-y-1.5">
+                <h3 id="qFbTitle" class="font-extrabold text-lg"></h3>
+                <p id="qFbFullEn" class="en-text font-extrabold text-base text-deepBlue-900"></p>
+                <p id="qFbFullAr" class="text-sm font-bold text-tealBrand-700"></p>
+                <p id="qFbExplain" class="text-xs sm:text-sm text-slate-700 pt-2 border-t border-black/10"></p>
+              </div>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+              <button onclick="speakQuizItem()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-deepBlue-900 text-xs font-bold cursor-pointer">
+                🔊 إعادة السماع
+              </button>
+              <button id="qNextBtn" onclick="nextQuizQuestion()" class="px-6 py-2.5 rounded-xl bg-deepBlue-900 hover:bg-deepBlue-800 text-white font-bold text-sm transition cursor-pointer">
+                السؤال التالي ←
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- النتيجة النهائية -->
+        <div id="quizResultScreen" class="hidden p-8 text-center space-y-6">
+          <div id="resEmoji" class="text-6xl">🏆</div>
+          <div>
+            <h3 id="resHeading" class="text-2xl sm:text-3xl font-black text-deepBlue-900">أحسنت!</h3>
+            <p id="resSubheading" class="text-slate-600 text-sm sm:text-base mt-2"></p>
+          </div>
+
+          <div class="inline-flex items-center gap-6 bg-slate-50 border-2 border-slate-200 px-8 py-5 rounded-3xl">
+            <div>
+              <span class="text-xs font-bold text-slate-500 block">الدرجة النهائية</span>
+              <span id="resScore" class="text-3xl font-black text-tealBrand-600">20 / 20</span>
+            </div>
+            <div class="h-12 w-px bg-slate-200"></div>
+            <div>
+              <span class="text-xs font-bold text-slate-500 block">النسبة</span>
+              <span id="resPercent" class="text-3xl font-black text-deepBlue-900">100%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="initQuiz(true)" class="px-6 py-3 rounded-2xl bg-tealBrand-600 hover:bg-tealBrand-700 text-white font-bold shadow-sm transition cursor-pointer">
+              🔄 إعادة الاختبار بأسئلة عشوائية
+            </button>
+            <button onclick="switchTab('rules')" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-deepBlue-900 font-bold transition cursor-pointer">
+              📘 مراجعة القواعد
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="bg-deepBlue-900 text-slate-300 py-4 text-center text-xs sm:text-sm mt-auto">
+    <p>منصة تعليم الإنجليزية التفاعلية • <span class="en-text text-tealBrand-100 font-semibold">Present Simple: Questions &amp; Short Answers</span></p>
+  </footer>
+
+  <!-- ==================== المنطق البرمجي الشامل (JavaScript) ==================== -->
+  <script>
+    // ==================== 1. الصوت والنطق والمؤثرات الصوتية اللطيفة ====================
+    let speechSpeed = 1.0;
+    let activeSpeakEl = null;
+
+    function setSpeechSpeed(speed) {
+      speechSpeed = speed;
+      const normBtn = document.getElementById('speedNormBtn');
+      const slowBtn = document.getElementById('speedSlowBtn');
+      if (speed === 1.0) {
+        normBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-tealBrand-600 text-white shadow-2xs transition cursor-pointer';
+        slowBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg text-skyBrand-100 hover:bg-white/15 transition cursor-pointer';
+      } else {
+        slowBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-tealBrand-600 text-white shadow-2xs transition cursor-pointer';
+        normBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-lg text-skyBrand-100 hover:bg-white/15 transition cursor-pointer';
+      }
+    }
+
+    function speakPhrase(text, element = null) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        if (activeSpeakEl) activeSpeakEl.classList.remove('speaking-active');
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = speechSpeed;
+
+        const voices = window.speechSynthesis.getVoices();
+        const clearEn = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Natural') || v.lang === 'en-US' || v.lang === 'en-GB'));
+        if (clearEn) utterance.voice = clearEn;
+
+        if (element) {
+          activeSpeakEl = element;
+          element.classList.add('speaking-active');
+        }
+
+        const ind = document.getElementById('speechIndicator');
+        ind.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping inline-block"></span> ينطق...`;
+
+        utterance.onend = () => {
+          if (element) element.classList.remove('speaking-active');
+          activeSpeakEl = null;
+          ind.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-tealBrand-500 inline-block"></span> سرعة النطق:`;
+        };
+        utterance.onerror = () => {
+          if (element) element.classList.remove('speaking-active');
+          activeSpeakEl = null;
+          ind.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-tealBrand-500 inline-block"></span> سرعة النطق:`;
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // مؤثرات صوتية خفيفة للإجابات الصحيحة والخاطئة عبر Web Audio API
+    function playFeedbackTone(isSuccess) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (isSuccess) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // E5
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(185, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.26);
+        }
+      } catch (e) {
+        // تجاهل إذا منع المتصفح الصوت التلقائي
+      }
+    }
+
+    // ==================== 2. التنقل بين التبويبات ====================
+    function switchTab(tabId) {
+      ['rules', 'dialogues', 'games', 'quiz'].forEach(id => {
+        const sec = document.getElementById(`sec-${id}`);
+        const btn = document.getElementById(`tab-${id}`);
+        if (id === tabId) {
+          sec.classList.remove('hidden');
+          btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-deepBlue-900 shadow-sm transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-skyBrand-100 hover:bg-white/10 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 3. أدوات Wh- وباني الأسئلة التفاعلي ====================
+    const whWordsData = [
+      { word: 'What', ar: 'ماذا / ما', q: 'What do you eat for breakfast?', a: 'I eat eggs and bread.' },
+      { word: 'Where', ar: 'أين (للمكان)', q: 'Where does she live?', a: 'She lives in Aleppo.' },
+      { word: 'When', ar: 'متى (للزمان)', q: 'When do they arrive?', a: 'They arrive at 6 PM.' },
+      { word: 'Why', ar: 'لماذا (للسبب)', q: 'Why does he study hard?', a: 'Because he wants to succeed.' },
+      { word: 'How often', ar: 'كم مرة (للتكرار)', q: 'How often do you read?', a: 'I read every night.' }
+    ];
+
+    function renderWhWords() {
+      const grid = document.getElementById('whWordsGrid');
+      grid.innerHTML = whWordsData.map(item => `
+        <div onclick="speakPhrase('${item.q} ${item.a}', this)" class="p-4 rounded-2xl bg-slate-50 hover:bg-skyBrand-50 border border-slate-200 hover:border-skyBrand-500 transition cursor-pointer flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="en-text font-black text-base text-skyBrand-700">${item.word}</span>
+            <span class="text-xs font-bold bg-white border border-slate-200 px-2 py-0.5 rounded-md text-slate-700">${item.ar} 🔊</span>
+          </div>
+          <div class="pt-2 border-t border-slate-200/70 space-y-1">
+            <p class="en-text font-bold text-xs text-deepBlue-900">Q: ${item.q}</p>
+            <p class="en-text text-[11px] text-tealBrand-700 font-semibold">A: ${item.a}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // باني الأسئلة والأجوبة التفاعلي
+    let currentBuiltSpeech = '';
+
+    function updateQuestionBuilder() {
+      const whVal = document.getElementById('builderWh').value;
+      const subjRaw = document.getElementById('builderSubject').value.split('|');
+      const actRaw = document.getElementById('builderAction').value.split('|');
+
+      const subjEn = subjRaw[0];
+      const answerPronoun = subjRaw[1];
+      const aux = subjRaw[2]; // 'do' or 'does'
+      const subjAr = subjRaw[3];
+
+      const actionEn = actRaw[0];
+      const actionAr = actRaw[1];
+      const extraInfo = actRaw[2];
+
+      const auxCap = aux === 'do' ? 'Do' : 'Does';
+      const negAux = aux === 'do' ? "don't" : "doesn't";
+
+      // تحديث شارة الفعل المساعد
+      document.getElementById('builderAuxBadge').textContent =
+        `الفعل المساعد المختار للفاعل (${subjEn}): ${auxCap} + الفعل مجرداً (${actionEn.split(' ')[0]})`;
+
+      let questionEn = '';
+      let questionAr = '';
+      const answersContainer = document.getElementById('builderAnswersSection');
+
+      if (!whVal) {
+        // سؤال نعم / لا (Yes/No Question)
+        questionEn = `${auxCap} ${subjEn} ${actionEn}?`;
+        questionAr = `هل ${subjAr} ${actionAr}؟`;
+
+        const yesAns = `Yes, ${answerPronoun} ${aux}.`;
+        const noAns = `No, ${answerPronoun} ${negAux}.`;
+        currentBuiltSpeech = `${questionEn} ${yesAns} Or: ${noAns}`;
+
+        answersContainer.innerHTML = `
+          <div onclick="speakPhrase('${yesAns}', this)" class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:border-emerald-500 cursor-pointer flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-emerald-700 block">الجواب القصير بالإثبات:</span>
+              <span class="en-text font-extrabold text-base text-emerald-950">${yesAns}</span>
+            </div>
+            <span>🔊</span>
+          </div>
+          <div onclick="speakPhrase('${noAns.replace(/'/g, "\\'")}', this)" class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 hover:border-rose-500 cursor-pointer flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-rose-700 block">الجواب القصير بالنفي:</span>
+              <span class="en-text font-extrabold text-base text-rose-950">${noAns}</span>
+            </div>
+            <span>🔊</span>
+          </div>
+        `;
+      } else {
+        // سؤال بأداة استفهام (Wh- Question)
+        questionEn = `${whVal} ${aux} ${subjEn} ${actionEn}?`;
+        const whMapAr = { Where: 'أين', When: 'متى', Why: 'لماذا', 'How often': 'كم مرة', 'What time': 'في أي وقت' };
+        questionAr = `${whMapAr[whVal]} ${subjAr} ${actionAr}؟`;
+
+        // تصريف الفعل في الجواب الكامل
+        const verbParts = actionEn.split(' ');
+        let conjugatedVerb = verbParts[0];
+        if (aux === 'does') {
+          if (conjugatedVerb === 'study') conjugatedVerb = 'studies';
+          else if (conjugatedVerb === 'go') conjugatedVerb = 'goes';
+          else conjugatedVerb = conjugatedVerb + 's';
+        }
+        const restOfVerb = verbParts.slice(1).join(' ');
+        const fullReply = `${answerPronoun.charAt(0).toUpperCase() + answerPronoun.slice(1)} ${conjugatedVerb} ${restOfVerb} ${extraInfo}.`;
+
+        currentBuiltSpeech = `${questionEn} ${fullReply}`;
+
+        answersContainer.innerHTML = `
+          <div onclick="speakPhrase('${fullReply}', this)" class="sm:col-span-2 p-3.5 rounded-xl bg-skyBrand-50 border border-skyBrand-200 hover:border-skyBrand-500 cursor-pointer flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-skyBrand-700 block">نموذج جواب معلوماتي كامل (لاحظ عودة حرف s مع المفرد):</span>
+              <span class="en-text font-extrabold text-base text-deepBlue-900">${fullReply}</span>
+            </div>
+            <span>🔊</span>
+          </div>
+        `;
+      }
+
+      document.getElementById('builderQuestionEn').textContent = questionEn;
+      document.getElementById('builderQuestionAr').textContent = `🇸🇦 ${questionAr}`;
+    }
+
+    function speakBuiltDialogue() {
+      speakPhrase(currentBuiltSpeech, document.getElementById('builderOutputCard'));
+    }
+
+    // ==================== 4. مكتبة الـ 16 حواراً قصيراً ====================
+    const dialoguesLibrary = [
+      // 6 حوارات بـ Do
+      { id: 1, cat: 'do', qEn: 'Do you drink coffee every morning?', aEn: 'Yes, I do.', qAr: 'هل تشرب القهوة كل صباح؟', aAr: 'نعم، أفعل.', note: 'سؤال موجه لـ you يُجاب عنه بـ I do.' },
+      { id: 2, cat: 'do', qEn: 'Do they play football on Fridays?', aEn: 'Yes, they do.', qAr: 'هل يلعبون كرة القدم أيام الجمعة؟', aAr: 'نعم، يفعلون.', note: 'الفاعل جمع (they) يأخذ Do في السؤال و do في الجواب.' },
+      { id: 3, cat: 'do', qEn: 'Do we have homework today?', aEn: "No, we don't.", qAr: 'هل لدينا واجب منزلي اليوم؟', aAr: 'لا، ليس لدينا.', note: 'نفي الجواب القصير مع we هو No, we don\'t.' },
+      { id: 4, cat: 'do', qEn: 'Do your parents live in this city?', aEn: 'Yes, they do.', qAr: 'هل يعيش والداك في هذه المدينة؟', aAr: 'نعم، يعيشان هنا.', note: 'عوضنا عن الاسم الجمع (your parents) بالضمير they.' },
+      { id: 5, cat: 'do', qEn: 'Do you speak French?', aEn: "No, I don't.", qAr: 'هل تتحدث اللغة الفرنسية؟', aAr: 'لا، لا أتحدثها.', note: 'لا نكرر الفعل speak في الجواب القصير.' },
+      { id: 6, cat: 'do', qEn: 'Do cats like water?', aEn: "No, they don't.", qAr: 'هل تحب القطط الماء؟', aAr: 'لا، لا تحبه.', note: 'القطط جمع غير عاقل، نعوض عنها في الجواب بالضمير they.' },
+
+      // 6 حوارات بـ Does
+      { id: 7, cat: 'does', qEn: 'Does he work in a hospital?', aEn: 'Yes, he does.', qAr: 'هل يعمل في مستشفى؟', aAr: 'نعم، يعمل هناك.', note: 'الفعل work جاء مجرداً بسبب وجود Does.' },
+      { id: 8, cat: 'does', qEn: 'Does she study English at university?', aEn: 'Yes, she does.', qAr: 'هل تدرس الإنجليزية في الجامعة؟', aAr: 'نعم، تدرسها.', note: 'لاحظ أن study في السؤال جاءت مجردة وليست studies.' },
+      { id: 9, cat: 'does', qEn: 'Does your brother drive a car?', aEn: "No, he doesn't.", qAr: 'هل يقود أخوك سيارة؟', aAr: 'لا، لا يقود.', note: 'استبدلنا (your brother) بالضمير he في الجواب القصير.' },
+      { id: 10, cat: 'does', qEn: 'Does it rain much in summer?', aEn: "No, it doesn't.", qAr: 'هل تمطر السماء كثيراً في الصيف؟', aAr: 'لا، لا تمطر.', note: 'للحديث عن الطقس نستخدم الضمير it مع Does.' },
+      { id: 11, cat: 'does', qEn: 'Does Sara like spicy food?', aEn: "No, she doesn't.", qAr: 'هل تحب سارة الطعام الحار؟', aAr: 'لا، لا تحبه.', note: 'سارة اسم مفرد مؤنث يُعوض عنه بـ she في الجواب.' },
+      { id: 12, cat: 'does', qEn: 'Does the bus arrive at 8:00 AM?', aEn: 'Yes, it does.', qAr: 'هل تصل الحافلة الساعة الثامنة صباحاً؟', aAr: 'نعم، تصل.', note: 'الحافلة مفرد غير عاقل يُعوض عنها بالضمير it.' },
+
+      // 4 حوارات بأدوات الاستفهام Wh-
+      { id: 13, cat: 'wh', qEn: 'Where do you live?', aEn: 'I live in Damascus.', qAr: 'أين تعيش؟', aAr: 'أعيش في دمشق.', note: 'أسئلة Wh- تتطلب معلومة كاملة ولا يُجاب عنها بـ Yes/No.' },
+      { id: 14, cat: 'wh', qEn: 'What time does the lesson start?', aEn: 'It starts at nine o\'clock.', qAr: 'في أي وقت يبدأ الدرس؟', aAr: 'يبدأ في الساعة التاسعة.', note: 'حُذفت s من start في السؤال وعادت في الجواب (starts).' },
+      { id: 15, cat: 'wh', qEn: 'How often does Ali visit his grandparents?', aEn: 'He visits them every Friday.', qAr: 'كم مرة يزور علي أجداده؟', aAr: 'يزورهم كل يوم جمعة.', note: 'أداة الاستفهام How often تسأل عن عدد مرات التكرار.' },
+      { id: 16, cat: 'wh', qEn: 'Why do they wake up early?', aEn: 'Because they go to school.', qAr: 'لماذا يستيقظون باكراً؟', aAr: 'لأنهم يذهبون إلى المدرسة.', note: 'السؤال بـ Why (لماذا) يُجاب عنه غالباً بـ Because (لأن).' }
+    ];
+
+    let currentDFilter = 'all';
+    let showAllDTrans = false;
+    let revealedDIds = new Set();
+
+    function renderDialogues() {
+      const grid = document.getElementById('dialoguesGrid');
+      const filtered = dialoguesLibrary.filter(d => currentDFilter === 'all' || d.cat === currentDFilter);
+
+      const catMeta = {
+        do: { label: 'سؤال بـ Do', style: 'bg-tealBrand-50 text-tealBrand-700 border-tealBrand-200' },
+        does: { label: 'سؤال بـ Does', style: 'bg-skyBrand-50 text-skyBrand-700 border-skyBrand-200' },
+        wh: { label: 'أداة Wh-', style: 'bg-purple-50 text-purple-700 border-purple-200' }
+      };
+
+      grid.innerHTML = filtered.map(item => {
+        const isShown = showAllDTrans || revealedDIds.has(item.id);
+        return `
+          <div id="d-card-${item.id}" onclick="toggleDialogueCard(${item.id})"
+               class="bg-white rounded-2xl p-5 border-2 border-slate-200/90 hover:border-skyBrand-500 shadow-2xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-3">
+            
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${catMeta[item.cat].style}">${catMeta[item.cat].label}</span>
+              <button onclick="event.stopPropagation(); speakPhrase('${item.qEn.replace(/'/g, "\\'")} ${item.aEn.replace(/'/g, "\\'")}', document.getElementById('d-card-${item.id}'))"
+                      class="text-xs font-bold bg-deepBlue-900 hover:bg-tealBrand-600 text-white px-3 py-1 rounded-lg transition cursor-pointer">
+                🔊 استمع للحوار كاملاً
+              </button>
+            </div>
+
+            <!-- السؤال والجواب بالإنجليزية -->
+            <div class="space-y-2 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              <div onclick="event.stopPropagation(); speakPhrase('${item.qEn.replace(/'/g, "\\'")}', this)" class="flex items-center justify-between gap-2 p-1.5 rounded-lg hover:bg-white transition">
+                <p class="en-text font-extrabold text-sm sm:text-base text-deepBlue-900">
+                  <span class="text-skyBrand-600 mr-1">Q:</span> ${item.qEn}
+                </p>
+                <span class="text-xs text-slate-400">🔊</span>
+              </div>
+              <div onclick="event.stopPropagation(); speakPhrase('${item.aEn.replace(/'/g, "\\'")}', this)" class="flex items-center justify-between gap-2 p-1.5 rounded-lg hover:bg-white transition border-t border-slate-200/60">
+                <p class="en-text font-extrabold text-sm sm:text-base text-tealBrand-700">
+                  <span class="text-tealBrand-600 mr-1">A:</span> ${item.aEn}
+                </p>
+                <span class="text-xs text-slate-400">🔊</span>
+              </div>
+            </div>
+
+            <!-- الترجمة والشرح -->
+            <div class="pt-1">
+              ${
+                isShown
+                  ? `<div class="fade-in space-y-1 text-xs sm:text-sm">
+                       <p class="font-bold text-slate-800">🇸🇦 س: ${item.qAr} — <span class="text-tealBrand-700">ج: ${item.aAr}</span></p>
+                       <p class="text-xs text-slate-500 bg-amber-50/70 border border-amber-200/70 px-2.5 py-1.5 rounded-lg">💡 ${item.note}</p>
+                     </div>`
+                  : `<p class="text-xs text-slate-400">👆 اضغط على البطاقة لإظهار الترجمة العربية والشرح</p>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleDialogueCard(id) {
+      if (revealedDIds.has(id)) {
+        revealedDIds.delete(id);
+      } else {
+        revealedDIds.add(id);
+      }
+      renderDialogues();
+    }
+
+    function filterDialogues(cat) {
+      currentDFilter = cat;
+      ['all', 'do', 'does', 'wh'].forEach(c => {
+        const btn = document.getElementById(`d-filter-${c}`);
+        btn.className = c === cat
+          ? 'd-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-deepBlue-900 text-white cursor-pointer'
+          : 'd-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-deepBlue-900 cursor-pointer';
+      });
+      renderDialogues();
+    }
+
+    function toggleAllDialogueTranslations() {
+      showAllDTrans = !showAllDTrans;
+      document.getElementById('toggleTransBtn').textContent = showAllDTrans ? '🙈 إخفاء الترجمات' : '👁️ إظهار كل الترجمات';
+      if (!showAllDTrans) revealedDIds.clear();
+      renderDialogues();
+    }
+
+    // ==================== 5. الألعاب التعليمية الثلاث ====================
+    function selectGame(num) {
+      [1, 2, 3].forEach(n => {
+        const panel = document.getElementById(`g-panel-${n}`);
+        const tab = document.getElementById(`g-tab-${n}`);
+        if (n === num) {
+          panel.classList.remove('hidden');
+          tab.className = 'g-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-deepBlue-900 text-white shadow-sm transition flex items-center justify-center gap-2 cursor-pointer';
+        } else {
+          panel.classList.add('hidden');
+          tab.className = 'g-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center justify-center gap-2 cursor-pointer';
+        }
+      });
+    }
+
+    // --- اللعبة 1: طابق السؤال بالجواب القصير ---
+    const game1Items = [
+      { q: 'Does Sara like chocolate?', ar: 'هل تحب سارة الشوكولاتة؟', opts: ['Yes, she does.', 'Yes, she do.', 'Yes, she likes.'], ans: 'Yes, she does.' },
+      { q: 'Do you play chess?', ar: 'هل تلعب الشطرنج؟', opts: ['No, I doesn\'t.', 'No, I don\'t.', 'No, you don\'t.'], ans: 'No, I don\'t.' },
+      { q: 'Does Ahmad live in Homs?', ar: 'هل يعيش أحمد في حمص؟', opts: ['No, he doesn\'t.', 'No, she doesn\'t.', 'No, he don\'t.'], ans: 'No, he doesn\'t.' },
+      { q: 'Do the students have books?', ar: 'هل لدى الطلاب كتب؟', opts: ['Yes, he does.', 'Yes, they do.', 'Yes, they have.'], ans: 'Yes, they do.' },
+      { q: 'Does your cat drink milk?', ar: 'هل تشرب قطتك الحليب؟', opts: ['Yes, it does.', 'Yes, it do.', 'Yes, they do.'], ans: 'Yes, it does.' },
+      { q: 'Do we need a passport?', ar: 'هل نحتاج إلى جواز سفر؟', opts: ['Yes, we does.', 'Yes, we do.', 'Yes, we need.'], ans: 'Yes, we do.' },
+      { q: 'Does she speak Spanish?', ar: 'هل تتحدث الإسبانية؟', opts: ['No, she don\'t.', 'No, he doesn\'t.', 'No, she doesn\'t.'], ans: 'No, she doesn\'t.' },
+      { q: 'Do they work on Sundays?', ar: 'هل يعملون أيام الأحد؟', opts: ['No, they don\'t.', 'No, they doesn\'t.', 'No, they not.'], ans: 'No, they don\'t.' }
+    ];
+
+    let g1Index = 0;
+    let g1Score = 0;
+    let g1Streak = 0;
+    let g1Lock = false;
+
+    function loadGame1() {
+      g1Lock = false;
+      const item = game1Items[g1Index % game1Items.length];
+      document.getElementById('g1QuestionEn').textContent = item.q;
+      document.getElementById('g1QuestionAr').textContent = item.ar;
+      document.getElementById('g1Feedback').textContent = '';
+
+      const optsEl = document.getElementById('g1Options');
+      optsEl.innerHTML = item.opts.map(opt => `
+        <button onclick="answerGame1('${opt.replace(/'/g, "\\'")}')"
+                class="en-text py-3.5 px-4 rounded-2xl border-2 border-slate-200 hover:border-tealBrand-600 bg-white hover:bg-tealBrand-50 font-extrabold text-base text-deepBlue-900 shadow-2xs transition cursor-pointer">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function speakGame1Question() {
+      const item = game1Items[g1Index % game1Items.length];
+      speakPhrase(item.q);
+    }
+
+    function answerGame1(choice) {
+      if (g1Lock) return;
+      g1Lock = true;
+      const item = game1Items[g1Index % game1Items.length];
+      const fb = document.getElementById('g1Feedback');
+      const card = document.getElementById('g1Card');
+
+      if (choice === item.ans) {
+        g1Score += 10;
+        g1Streak++;
+        playFeedbackTone(true);
+        fb.textContent = `🎉 ممتاز! الجواب الصحيح: "${item.ans}" (+10 نقاط)`;
+        fb.className = 'min-h-[32px] text-sm font-extrabold text-emerald-700';
+        card.classList.add('border-emerald-400', 'bg-emerald-50/50');
+      } else {
+        g1Streak = 0;
+        playFeedbackTone(false);
+        fb.textContent = `❌ خطأ! الجواب القصير الصحيح هو: "${item.ans}"`;
+        fb.className = 'min-h-[32px] text-sm font-extrabold text-rose-700';
+        card.classList.add('border-rose-400', 'bg-rose-50/50', 'shake-anim');
+      }
+
+      document.getElementById('g1Score').textContent = g1Score;
+      document.getElementById('g1Streak').textContent = g1Streak;
+      speakPhrase(`${item.q} ${item.ans}`);
+
+      setTimeout(() => {
+        card.className = 'bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 transition-all space-y-2';
+        g1Index++;
+        loadGame1();
+      }, 1700);
+    }
+
+    // --- اللعبة 2: رتّب الكلمات لتكوين سؤال ---
+    const game2Levels = [
+      { words: ['Do', 'you', 'like', 'ice cream?'], ar: 'هل تحب المثلجات (الآيس كريم)؟' },
+      { words: ['Does', 'she', 'live', 'in', 'London?'], ar: 'هل هي تعيش في لندن؟' },
+      { words: ['Where', 'do', 'they', 'play', 'tennis?'], ar: 'أين يلعبون التنس؟' },
+      { words: ['What time', 'does', 'the train', 'leave?'], ar: 'في أي وقت يغادر القطار؟' },
+      { words: ['Why', 'does', 'he', 'study', 'English?'], ar: 'لماذا يدرس اللغة الإنجليزية؟' },
+      { words: ['How often', 'do', 'you', 'visit', 'your uncle?'], ar: 'كم مرة تزور عمك؟' }
+    ];
+
+    let g2Index = 0;
+    let g2Pool = [];
+    let g2Picked = [];
+    let g2Done = false;
+
+    function initGame2() {
+      g2Done = false;
+      const lvl = game2Levels[g2Index];
+      document.getElementById('g2Counter').textContent = `${g2Index + 1} / ${game2Levels.length}`;
+      document.getElementById('g2TargetAr').textContent = lvl.ar;
+      document.getElementById('g2Feedback').classList.add('hidden');
+
+      g2Picked = [];
+      g2Pool = lvl.words.map((w, i) => ({ id: i, word: w }));
+      for (let i = g2Pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [g2Pool[i], g2Pool[j]] = [g2Pool[j], g2Pool[i]];
+      }
+      renderGame2();
+    }
+
+    function renderGame2() {
+      const drop = document.getElementById('g2DropZone');
+      const pool = document.getElementById('g2WordPool');
+
+      if (g2Picked.length === 0) {
+        drop.innerHTML = `<span class="text-xs text-slate-400 font-arabic mx-auto">اضغط على الكلمات في الأسفل لترتيب السؤال هنا...</span>`;
+      } else {
+        drop.innerHTML = g2Picked.map((item, idx) => `
+          <button onclick="removeG2Word(${idx})" class="px-3.5 py-2 rounded-xl bg-deepBlue-900 text-white font-bold text-sm sm:text-base shadow-2xs hover:bg-skyBrand-700 transition cursor-pointer">
+            ${item.word}
+          </button>
+        `).join('');
+      }
+
+      pool.innerHTML = g2Pool.map(item => {
+        const used = g2Picked.some(p => p.id === item.id);
+        return `
+          <button onclick="pickG2Word(${item.id})" ${used || g2Done ? 'disabled' : ''}
+                  class="px-3.5 py-2 rounded-xl font-bold text-sm sm:text-base border-2 transition ${
+                    used
+                      ? 'bg-slate-200 border-slate-200 text-slate-400 opacity-40 cursor-default'
+                      : 'bg-white border-slate-300 hover:border-tealBrand-600 text-deepBlue-900 shadow-2xs cursor-pointer'
+                  }">
+            ${item.word}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickG2Word(id) {
+      if (g2Done) return;
+      const found = g2Pool.find(x => x.id === id);
+      if (!found || g2Picked.some(p => p.id === id)) return;
+      g2Picked.push(found);
+      renderGame2();
+
+      if (g2Picked.length === game2Levels[g2Index].words.length) {
+        verifyGame2();
+      }
+    }
+
+    function removeG2Word(idx) {
+      if (g2Done) return;
+      g2Picked.splice(idx, 1);
+      document.getElementById('g2Feedback').classList.add('hidden');
+      renderGame2();
+    }
+
+    function resetG2Current() {
+      if (g2Done) return;
+      g2Picked = [];
+      document.getElementById('g2Feedback').classList.add('hidden');
+      renderGame2();
+    }
+
+    function verifyGame2() {
+      const target = game2Levels[g2Index].words.join(' ');
+      const attempt = g2Picked.map(x => x.word).join(' ');
+      const fb = document.getElementById('g2Feedback');
+      const fbText = document.getElementById('g2FbText');
+      const nextBtn = document.getElementById('g2NextBtn');
+
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+
+      if (attempt === target) {
+        g2Done = true;
+        playFeedbackTone(true);
+        fb.classList.add('bg-emerald-50', 'border', 'border-emerald-300', 'fade-in');
+        fbText.textContent = `🎉 رائع! السؤال صحيح تماماً: "${target}"`;
+        fbText.className = 'font-extrabold text-base text-emerald-800';
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = g2Index === game2Levels.length - 1 ? 'إعادة من البداية 🔄' : 'السؤال التالي ←';
+        speakPhrase(target);
+        renderGame2();
+      } else {
+        playFeedbackTone(false);
+        fb.classList.add('bg-rose-50', 'border', 'border-rose-300', 'fade-in');
+        fbText.textContent = '❌ الترتيب غير صحيح، اضغط على الكلمات لتعديلها!';
+        fbText.className = 'font-extrabold text-sm text-rose-700';
+        nextBtn.classList.add('hidden');
+      }
+    }
+
+    function nextG2Level() {
+      g2Index = (g2Index + 1) % game2Levels.length;
+      initGame2();
+    }
+
+    // --- اللعبة 3: اكتشف الخطأ ---
+    const game3Levels = [
+      {
+        wrong: 'Does she likes apples?',
+        hint: 'تذكّر القاعدة الذهبية عند وجود Does في السؤال.',
+        options: ['Does she like apples?', 'Do she likes apples?', 'Does she liking apples?'],
+        correct: 0,
+        explain: 'وجود (Does) يحذف حرف s من الفعل، فيعود إلى المصدر (like).'
+      },
+      {
+        wrong: 'Does Ali work here? — Yes, he do.',
+        hint: 'انتبه لتطابق الفعل المساعد في السؤال والجواب القصير.',
+        options: ['Yes, he does.', 'Yes, he works.', 'Yes, he is.'],
+        correct: 0,
+        explain: 'السؤال بدأ بـ (Does) والفاعل (he)، لذلك يجب أن يكون الجواب القصير (Yes, he does.).'
+      },
+      {
+        wrong: 'Do you speak Arabic? — Yes, I do speak.',
+        hint: 'تذكّر قاعدة عدم تكرار الفعل الأساسي في الجواب القصير.',
+        options: ['Yes, I speak.', 'Yes, I do.', 'Yes, I am.'],
+        correct: 1,
+        explain: 'في الجواب القصير نكتفي بالضمير والفعل المساعد فقط (Yes, I do.) دون تكرار الفعل الأساسي.'
+      },
+      {
+        wrong: 'Where lives your friend?',
+        hint: 'انتبه لترتيب السؤال مع أدوات الاستفهام (Wh- + do/does + Subject).',
+        options: ['Where does your friend live?', 'Where do your friend lives?', 'Where your friend lives?'],
+        correct: 0,
+        explain: 'بعد أداة الاستفهام (Where) نضع الفعل المساعد (does) للمفرد ثم الفاعل ثم الفعل المجرد (live).'
+      },
+      {
+        wrong: 'Do they plays football? — No, they doesn\'t.',
+        hint: 'الفاعل جمع (they) — صحّح السؤال والجواب معاً!',
+        options: ["Do they play football? — No, they don't.", "Does they play football? — No, they don't.", "Do they plays football? — No, they don't."],
+        correct: 0,
+        explain: 'الضمير الجمع (they) يأخذ (Do) في السؤال مع الفعل المجرد (play)، ويُنفى في الجواب بـ (don\'t).'
+      },
+      {
+        wrong: 'Does she have a sister? — Yes, she\'s.',
+        hint: 'تذكّر قاعدة الاختصار في الجواب القصير المثبت.',
+        options: ['Yes, she has.', 'Yes, she does.', 'Yes, she do.'],
+        correct: 1,
+        explain: 'لا نختصر الجواب القصير المثبت أبداً، وبما أن السؤال بدأ بـ Does فالجواب الصحيح هو (Yes, she does.).'
+      }
+    ];
+
+    let g3Index = 0;
+    let g3Lock = false;
+
+    function initGame3() {
+      g3Lock = false;
+      const lvl = game3Levels[g3Index];
+      document.getElementById('g3Counter').textContent = `${g3Index + 1} / ${game3Levels.length}`;
+      document.getElementById('g3WrongText').textContent = lvl.wrong;
+      document.getElementById('g3HintAr').textContent = `تلميح: ${lvl.hint}`;
+      document.getElementById('g3Feedback').classList.add('hidden');
+
+      document.getElementById('g3Options').innerHTML = lvl.options.map((opt, idx) => `
+        <button onclick="answerGame3(${idx})" class="g3-btn w-full text-left en-text p-4 rounded-xl border-2 border-slate-200 hover:border-tealBrand-600 bg-white hover:bg-tealBrand-50/40 font-bold text-base text-deepBlue-900 transition cursor-pointer">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function answerGame3(idx) {
+      if (g3Lock) return;
+      g3Lock = true;
+      const lvl = game3Levels[g3Index];
+      const isRight = idx === lvl.correct;
+
+      playFeedbackTone(isRight);
+      document.querySelectorAll('.g3-btn').forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove('cursor-pointer', 'hover:border-tealBrand-600');
+        if (i === lvl.correct) {
+          b.className = 'g3-btn w-full text-left en-text p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-extrabold text-base text-emerald-900';
+        } else if (i === idx && !isRight) {
+          b.className = 'g3-btn w-full text-left en-text p-4 rounded-xl border-2 border-rose-500 bg-rose-50 font-bold text-base text-rose-900';
+        } else {
+          b.className = 'g3-btn w-full text-left en-text p-4 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-400 font-bold text-base opacity-60';
+        }
+      });
+
+      const fb = document.getElementById('g3Feedback');
+      const title = document.getElementById('g3FbTitle');
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+      fb.classList.add(isRight ? 'bg-emerald-50' : 'bg-rose-50', 'border', isRight ? 'border-emerald-300' : 'border-rose-300', 'fade-in');
+
+      title.textContent = isRight ? '🕵️ ممتاز! تصحيح دقيق وصحيح.' : '💡 انظر إلى الصياغة الصحيحة باللون الأخضر:';
+      title.className = isRight ? 'font-extrabold text-base text-emerald-800' : 'font-extrabold text-base text-rose-800';
+      document.getElementById('g3FbExplain').textContent = `القاعدة: ${lvl.explain}`;
+
+      speakPhrase(lvl.options[lvl.correct]);
+    }
+
+    function nextG3Level() {
+      g3Index = (g3Index + 1) % game3Levels.length;
+      initGame3();
+    }
+
+    // ==================== 6. الاختبار الشامل (20 سؤالاً) ====================
+    const quiz20Questions = [
+      // 1-5: اختيار Do / Does
+      {
+        topic: 'Do / Does',
+        prompt: '_____ you like orange juice?',
+        contextAr: 'هل تحب عصير البرتقال؟',
+        options: ['Does', 'Do', 'Is', 'Are'],
+        correct: 'Do',
+        full: 'Do you like orange juice?',
+        fullAr: 'هل تحب عصير البرتقال؟',
+        explain: 'الفاعل هو الضمير (you) لذلك نبدأ السؤال بالفعل المساعد (Do).'
+      },
+      {
+        topic: 'Do / Does',
+        prompt: '_____ she live near the school?',
+        contextAr: 'هل هي تعيش بالقرب من المدرسة؟',
+        options: ['Do', 'Does', 'Is', 'Has'],
+        correct: 'Does',
+        full: 'Does she live near the school?',
+        fullAr: 'هل هي تعيش بالقرب من المدرسة؟',
+        explain: 'الفاعل مفرد غائب (she) لذلك نبدأ السؤال بالفعل المساعد (Does).'
+      },
+      {
+        topic: 'Do / Does',
+        prompt: '_____ your friends play basketball?',
+        contextAr: 'هل يلعب أصدقاؤك كرة السلة؟',
+        options: ['Does', 'Do', 'Is', 'Are'],
+        correct: 'Do',
+        full: 'Do your friends play basketball?',
+        fullAr: 'هل يلعب أصدقاؤك كرة السلة؟',
+        explain: 'كلمة (your friends) جمع (تعادل they) لذلك نستخدم (Do).'
+      },
+      {
+        topic: 'Do / Does',
+        prompt: '_____ Omar work in an office?',
+        contextAr: 'هل يعمل عمر في مكتب؟',
+        options: ['Do', 'Does', 'Are', 'Have'],
+        correct: 'Does',
+        full: 'Does Omar work in an office?',
+        fullAr: 'هل يعمل عمر في مكتب؟',
+        explain: '(Omar) اسم مفرد مذكر يعادل (he)، لذا نبدأ السؤال بـ (Does).'
+      },
+      {
+        topic: 'Do / Does',
+        prompt: '_____ it snow in winter here?',
+        contextAr: 'هل تتساقط الثلوج في الشتاء هنا؟',
+        options: ['Do', 'Does', 'Is', 'Are'],
+        correct: 'Does',
+        full: 'Does it snow in winter here?',
+        fullAr: 'هل تتساقط الثلوج في الشتاء هنا؟',
+        explain: 'مع الضمير (it) نستخدم الفعل المساعد (Does).'
+      },
+
+      // 6-10: الفعل المجرد بعد Do / Does
+      {
+        topic: 'الفعل المجرد في السؤال',
+        prompt: 'Does your sister _____ English?',
+        contextAr: 'هل تتحدث أختك الإنجليزية؟',
+        options: ['speaks', 'speak', 'speaking', 'spoke'],
+        correct: 'speak',
+        full: 'Does your sister speak English?',
+        fullAr: 'هل تتحدث أختك الإنجليزية؟',
+        explain: 'القاعدة الذهبية: وجود (Does) يحذف حرف s من الفعل، فيأتي مجرداً (speak).'
+      },
+      {
+        topic: 'الفعل المجرد في السؤال',
+        prompt: 'Does he _____ to school by bus?',
+        contextAr: 'هل يذهب إلى المدرسة بالحافلة؟',
+        options: ['goes', 'go', 'going', 'went'],
+        correct: 'go',
+        full: 'Does he go to school by bus?',
+        fullAr: 'هل يذهب إلى المدرسة بالحافلة؟',
+        explain: 'بعد (Does + Subject) يعود الفعل إلى صورته الأساسية المجردة (go).'
+      },
+      {
+        topic: 'الفعل المجرد في السؤال',
+        prompt: 'Does Sara _____ hard for her exams?',
+        contextAr: 'هل تدرس سارة بجد لامتحاناتها؟',
+        options: ['studies', 'studys', 'study', 'studying'],
+        correct: 'study',
+        full: 'Does Sara study hard for her exams?',
+        fullAr: 'هل تدرس سارة بجد لامتحاناتها؟',
+        explain: 'الفعل الأساسي المجرد هو (study) بدون إضافة ies لأن Does موجودة في بداية السؤال.'
+      },
+      {
+        topic: 'الفعل المجرد في السؤال',
+        prompt: 'Do they _____ TV in the evening?',
+        contextAr: 'هل يشاهدون التلفاز في المساء؟',
+        options: ['watches', 'watch', 'watching', 'watched'],
+        correct: 'watch',
+        full: 'Do they watch TV in the evening?',
+        fullAr: 'هل يشاهدون التلفاز في المساء؟',
+        explain: 'مع (Do) والفاعل الجمع (they) نستخدم الفعل المجرد (watch).'
+      },
+      {
+        topic: 'الفعل المجرد في السؤال',
+        prompt: 'Does Ahmad _____ a bicycle?',
+        contextAr: 'هل يملك أحمد دراجة هوائية؟',
+        options: ['has', 'have', 'having', 'had'],
+        correct: 'have',
+        full: 'Does Ahmad have a bicycle?',
+        fullAr: 'هل يملك أحمد دراجة هوائية؟',
+        explain: 'المصدر المجرد للفعل (has) هو (have)، ونستخدمه بعد Does.'
+      },
+
+      // 11-16: الأجوبة القصيرة (Short Answers)
+      {
+        topic: 'الأجوبة القصيرة (Short Answers)',
+        prompt: 'Does Layla like tea? — Yes, _____.',
+        contextAr: 'هل تحب ليلى الشاي؟ — نعم.',
+        options: ['she do', 'she does', 'she likes', 'she\'s'],
+        correct: 'she does',
+        full: 'Does Layla like tea? Yes, she does.',
+        fullAr: 'هل تحب ليلى الشاي؟ نعم، تحبه.',
+        explain: 'السؤال بدأ بـ (Does) والفاعل مؤنث مفرد (Layla)، فالجواب القصير هو (Yes, she does.).'
+      },
+      {
+        topic: 'الأجوبة القصيرة (Short Answers)',
+        prompt: 'Do you have a pen? — No, _____.',
+        contextAr: 'هل لديك قلم؟ — لا.',
+        options: ["I doesn't", "I don't", "you don't", "I haven't"],
+        correct: "I don't",
+        full: "Do you have a pen? No, I don't.",
+        fullAr: 'هل لديك قلم؟ لا، ليس لدي.',
+        explain: 'عندما يُوجَّه السؤال بـ (Do you...?) نُجيب بـ (Yes, I do.) أو (No, I don\'t.).'
+      },
+      {
+        topic: 'الأجوبة القصيرة (Short Answers)',
+        prompt: 'Do Ali and Sami play tennis? — Yes, _____.',
+        contextAr: 'هل يلعب علي وسامي التنس؟ — نعم.',
+        options: ['he does', 'they do', 'they does', 'we do'],
+        correct: 'they do',
+        full: 'Do Ali and Sami play tennis? Yes, they do.',
+        fullAr: 'هل يلعب علي وسامي التنس؟ نعم، يلعبان.',
+        explain: '(Ali and Sami) مثنى/جمع نعوض عنهما بالضمير (they)، والفعل المساعد هو (do).'
+      },
+      {
+        topic: 'الأجوبة القصيرة (Short Answers)',
+        prompt: 'Does your father smoke? — No, _____.',
+        contextAr: 'هل يدخن والدك؟ — لا.',
+        options: ["he don't", "he doesn't", "she doesn't", "he not"],
+        correct: "he doesn't",
+        full: "Does your father smoke? No, he doesn't.",
+        fullAr: 'هل يدخن والدك؟ لا، لا يدخن.',
+        explain: '(your father) مفرد مذكر نعوض عنه بـ (he)، والنفي مع Does هو (doesn\'t).'
+      },
+      {
+        topic: 'الأجوبة القصيرة (Short Answers)',
+        prompt: 'Does the cat sleep on the sofa? — Yes, _____.',
+        contextAr: 'هل تنام القطة على الأريكة؟ — نعم.',
+        options: ['it do', 'it does', 'they do', 'it sleeps'],
+        correct: 'it does',
+        full: 'Does the cat sleep on the sofa? Yes, it does.',
+        fullAr: 'هل تنام القطة على الأريكة؟ نعم، تنام عليها.',
+        explain: '(the cat) مفرد غير عاقل نعوض عنه بـ (it)، ولا نكرر الفعل الأساسي.'
+      },
+      {
+        topic: 'الأجوبة القصيرة (Short Answers)',
+        prompt: 'Do we need tickets for the museum? — No, _____.',
+        contextAr: 'هل نحتاج تذاكر للمتحف؟ — لا.',
+        options: ["we doesn't", "we don't", "they don't", "we not"],
+        correct: "we don't",
+        full: "Do we need tickets for the museum? No, we don't.",
+        fullAr: 'هل نحتاج تذاكر للمتحف؟ لا، لا نحتاج.',
+        explain: 'السؤال بـ (Do we) يُجاب عنه بالنفي بـ (No, we don\'t.).'
+      },
+
+      // 17-20: الأسئلة بأدوات الاستفهام (Wh- Questions)
+      {
+        topic: 'أدوات الاستفهام (Wh- Questions)',
+        prompt: '_____ does your uncle live? — He lives in Latakia.',
+        contextAr: 'أين يعيش عمك؟ — يعيش في اللاذقية.',
+        options: ['When', 'Where', 'Why', 'Who'],
+        correct: 'Where',
+        full: 'Where does your uncle live? He lives in Latakia.',
+        fullAr: 'أين يعيش عمك؟ يعيش في اللاذقية.',
+        explain: 'الجواب يحدد مكاناً (in Latakia)، لذلك نستخدم أداة الاستفهام (Where) بمعنى "أين".'
+      },
+      {
+        topic: 'أدوات الاستفهام (Wh- Questions)',
+        prompt: 'What time _____ you wake up every day?',
+        contextAr: 'في أي وقت تستيقظ كل يوم؟',
+        options: ['does', 'do', 'are', 'is'],
+        correct: 'do',
+        full: 'What time do you wake up every day?',
+        fullAr: 'في أي وقت تستيقظ كل يوم؟',
+        explain: 'الفاعل هو (you)، لذا نستخدم الفعل المساعد (do) بعد أداة الاستفهام.'
+      },
+      {
+        topic: 'أدوات الاستفهام (Wh- Questions)',
+        prompt: '_____ do you drink water? — Every hour.',
+        contextAr: 'كم مرة تشرب الماء؟ — كل ساعة.',
+        options: ['Where', 'How often', 'Who', 'What'],
+        correct: 'How often',
+        full: 'How often do you drink water? Every hour.',
+        fullAr: 'كم مرة تشرب الماء؟ كل ساعة.',
+        explain: 'أداة الاستفهام (How often) تُستخدم للسؤال عن عدد مرات التكرار.'
+      },
+      {
+        topic: 'أدوات الاستفهام (Wh- Questions)',
+        prompt: 'Why _____ she study medicine? — Because she loves helping people.',
+        contextAr: 'لماذا تدرس الطب؟ — لأنها تحب مساعدة الناس.',
+        options: ['do', 'does', 'is', 'are'],
+        correct: 'does',
+        full: 'Why does she study medicine? Because she loves helping people.',
+        fullAr: 'لماذا تدرس الطب؟ لأنها تحب مساعدة الناس.',
+        explain: 'الفاعل مفرد غائب (she)، لذلك نضع (does) بين أداة الاستفهام Why والفاعل.'
+      }
+    ];
+
+    let activeQuizArr = [];
+    let qPtr = 0;
+    let qPoints = 0;
+    let qAnswered = false;
+
+    function initQuiz(shuffle = false) {
+      activeQuizArr = shuffle ? [...quiz20Questions].sort(() => Math.random() - 0.5) : [...quiz20Questions];
+      qPtr = 0;
+      qPoints = 0;
+      qAnswered = false;
+
+      document.getElementById('quizBody').classList.remove('hidden');
+      document.getElementById('quizResultScreen').classList.add('hidden');
+      renderQuizCard();
+    }
+
+    function renderQuizCard() {
+      qAnswered = false;
+      const item = activeQuizArr[qPtr];
+      const total = activeQuizArr.length;
+
+      document.getElementById('quizScoreDisplay').textContent = `${qPoints} / ${total}`;
+      document.getElementById('quizCounter').textContent = `السؤال ${qPtr + 1} من ${total}`;
+      document.getElementById('quizTopicTag').textContent = item.topic;
+      document.getElementById('quizProgress').style.width = `${((qPtr + 1) / total) * 100}%`;
+
+      document.getElementById('quizPrompt').innerHTML = item.prompt.replace(
+        '_____',
+        '<span id="qBlankSlot" class="inline-block border-b-4 border-tealBrand-600 text-tealBrand-700 px-3 min-w-[90px]">_____</span>'
+      );
+      document.getElementById('quizContextAr').textContent = item.contextAr;
+      document.getElementById('quizFeedback').classList.add('hidden');
+
+      document.getElementById('quizOptions').innerHTML = item.options.map(opt => `
+        <button onclick="selectQuizChoice('${opt.replace(/'/g, "\\'")}')"
+                class="q-choice-btn en-text py-3.5 px-5 rounded-2xl border-2 border-slate-200 hover:border-deepBlue-800 bg-white hover:bg-slate-50 font-extrabold text-lg text-deepBlue-900 shadow-2xs transition cursor-pointer">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function speakQuizItem() {
+      const item = activeQuizArr[qPtr];
+      if (!item) return;
+      speakPhrase(qAnswered ? item.full : item.prompt.replace('_____', '...'));
+    }
+
+    function selectQuizChoice(chosen) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const item = activeQuizArr[qPtr];
+      const isRight = chosen === item.correct;
+
+      playFeedbackTone(isRight);
+      if (isRight) {
+        qPoints++;
+        document.getElementById('quizScoreDisplay').textContent = `${qPoints} / ${activeQuizArr.length}`;
+      }
+
+      const blank = document.getElementById('qBlankSlot');
+      if (blank) {
+        blank.textContent = item.correct;
+        blank.className = isRight
+          ? 'inline-block border-b-4 border-emerald-500 text-emerald-700 px-2 font-black'
+          : 'inline-block border-b-4 border-rose-500 text-rose-700 px-2 font-black';
+      }
+
+      document.querySelectorAll('.q-choice-btn').forEach(btn => {
+        btn.disabled = true;
+        btn.classList.remove('cursor-pointer', 'hover:border-deepBlue-800');
+        const txt = btn.textContent.trim();
+        if (txt === item.correct) {
+          btn.className = 'q-choice-btn en-text py-3.5 px-5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-extrabold text-lg text-emerald-900 shadow-sm';
+        } else if (txt === chosen && !isRight) {
+          btn.className = 'q-choice-btn en-text py-3.5 px-5 rounded-2xl border-2 border-rose-500 bg-rose-50 font-extrabold text-lg text-rose-900';
+        } else {
+          btn.className = 'q-choice-btn en-text py-3.5 px-5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-400 font-bold text-lg opacity-55';
+        }
+      });
+
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+      fb.classList.add(isRight ? 'bg-emerald-50' : 'bg-rose-50', 'border', isRight ? 'border-emerald-300' : 'border-rose-300', 'fade-in');
+
+      document.getElementById('qFbIcon').textContent = isRight ? '🎉' : '💡';
+      const titleEl = document.getElementById('qFbTitle');
+      titleEl.textContent = isRight ? 'إجابة صحيحة وممتازة!' : `إجابة غير صحيحة — الصواب هو: ${item.correct}`;
+      titleEl.className = isRight ? 'font-extrabold text-lg text-emerald-800' : 'font-extrabold text-lg text-rose-800';
+
+      document.getElementById('qFbFullEn').textContent = item.full;
+      document.getElementById('qFbFullAr').textContent = `🇸🇦 ${item.fullAr}`;
+      document.getElementById('qFbExplain').textContent = `📌 القاعدة: ${item.explain}`;
+
+      document.getElementById('qNextBtn').textContent = qPtr === activeQuizArr.length - 1 ? 'عرض النتيجة النهائية 🏆' : 'السؤال التالي ←';
+      speakPhrase(item.full);
+    }
+
+    function nextQuizQuestion() {
+      if (qPtr < activeQuizArr.length - 1) {
+        qPtr++;
+        renderQuizCard();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      document.getElementById('quizBody').classList.add('hidden');
+      const resScreen = document.getElementById('quizResultScreen');
+      resScreen.classList.remove('hidden');
+      resScreen.classList.add('fade-in');
+
+      const total = activeQuizArr.length;
+      const pct = Math.round((qPoints / total) * 100);
+      document.getElementById('resScore').textContent = `${qPoints} / ${total}`;
+      document.getElementById('resPercent').textContent = `${pct}%`;
+
+      const emoji = document.getElementById('resEmoji');
+      const heading = document.getElementById('resHeading');
+      const sub = document.getElementById('resSubheading');
+
+      if (pct >= 90) {
+        emoji.textContent = '🏆';
+        heading.textContent = 'ممتاز! إتقان تام للاستفهام والأجوبة القصيرة';
+        sub.textContent = 'أداء استثنائي! أنت تتقن صياغة الأسئلة بـ Do/Does وأدوات Wh- والأجوبة القصيرة بامتياز.';
+      } else if (pct >= 70) {
+        emoji.textContent = '🌟';
+        heading.textContent = 'جيد جداً! مستوى متقدم';
+        sub.textContent = 'نتيجة رائعة! يمكنك تجربة الألعاب التفاعلية لترسيخ القواعد بنسبة 100%.';
+      } else {
+        emoji.textContent = '📚';
+        heading.textContent = 'بداية جيدة! ننصح بمراجعة القواعد';
+        sub.textContent = 'جرّب أداة باني الأسئلة واستمع للحوارات في التبويب الثاني ثم أعد الاختبار.';
+      }
+    }
+
+    // ==================== 7. التهيئة الأولية ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('speechWarning').classList.remove('hidden');
+      }
+      renderWhWords();
+      updateQuestionBuilder();
+      renderDialogues();
+      loadGame1();
+      initGame2();
+      initGame3();
+      initQuiz(false);
+    });
+  </script>
+</body>
+</html>
+```
