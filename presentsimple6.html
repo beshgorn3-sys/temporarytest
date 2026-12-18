@@ -1,0 +1,1673 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر المحادثات الاحترافي | Present Simple Dialogues Lab Pro</title>
+  <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            lab: {
+              navy: '#0B192C',
+              teal: '#0D9488',
+              sky: '#0284C7',
+              indigo: '#4F46E5',
+              amber: '#D97706'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+    .en-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(148, 163, 184, 0.08); }
+    ::-webkit-scrollbar-thumb { background: rgba(13, 148, 136, 0.45); border-radius: 999px; }
+
+    /* Speaking Ripple Highlight */
+    @keyframes activeBubblePulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.55);
+        transform: scale(1.004);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(13, 148, 136, 0);
+        transform: scale(1.008);
+      }
+    }
+    .speaking-active {
+      animation: activeBubblePulse 1.15s infinite;
+      border-color: #0D9488 !important;
+      background-color: #F0FDFA !important;
+    }
+    .dark .speaking-active {
+      background-color: rgba(13, 148, 136, 0.22) !important;
+      border-color: #2DD4BF !important;
+    }
+
+    /* Grammar Highlight Pills */
+    .gram-aux {
+      background-color: #CCFBF1;
+      color: #0F766E;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+      border-bottom: 2px solid #0D9488;
+    }
+    .dark .gram-aux {
+      background-color: rgba(20, 184, 166, 0.25);
+      color: #5EEAD4;
+    }
+    .gram-short {
+      background-color: #FEF3C7;
+      color: #B45309;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+      border-bottom: 2px solid #F59E0B;
+    }
+    .dark .gram-short {
+      background-color: rgba(245, 158, 11, 0.25);
+      color: #FCD34D;
+    }
+    .gram-wh {
+      background-color: #E0E7FF;
+      color: #3730A3;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+      border-bottom: 2px solid #6366F1;
+    }
+    .dark .gram-wh {
+      background-color: rgba(99, 102, 241, 0.25);
+      color: #A5B4FC;
+    }
+    .no-grammar .gram-aux,
+    .no-grammar .gram-short,
+    .no-grammar .gram-wh {
+      background-color: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      border: none !important;
+    }
+
+    /* Font size variants for dialogue bubbles */
+    .dlg-font-sm .en-line { font-size: 0.875rem; line-height: 1.5; }
+    .dlg-font-md .en-line { font-size: 1rem; line-height: 1.65; }
+    .dlg-font-lg .en-line { font-size: 1.2rem; line-height: 1.75; }
+
+    .fade-in { animation: fadeIn 0.28s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Clean Print Layout */
+    @media print {
+      header, aside, #toolbarControls, #voicePairingBar, #learningModeTabs, #recorderWidget, #toastBox, footer, .no-print {
+        display: none !important;
+      }
+      body, main, section {
+        background: white !important;
+        color: black !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+        width: 100% !important;
+      }
+      .print-bubble {
+        border: 1px solid #cbd5e1 !important;
+        background: #f8fafc !important;
+        break-inside: avoid;
+      }
+      .print-ar {
+        display: block !important;
+        color: #334155 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+  <!-- ==================== 1. الشريط العلوي الاحترافي (Header & Global Controls) ==================== -->
+  <header class="bg-gradient-to-l from-slate-900 via-blue-950 to-teal-900 text-white shadow-xl sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- الشعار + زر القائمة للجوال -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white cursor-pointer" title="قائمة المحادثات">
+          ☰
+        </button>
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-teal-400 to-sky-400 text-slate-950 flex items-center justify-center shadow-lg font-black text-xl shrink-0">
+          💬
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-black tracking-tight">مختبر المحادثات الاحترافي</h1>
+            <span class="hidden sm:inline-block text-[11px] font-bold bg-teal-500/20 text-teal-200 border border-teal-400/30 px-2 py-0.5 rounded-full">Lab Pro • 16 حواراً</span>
+          </div>
+          <p class="en-text text-[11px] sm:text-xs text-sky-200 font-semibold">Present Simple Dialogues Lab Pro</p>
+        </div>
+      </div>
+
+      <!-- أدوات التحكم السريعة -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- اللهجة -->
+        <div class="flex items-center gap-1 bg-white/10 border border-white/15 px-2.5 py-1.5 rounded-xl text-xs">
+          <select id="accentSelect" onchange="changeAccent(this.value)" class="en-text bg-transparent text-white font-bold focus:outline-none cursor-pointer" title="اختر اللهجة">
+            <option value="en-US" class="bg-slate-900 text-white">🇺🇸 US</option>
+            <option value="en-GB" class="bg-slate-900 text-white">🇬🇧 UK</option>
+          </select>
+        </div>
+
+        <!-- حجم الخط -->
+        <div class="hidden sm:flex items-center bg-white/10 border border-white/15 p-1 rounded-xl text-xs font-bold">
+          <button onclick="setFontSize('sm')" id="fbtn-sm" class="fsize-btn px-2 py-0.5 rounded-lg text-sky-100 hover:bg-white/10 cursor-pointer" title="خط صغير">A-</button>
+          <button onclick="setFontSize('md')" id="fbtn-md" class="fsize-btn px-2 py-0.5 rounded-lg bg-teal-600 text-white cursor-pointer" title="خط متوسط">A</button>
+          <button onclick="setFontSize('lg')" id="fbtn-lg" class="fsize-btn px-2 py-0.5 rounded-lg text-sky-100 hover:bg-white/10 cursor-pointer" title="خط كبير">A+</button>
+        </div>
+
+        <!-- وضع المسرح / التركيز -->
+        <button onclick="toggleTheaterMode()" id="btnTheater" title="وضع التركيز (إخفاء/إظهار القائمة الجانبية)" class="hidden lg:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-teal-100 cursor-pointer transition">
+          <span>🎬</span> <span>وضع التركيز</span>
+        </button>
+
+        <!-- طباعة الحوار -->
+        <button onclick="window.print()" title="طباعة المحادثة الحالية" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sky-100 cursor-pointer transition">
+          🖨️
+        </button>
+
+        <!-- الوضع الليلي / النهاري -->
+        <button onclick="toggleDarkMode()" id="darkBtn" title="الوضع الليلي / النهاري" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-amber-200 cursor-pointer transition">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- إشعارات عائمة -->
+  <div id="toastBox" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== 2. الهيكل الرئيسي: القائمة الجانبية + مساحة المختبر ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start relative">
+
+    <!-- خلفية مظللة للقائمة الجانبية على الجوال -->
+    <div id="mobileBackdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-40 lg:hidden"></div>
+
+    <!-- القائمة الجانبية المتقدمة (16 حواراً + بحث + تصفية حسب المستوى والجنس + شريط التقدم) -->
+    <aside id="sidebarPanel" class="hidden lg:block lg:col-span-4 fixed lg:static inset-y-0 right-0 w-80 max-w-[90vw] lg:w-auto z-50 lg:z-auto bg-white dark:bg-slate-900 lg:rounded-3xl p-4 sm:p-5 shadow-2xl lg:shadow-sm border-l lg:border border-slate-200 dark:border-slate-800 overflow-y-auto lg:max-h-[calc(100vh-100px)] lg:sticky lg:top-20 space-y-4">
+      <div class="flex items-center justify-between lg:hidden pb-2 border-b border-slate-100 dark:border-slate-800">
+        <span class="font-black text-base">اختر المحادثة</span>
+        <button onclick="toggleMobileSidebar()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-200 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- شريط التقدم العام -->
+      <div class="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700 space-y-2">
+        <div class="flex items-center justify-between text-xs font-extrabold">
+          <span class="text-slate-700 dark:text-slate-200">تقدمك في المحادثات</span>
+          <span id="sidebarProgressText" class="en-text text-teal-600 dark:text-teal-400">0 / 16 (0%)</span>
+        </div>
+        <div class="w-full bg-slate-200 dark:bg-slate-700 h-2.5 rounded-full overflow-hidden">
+          <div id="sidebarProgressBar" class="bg-gradient-to-l from-teal-500 to-sky-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- شريط البحث -->
+      <div class="relative">
+        <input id="searchInput" oninput="renderSidebarList()" type="text" placeholder="ابحث بالعربية أو الإنجليزية..." class="w-full pl-3 pr-9 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:border-teal-500" />
+        <span class="absolute right-3 top-2.5 text-slate-400 text-sm">🔍</span>
+      </div>
+
+      <!-- أزرار التصفية حسب المستوى + المفضلة -->
+      <div class="space-y-2">
+        <p class="text-[11px] font-bold text-slate-400">تصفية حسب المستوى:</p>
+        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+          <button onclick="setFilterLevel('all')" id="lvl-all" class="lvl-pill px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-teal-600 text-white cursor-pointer">الكل (16)</button>
+          <button onclick="setFilterLevel('Beginner')" id="lvl-Beginner" class="lvl-pill px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">مبتدئ</button>
+          <button onclick="setFilterLevel('Intermediate')" id="lvl-Intermediate" class="lvl-pill px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">متوسط</button>
+          <button onclick="setFilterLevel('Advanced')" id="lvl-Advanced" class="lvl-pill px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">متقدم</button>
+          <button onclick="setFilterLevel('fav')" id="lvl-fav" class="lvl-pill px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 cursor-pointer">⭐ المفضلة</button>
+        </div>
+
+        <!-- أزرار التصفية حسب نوع الأصوات / الشخصيات -->
+        <p class="text-[11px] font-bold text-slate-400 pt-1">تصفية حسب الشخصيات:</p>
+        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+          <button onclick="setFilterPair('all')" id="pairf-all" class="pairf-pill px-2.5 py-1 rounded-lg bg-teal-600 text-white cursor-pointer">الكل</button>
+          <button onclick="setFilterPair('FF')" id="pairf-FF" class="pairf-pill px-2.5 py-1 rounded-lg bg-pink-50 dark:bg-pink-950/40 text-pink-700 dark:text-pink-300 cursor-pointer">♀ أنثى + أنثى</button>
+          <button onclick="setFilterPair('MM')" id="pairf-MM" class="pairf-pill px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 cursor-pointer">♂ ذكر + ذكر</button>
+          <button onclick="setFilterPair('MF')" id="pairf-MF" class="pairf-pill px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 cursor-pointer">♂♀ ذكر + أنثى</button>
+        </div>
+      </div>
+
+      <!-- قائمة الحوارات الـ 16 -->
+      <div id="dialogueListContainer" class="space-y-2">
+        <!-- تُملأ ديناميكياً -->
+      </div>
+    </aside>
+
+    <!-- مساحة عرض المحادثة التفاعلية (8 أعمدة افتراضياً أو 12 في وضع المسرح) -->
+    <section id="mainWorkspace" class="lg:col-span-8 space-y-5">
+
+      <!-- بطاقة رأس المحادثة + المشغل الصوتي متعدد الأصوات -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="dlgBadgeLevel" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">مبتدئ</span>
+              <span id="dlgBadgeGenderPair" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">ذكر + أنثى</span>
+              <span id="dlgBadgeLines" class="text-xs font-bold text-slate-400">10 جمل</span>
+            </div>
+            <h2 id="dlgTitleAr" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white"></h2>
+            <p id="dlgTitleEn" class="en-text text-xs sm:text-sm font-bold text-teal-600 dark:text-teal-400"></p>
+          </div>
+
+          <!-- أزرار المفضلة وإتمام الدرس -->
+          <div class="flex items-center gap-2 no-print shrink-0">
+            <button onclick="toggleFavoriteCurrent()" id="btnFavCurrent" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-50 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 transition cursor-pointer">
+              ☆ مفضلة
+            </button>
+            <button onclick="toggleCompleteCurrent()" id="btnCompleteCurrent" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 transition cursor-pointer">
+              ⬜ تحديد كمكتمل
+            </button>
+          </div>
+        </div>
+
+        <!-- شريط المشغّل الصوتي متعدد الأصوات (Multi-Voice Player) -->
+        <div id="toolbarControls" class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="playPauseFullDialogue()" id="btnPlayPause" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+              <span>▶️</span> تشغيل الكل
+            </button>
+            <button onclick="stopAudioPlayback()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer" title="إيقاف">
+              ⏹️
+            </button>
+            <button onclick="toggleLoopDialogue()" id="btnLoop" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-200 text-xs font-bold transition cursor-pointer" title="تكرار تلقائي">
+              🔁 تكرار
+            </button>
+            <button onclick="testBothVoices()" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 border border-indigo-200 dark:border-indigo-700 text-indigo-700 dark:text-indigo-200 text-xs font-extrabold transition cursor-pointer" title="تجربة صوت المتحدث A ثم B">
+              🔊 تجربة الصوتين
+            </button>
+          </div>
+
+          <!-- اختيار السرعة -->
+          <div class="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-[11px] font-bold">
+            <span class="px-1.5 text-slate-400">السرعة:</span>
+            <button onclick="setSpeed(0.7)" id="spd-0.7" class="spd-btn px-2 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">0.7x</button>
+            <button onclick="setSpeed(0.85)" id="spd-0.85" class="spd-btn px-2 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">0.85x</button>
+            <button onclick="setSpeed(1.0)" id="spd-1" class="spd-btn px-2 py-1 rounded-lg bg-teal-600 text-white cursor-pointer">1.0x</button>
+            <button onclick="setSpeed(1.15)" id="spd-1.15" class="spd-btn px-2 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">1.15x</button>
+          </div>
+        </div>
+
+        <!-- شريط إعدادات الأصوات واختيار الجنس (Voice Pairing Control Bar) -->
+        <div id="voicePairingBar" class="bg-gradient-to-l from-indigo-50/80 via-slate-50 to-teal-50/80 dark:from-indigo-950/40 dark:via-slate-800/70 dark:to-teal-950/40 p-3.5 rounded-2xl border border-indigo-200/70 dark:border-indigo-800/60 space-y-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+              <span>🎚️</span> إعدادات الأصوات (اقتران الجنس):
+            </span>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+              <button onclick="setVoicePairMode('auto')" id="vmode-auto" class="vmode-btn px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white shadow-2xs cursor-pointer">تلقائي حسب الشخصيات</button>
+              <button onclick="setVoicePairMode('FF')" id="vmode-FF" class="vmode-btn px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-pink-700 dark:text-pink-300 border border-pink-200 dark:border-pink-800 cursor-pointer">♀ أنثوي + أنثوي</button>
+              <button onclick="setVoicePairMode('MM')" id="vmode-MM" class="vmode-btn px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 cursor-pointer">♂ ذكوري + ذكوري</button>
+              <button onclick="setVoicePairMode('MF')" id="vmode-MF" class="vmode-btn px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 cursor-pointer">♂ ذكوري + أنثوي</button>
+              <button onclick="setVoicePairMode('FM')" id="vmode-FM" class="vmode-btn px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 cursor-pointer">♀ أنثوي + ذكوري</button>
+            </div>
+          </div>
+
+          <!-- اختيار صوت محدد لكل متحدث (اختياري) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div class="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <span id="voiceLabelA" class="text-[11px] font-extrabold text-blue-700 dark:text-sky-300 whitespace-nowrap">المتحدث A:</span>
+              <select id="voiceSelectA" onchange="setManualVoice('A', this.value)" class="en-text text-[11px] font-semibold bg-transparent text-slate-700 dark:text-slate-200 w-full focus:outline-none cursor-pointer">
+                <option value="auto">Auto (Smart Match)</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <span id="voiceLabelB" class="text-[11px] font-extrabold text-teal-700 dark:text-teal-300 whitespace-nowrap">المتحدث B:</span>
+              <select id="voiceSelectB" onchange="setManualVoice('B', this.value)" class="en-text text-[11px] font-semibold bg-transparent text-slate-700 dark:text-slate-200 w-full focus:outline-none cursor-pointer">
+                <option value="auto">Auto (Smart Match)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويبات أوضاع التعلم الخمسة -->
+        <div id="learningModeTabs" class="flex gap-2 overflow-x-auto pb-1 pt-1">
+          <button onclick="switchMode('dialogue')" id="mode-dialogue" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 dark:bg-teal-600 text-white whitespace-nowrap cursor-pointer">
+            💬 1. عرض المحادثة
+          </button>
+          <button onclick="switchMode('roleplay')" id="mode-roleplay" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 whitespace-nowrap cursor-pointer">
+            🎭 2. التمثيل الصوتي
+          </button>
+          <button onclick="switchMode('blanks')" id="mode-blanks" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 whitespace-nowrap cursor-pointer">
+            ✏️ 3. اختبار الفراغات
+          </button>
+          <button onclick="switchMode('quiz')" id="mode-quiz" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 whitespace-nowrap cursor-pointer">
+            📝 4. فهم واستيعاب
+          </button>
+          <button onclick="switchMode('vocab')" id="mode-vocab" class="mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 whitespace-nowrap cursor-pointer">
+            📚 5. المفردات والقواعد
+          </button>
+        </div>
+
+        <!-- محتوى الوضع النشط -->
+        <div id="modeContentContainer" class="pt-2 fade-in">
+          <!-- يُملأ ديناميكياً حسب التبويب المختار -->
+        </div>
+      </div>
+
+      <!-- أداة مسجّل الصوت الشخصي (Voice Recorder Widget) -->
+      <div id="recorderWidget" class="bg-gradient-to-l from-slate-900 to-blue-950 text-white rounded-3xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div class="space-y-1">
+          <h3 class="text-sm sm:text-base font-black flex items-center gap-2">
+            <span>🎙️</span> مسجّل الصوت الشخصي (تدرّب على نطق المحادثة)
+          </h3>
+          <p id="recorderStatus" class="text-xs text-sky-200">سجّل صوتك أثناء قراءة جمل الحوار ثم استمع لتقارن نطقك!</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="toggleRecording()" id="btnRecord" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+            <span>●</span> بدء التسجيل
+          </button>
+          <div id="audioPlaybackWrap" class="hidden flex items-center gap-2">
+            <audio id="recordedAudioEl" controls class="h-9 w-48 sm:w-56 rounded-lg"></audio>
+            <button onclick="deleteRecording()" class="p-2 rounded-xl bg-white/15 hover:bg-rose-600 text-xs font-bold cursor-pointer" title="حذف التسجيل">🗑️</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 py-4 text-center text-xs mt-8">
+    <p>مختبر المحادثات الاحترافي للغة الإنجليزية • <span class="en-text text-teal-400 font-semibold">Present Simple Dialogues Lab Pro (16 Dialogues)</span></p>
+  </footer>
+
+  <!-- ==================== المنطق البرمجي الشامل (JavaScript) ==================== -->
+  <script>
+    // ==================== 1. قاعدة بيانات الـ 16 محادثة مع تحديد الجنس الواقعي لكل متحدث ====================
+    // التوزيع:
+    // أنثى + أنثى (FF): 5 حوارات (2, 4, 8, 12, 16)
+    // ذكر + ذكر (MM): 5 حوارات (3, 9, 13, 14, 15)
+    // ذكر + أنثى / أنثى + ذكر (MF / FM): 6 حوارات (1, 5, 6, 7, 10, 11)
+    const dialoguesDB = [
+      {
+        id: 1, level: 'Beginner', icon: '☀️', titleAr: 'الروتين الصباحي والفطور', titleEn: 'Morning Routine & Breakfast',
+        a: { name: 'Omar', ar: 'عمر', av: '👨🏻', gender: 'male' }, b: { name: 'Sara', ar: 'سارة', av: '👩🏻', gender: 'female' },
+        lines: [
+          { sp: 'A', en: 'Good morning, Sara! Do you wake up early every day?', ar: 'صباح الخير يا سارة! هل تستيقظين باكراً كل يوم؟' },
+          { sp: 'B', en: 'Yes, I do. I usually wake up at six o’clock.', ar: 'نعم، أفعل. عادةً ما أستيقظ في الساعة السادسة.' },
+          { sp: 'A', en: 'Do you drink coffee in the morning?', ar: 'هل تشربين القهوة في الصباح؟' },
+          { sp: 'B', en: "No, I don't. I prefer green tea with honey.", ar: 'لا، لا أشربها. أفضل الشاي الأخضر مع العسل.' },
+          { sp: 'A', en: 'What do you eat for breakfast?', ar: 'ماذا تتناولين على الفطور؟' },
+          { sp: 'B', en: 'I eat boiled eggs, olives, and fresh bread.', ar: 'أتناول البيض المسلوق والزيتون والخبز الطازج.' },
+          { sp: 'A', en: 'Does your brother eat breakfast with you?', ar: 'هل يتناول أخوك الفطور معك؟' },
+          { sp: 'B', en: "No, he doesn't. He wakes up late and leaves quickly.", ar: 'لا، لا يفعل. إنه يستيقظ متأخراً ويغادر بسرعة.' },
+          { sp: 'A', en: 'What time do you leave home for work?', ar: 'في أي وقت تغادرين المنزل للعمل؟' },
+          { sp: 'B', en: 'I leave at seven-thirty every morning.', ar: 'أغادر في السابعة والنصف كل صباح.' }
+        ],
+        vocab: [
+          { en: 'wake up early', ar: 'يستيقظ باكراً' }, { en: 'prefer', ar: 'يفضّل' },
+          { en: 'boiled eggs', ar: 'بيض مسلوق' }, { en: 'leave quickly', ar: 'يغادر بسرعة' }
+        ],
+        tip: 'عندما نسأل عن أخ سارة (مفرد غائب)، نبدأ بـ Does ونحذف s من الفعل eat، ونجيب بـ No, he doesn\'t.',
+        quiz: [
+          { q: 'Does Sara drink coffee in the morning?', opts: ['Yes, she does.', "No, she doesn't.", "No, I don't."], ans: "No, she doesn't." },
+          { q: 'Does Sara’s brother eat breakfast with her?', opts: ["No, he doesn't.", 'Yes, he does.', "No, they don't."], ans: "No, he doesn't." },
+          { q: '_____ does Sara leave home? — At 7:30.', opts: ['Where', 'What time', 'Why'], ans: 'What time' }
+        ]
+      },
+      {
+        id: 2, level: 'Beginner', icon: '🎓', titleAr: 'الحياة الجامعية وعادات الدراسة', titleEn: 'University Life & Study Habits',
+        a: { name: 'Layla', ar: 'ليلى', av: '👩🏻‍🎓', gender: 'female' }, b: { name: 'Lina', ar: 'لينا', av: '👩🏻‍💻', gender: 'female' },
+        lines: [
+          { sp: 'A', en: 'Hi Lina! Do you study at this university?', ar: 'مرحباً لينا! هل تدرسين في هذه الجامعة؟' },
+          { sp: 'B', en: 'Yes, I do. I study computer engineering here.', ar: 'نعم، أفعل. أدرس هندسة الحاسوب هنا.' },
+          { sp: 'A', en: 'Where do you usually study for exams?', ar: 'أين تدرسين عادةً من أجل الامتحانات؟' },
+          { sp: 'B', en: 'I study in the central library. Do you go there?', ar: 'أدرس في المكتبة المركزية. هل تذهبين إلى هناك؟' },
+          { sp: 'A', en: 'Yes, I do! It is very quiet and comfortable.', ar: 'نعم، أذهب! إنها هادئة ومريحة جداً.' },
+          { sp: 'B', en: 'Does your sister study engineering too?', ar: 'هل تدرس أختك الهندسة أيضاً؟' },
+          { sp: 'A', en: "No, she doesn't. She studies medicine.", ar: 'لا، لا تدرسها. هي تدرس الطب.' },
+          { sp: 'B', en: 'How often do you have lectures in the morning?', ar: 'كم مرة لديك محاضرات في الصباح؟' },
+          { sp: 'A', en: 'I have lectures five days a week. Do your professors give much homework?', ar: 'لدي محاضرات خمسة أيام في الأسبوع. هل يعطي أساتذتك الكثير من الواجبات؟' },
+          { sp: 'B', en: 'Yes, they do! We write reports every week.', ar: 'نعم، يفعلون! نحن نكتب تقارير كل أسبوع.' }
+        ],
+        vocab: [
+          { en: 'central library', ar: 'المكتبة المركزية' }, { en: 'lectures', ar: 'محاضرات' },
+          { en: 'professors', ar: 'أساتذة جامعيون' }, { en: 'reports', ar: 'تقارير' }
+        ],
+        tip: 'لاحظ استخدام How often للسؤال عن عدد مرات التكرار، والإجابة بـ five days a week.',
+        quiz: [
+          { q: 'Does Lina study computer engineering?', opts: ['Yes, she does.', 'Yes, she do.', "No, she doesn't."], ans: 'Yes, she does.' },
+          { q: 'Does Layla’s sister study engineering?', opts: ["No, she doesn't.", 'Yes, she does.', "No, they don't."], ans: "No, she doesn't." },
+          { q: 'Do the professors give much homework?', opts: ['Yes, they do.', 'Yes, he does.', "No, they don't."], ans: 'Yes, they do.' }
+        ]
+      },
+      {
+        id: 3, level: 'Beginner', icon: '⚽', titleAr: 'الرياضة وعطلة نهاية الأسبوع', titleEn: 'Weekend Sports & Fitness',
+        a: { name: 'Adam', ar: 'آدم', av: '🧑🏻', gender: 'male' }, b: { name: 'Tariq', ar: 'طارق', av: '👨🏻‍🦱', gender: 'male' },
+        lines: [
+          { sp: 'A', en: 'Do you play any sports on weekends, Tariq?', ar: 'هل تمارس أي رياضة في عطلة نهاية الأسبوع يا طارق؟' },
+          { sp: 'B', en: 'Yes, I do. I play tennis every Friday morning.', ar: 'نعم، أفعل. ألعب التنس كل صباح جمعة.' },
+          { sp: 'A', en: 'Where do you play tennis?', ar: 'أين تلعب التنس؟' },
+          { sp: 'B', en: 'I play at the sports club near my home. Do you like tennis?', ar: 'ألعب في النادي الرياضي قرب منزلي. هل تحب التنس؟' },
+          { sp: 'A', en: "No, I don't. I prefer football and swimming.", ar: 'لا، لا أحبه. أفضل كرة القدم والسباحة.' },
+          { sp: 'B', en: 'Does your friend Rami go swimming with you?', ar: 'هل يذهب صديقك رامي للسباحة معك؟' },
+          { sp: 'A', en: 'Yes, he does. We swim twice a week.', ar: 'نعم، يذهب معي. نسبح مرتين في الأسبوع.' },
+          { sp: 'B', en: 'Do you watch football matches on TV?', ar: 'هل تشاهد مباريات كرة القدم على التلفاز؟' },
+          { sp: 'A', en: 'Yes, I do! I never miss big matches.', ar: 'نعم، أشاهدها! لا أفوّت المباريات الكبيرة أبداً.' }
+        ],
+        vocab: [
+          { en: 'sports club', ar: 'نادٍ رياضي' }, { en: 'twice a week', ar: 'مرتين في الأسبوع' },
+          { en: 'football matches', ar: 'مباريات كرة القدم' }, { en: 'miss', ar: 'يفوّت' }
+        ],
+        tip: 'عند السؤال عن صديق آدم (Rami) استخدمنا Does he go ورددنا بـ Yes, he does.',
+        quiz: [
+          { q: 'Does Tariq play tennis on Fridays?', opts: ['Yes, he does.', "No, he doesn't.", 'Yes, I do.'], ans: 'Yes, he does.' },
+          { q: 'Does Adam like tennis?', opts: ["No, he doesn't.", 'Yes, he does.', "No, I don't."], ans: "No, he doesn't." },
+          { q: 'Do Adam and Rami swim twice a week?', opts: ['Yes, they do.', 'Yes, he does.', "No, they don't."], ans: 'Yes, they do.' }
+        ]
+      },
+      {
+        id: 4, level: 'Beginner', icon: '🍽️', titleAr: 'الطعام المفضل وتناول الطعام خارجاً', titleEn: 'Favorite Food & Eating Out',
+        a: { name: 'Huda', ar: 'هدى', av: '👩🏽', gender: 'female' }, b: { name: 'Noor', ar: 'نور', av: '👩🏻‍🦰', gender: 'female' },
+        lines: [
+          { sp: 'A', en: 'Noor, do you cook your own meals at home?', ar: 'نور، هل تطبخين وجباتك بنفسك في المنزل؟' },
+          { sp: 'B', en: 'Yes, I do! I love cooking healthy dishes.', ar: 'نعم، أفعل! أحب طبخ الأطباق الصحية.' },
+          { sp: 'A', en: 'Do you eat fast food often?', ar: 'هل تتناولين الوجبات السريعة كثيراً؟' },
+          { sp: 'B', en: "No, I don't. It is not healthy. What do you eat for lunch?", ar: 'لا، لا أتناولها. إنها ليست صحية. ماذا تتناولين على الغداء؟' },
+          { sp: 'A', en: 'I usually eat grilled chicken and fresh salad.', ar: 'أتناول عادةً الدجاج المشوي والسلطة الطازجة.' },
+          { sp: 'B', en: 'Does your family eat out at restaurants?', ar: 'هل تتناول عائلتك الطعام في المطاعم؟' },
+          { sp: 'A', en: 'Yes, we do, once a month on Fridays.', ar: 'نعم، نفعل، مرة في الشهر أيام الجمعة.' },
+          { sp: 'B', en: 'Do your brothers like spicy food?', ar: 'هل يحب إخوتك الطعام الحار؟' },
+          { sp: 'A', en: "No, they don't. They prefer mild traditional food.", ar: 'لا، لا يحبونه. يفضلون الطعام التقليدي غير الحار.' }
+        ],
+        vocab: [
+          { en: 'healthy dishes', ar: 'أطباق صحية' }, { en: 'fast food', ar: 'وجبات سريعة' },
+          { en: 'eat out', ar: 'يأكل خارج المنزل' }, { en: 'spicy food', ar: 'طعام حار' }
+        ],
+        tip: 'انتبه: family يمكن أن تُعامل كمفرد أو جمع، لكن brothers جمع دائماً لذا نستخدم Do و they don\'t.',
+        quiz: [
+          { q: 'Does Noor eat fast food often?', opts: ["No, she doesn't.", 'Yes, she does.', "No, I don't."], ans: "No, she doesn't." },
+          { q: 'Does Huda’s family eat out once a month?', opts: ['Yes, they do.', "No, they don't.", 'Yes, he does.'], ans: 'Yes, they do.' },
+          { q: 'Do Huda’s brothers like spicy food?', opts: ["No, they don't.", 'Yes, they do.', "No, he doesn't."], ans: "No, they don't." }
+        ]
+      },
+      {
+        id: 5, level: 'Intermediate', icon: '🌍', titleAr: 'تعلم اللغات وأحلام السفر', titleEn: 'Learning Languages & Travel Dreams',
+        a: { name: 'Kareem', ar: 'كريم', av: '🧔🏻', gender: 'male' }, b: { name: 'Maya', ar: 'مايا', av: '👩🏻‍💼', gender: 'female' },
+        lines: [
+          { sp: 'A', en: 'Maya, how many languages do you speak?', ar: 'مايا، كم لغة تتحدثين؟' },
+          { sp: 'B', en: 'I speak three languages: Arabic, English, and French.', ar: 'أتحدث ثلاث لغات: العربية، الإنجليزية، والفرنسية.' },
+          { sp: 'A', en: 'Do you practice English every single day?', ar: 'هل تمارسين الإنجليزية كل يوم؟' },
+          { sp: 'B', en: 'Yes, I do. I listen to podcasts and read short stories.', ar: 'نعم، أفعل. أستمع للبودكاست وأقرأ القصص القصيرة.' },
+          { sp: 'A', en: 'Why do you want to learn so many languages?', ar: 'لماذا تريدين تعلم كل هذه اللغات؟' },
+          { sp: 'B', en: 'Because I love traveling and meeting new people.', ar: 'لأنني أحب السفر والتعرف على أناس جدد.' },
+          { sp: 'A', en: 'Do you travel abroad every summer?', ar: 'هل تسافرين إلى الخارج كل صيف؟' },
+          { sp: 'B', en: 'Yes, I do. Does your family travel abroad too?', ar: 'نعم، أسافر. هل تسافر عائلتك إلى الخارج أيضاً؟' },
+          { sp: 'A', en: "No, they don't. They prefer relaxing by the beach.", ar: 'لا، لا يسافرون. يفضلون الاسترخاء على الشاطئ.' }
+        ],
+        vocab: [
+          { en: 'practice', ar: 'يمارس / يتدرب' }, { en: 'travel abroad', ar: 'يسافر إلى الخارج' },
+          { en: 'podcasts', ar: 'بودكاست (تدوين صوتي)' }, { en: 'relaxing', ar: 'الاسترخاء' }
+        ],
+        tip: 'أداة الاستفهام Why (لماذا) تُجاب دائماً باستخدام Because (لأن) وليس بـ Yes/No.',
+        quiz: [
+          { q: 'Does Maya practice English every day?', opts: ['Yes, she does.', "No, she doesn't.", 'Yes, they do.'], ans: 'Yes, she does.' },
+          { q: 'Does Kareem’s family travel abroad?', opts: ["No, they don't.", 'Yes, they do.', "No, he doesn't."], ans: "No, they don't." },
+          { q: '_____ languages does Maya speak? — Three.', opts: ['How many', 'How often', 'Where'], ans: 'How many' }
+        ]
+      },
+      {
+        id: 6, level: 'Beginner', icon: '🏡', titleAr: 'العائلة والحيوانات الأليفة', titleEn: 'Talking About Family & Pets',
+        a: { name: 'Salma', ar: 'سلمى', av: '👧🏻', gender: 'female' }, b: { name: 'Bilal', ar: 'بلال', av: '👦🏻', gender: 'male' },
+        lines: [
+          { sp: 'A', en: 'Bilal, do you live in a house or an apartment?', ar: 'بلال، هل تعيش في منزل أم في شقة؟' },
+          { sp: 'B', en: 'We live in a house with a lovely garden.', ar: 'نعيش في منزل مع حديقة جميلة.' },
+          { sp: 'A', en: 'Do you have any pets at home?', ar: 'هل لديكم أي حيوانات أليفة في المنزل؟' },
+          { sp: 'B', en: 'Yes, we do! We have a friendly white cat.', ar: 'نعم، لدينا! لدينا قطة بيضاء لطيفة.' },
+          { sp: 'A', en: 'Does your cat sleep inside the house?', ar: 'هل تنام قطتكم داخل المنزل؟' },
+          { sp: 'B', en: 'Yes, it does. It sleeps near the window.', ar: 'نعم، تفعل. تنام بالقرب من النافذة.' },
+          { sp: 'A', en: 'Does it like chasing birds in the garden?', ar: 'هل تحب مطاردة العصافير في الحديقة؟' },
+          { sp: 'B', en: "No, it doesn't. It is very calm and lazy!", ar: 'لا، لا تفعل. إنها هادئة وكسولة جداً!' },
+          { sp: 'A', en: 'Do your grandparents live near you?', ar: 'هل يعيش أجدادك بالقرب منكم؟' },
+          { sp: 'B', en: "No, they don't. They live in a quiet village.", ar: 'لا، لا يعيشون قربنا. يعيشون في قرية هادئة.' }
+        ],
+        vocab: [
+          { en: 'apartment', ar: 'شقة سكنية' }, { en: 'pets', ar: 'حيوانات أليفة' },
+          { en: 'calm', ar: 'هادئ' }, { en: 'village', ar: 'قرية' }
+        ],
+        tip: 'عندما نتحدث عن حيوان مفرد (cat) نستخدم الضمير it في السؤال والجواب: Does it...? / Yes, it does.',
+        quiz: [
+          { q: 'Do Bilal and his family have a white cat?', opts: ['Yes, they do.', "No, they don't.", 'Yes, it does.'], ans: 'Yes, they do.' },
+          { q: 'Does the cat chase birds?', opts: ["No, it doesn't.", 'Yes, it does.', "No, they don't."], ans: "No, it doesn't." },
+          { q: 'Do Bilal’s grandparents live near him?', opts: ["No, they don't.", 'Yes, they do.', "No, he doesn't."], ans: "No, they don't." }
+        ]
+      },
+      {
+        id: 7, level: 'Intermediate', icon: '💻', titleAr: 'التكنولوجيا والتطبيقات والهواتف الذكية', titleEn: 'Technology, Apps & Smartphones',
+        a: { name: 'Rami', ar: 'رامي', av: '👨🏻‍💻', gender: 'male' }, b: { name: 'Dina', ar: 'دينا', av: '👩🏻‍💻', gender: 'female' },
+        lines: [
+          { sp: 'A', en: 'Dina, do you use a laptop for your daily work?', ar: 'دينا، هل تستخدمين حاسوباً محمولاً لعملك اليومي؟' },
+          { sp: 'B', en: 'Yes, I do. I work as a designer, so I need it daily.', ar: 'نعم، أستخدمه. أعمل كمصممة، لذا أحتاجه يومياً.' },
+          { sp: 'A', en: 'Which apps do you use the most?', ar: 'ما التطبيقات التي تستخدمينها أكثر؟' },
+          { sp: 'B', en: 'I mostly use design tools and messaging apps.', ar: 'أستخدم غالباً أدوات التصميم وتطبيقات المراسلة.' },
+          { sp: 'A', en: 'Do you check social media before going to bed?', ar: 'هل تتفقدين وسائل التواصل قبل النوم؟' },
+          { sp: 'B', en: "No, I don't. I turn off my phone at ten o’clock.", ar: 'لا، لا أفعل. أغلق هاتفي في الساعة العاشرة.' },
+          { sp: 'A', en: 'Does your father use a smartphone?', ar: 'هل يستخدم والدك هاتفاً ذكياً؟' },
+          { sp: 'B', en: 'Yes, he does, mainly for calls and reading the news.', ar: 'نعم، يستخدمه، غالباً للمكالمات وقراءة الأخبار.' },
+          { sp: 'A', en: 'Do your younger brothers play online games?', ar: 'هل يلعب إخوتك الصغار ألعاب الإنترنت؟' },
+          { sp: 'B', en: 'Yes, they do, but only on weekends.', ar: 'نعم، يلعبون، ولكن في عطلة نهاية الأسبوع فقط.' }
+        ],
+        vocab: [
+          { en: 'social media', ar: 'وسائل التواصل الاجتماعي' }, { en: 'turn off', ar: 'يطفئ / يغلق' },
+          { en: 'designer', ar: 'مصمم/ة' }, { en: 'online games', ar: 'ألعاب الإنترنت' }
+        ],
+        tip: 'لاحظ أننا نستخدم Which (أيّ) عند الاختيار بين مجموعة أشياء مثل التطبيقات: Which apps do you use?',
+        quiz: [
+          { q: 'Does Dina check social media before bed?', opts: ["No, she doesn't.", 'Yes, she does.', "No, I don't."], ans: "No, she doesn't." },
+          { q: 'Does Dina’s father use a smartphone?', opts: ['Yes, he does.', "No, he doesn't.", 'Yes, they do.'], ans: 'Yes, he does.' },
+          { q: 'Do her younger brothers play games on weekends?', opts: ['Yes, they do.', "No, they don't.", 'Yes, he does.'], ans: 'Yes, they do.' }
+        ]
+      },
+      {
+        id: 8, level: 'Intermediate', icon: '🛍️', titleAr: 'التسوق والأسواق المحلية', titleEn: 'Shopping & Local Markets',
+        a: { name: 'Nadia', ar: 'نادية', av: '👩🏻', gender: 'female' }, b: { name: 'Rima', ar: 'ريما', av: '👩🏻‍🦱', gender: 'female' },
+        lines: [
+          { sp: 'A', en: 'Rima, do you prefer shopping online or in stores?', ar: 'ريما، هل تفضلين التسوق عبر الإنترنت أم في المتاجر؟' },
+          { sp: 'B', en: 'I prefer stores because I like checking the quality.', ar: 'أفضل المتاجر لأنني أحب فحص الجودة.' },
+          { sp: 'A', en: 'Where do you buy fresh fruits and vegetables?', ar: 'من أين تشترين الفواكه والخضروات الطازجة؟' },
+          { sp: 'B', en: 'I buy them from the local market. Does it open on Fridays?', ar: 'أشتريها من السوق المحلي. هل يفتح أيام الجمعة؟' },
+          { sp: 'A', en: "No, it doesn't. It opens from Saturday to Thursday.", ar: 'لا، لا يفتح. يفتح من السبت إلى الخميس.' },
+          { sp: 'B', en: 'Do you buy clothes online?', ar: 'هل تشترين الملابس عبر الإنترنت؟' },
+          { sp: 'A', en: 'Yes, I do, whenever there are big discounts!', ar: 'نعم، أفعل، كلما كانت هناك تخفيضات كبيرة!' },
+          { sp: 'B', en: 'Does this mall have a good bookstore?', ar: 'هل يحتوي هذا المركز التجاري على مكتبة جيدة؟' },
+          { sp: 'A', en: 'Yes, it does! It is on the second floor.', ar: 'نعم، يحتوي! إنها في الطابق الثاني.' }
+        ],
+        vocab: [
+          { en: 'quality', ar: 'الجودة' }, { en: 'local market', ar: 'السوق المحلي' },
+          { en: 'discounts', ar: 'تخفيضات / حسومات' }, { en: 'bookstore', ar: 'مكتبة لبيع الكتب' }
+        ],
+        tip: 'لا نكرر الفعل الأساسي في الجواب القصير؛ نقول Yes, it does. وليس Yes, it does have.',
+        quiz: [
+          { q: 'Does the local market open on Fridays?', opts: ["No, it doesn't.", 'Yes, it does.', "No, they don't."], ans: "No, it doesn't." },
+          { q: 'Does Nadia buy clothes online?', opts: ['Yes, she does.', "No, she doesn't.", 'Yes, they do.'], ans: 'Yes, she does.' },
+          { q: 'Does the mall have a bookstore?', opts: ['Yes, it does.', "No, it doesn't.", 'Yes, he does.'], ans: 'Yes, it does.' }
+        ]
+      },
+      {
+        id: 9, level: 'Intermediate', icon: '💼', titleAr: 'مقابلة عمل وجدول المهام', titleEn: 'Job Interview & Work Schedule',
+        a: { name: 'David', ar: 'ديفيد', av: '👨🏻‍💼', gender: 'male' }, b: { name: 'Yousef', ar: 'يوسف', av: '🧑🏻‍💼', gender: 'male' },
+        lines: [
+          { sp: 'A', en: 'Welcome, Yousef! Do you have experience in customer service?', ar: 'أهلاً يا يوسف! هل لديك خبرة في خدمة العملاء؟' },
+          { sp: 'B', en: 'Yes, I do. I have three years of experience.', ar: 'نعم، لدي. لدي ثلاث سنوات من الخبرة.' },
+          { sp: 'A', en: 'Do you speak English fluently?', ar: 'هل تتحدث الإنجليزية بطلاقة؟' },
+          { sp: 'B', en: 'Yes, I do. I communicate with international clients daily.', ar: 'نعم، أتحدثها. أتواصل مع عملاء دوليين يومياً.' },
+          { sp: 'A', en: 'Do you mind working evening shifts?', ar: 'هل تمانع العمل في الورديات المسائية؟' },
+          { sp: 'B', en: "No, I don't. My schedule is very flexible.", ar: 'لا، لا أمانع. جدولي مرن جداً.' },
+          { sp: 'A', en: 'Where do you live? Is the office close to you?', ar: 'أين تسكن؟ هل المكتب قريب منك؟' },
+          { sp: 'B', en: 'I live ten minutes away by bus.', ar: 'أسكن على بُعد عشر دقائق بالحافلة.' },
+          { sp: 'A', en: 'When does your current contract end?', ar: 'متى ينتهي عقدك الحالي؟' },
+          { sp: 'B', en: 'It ends at the end of this month.', ar: 'ينتهي في نهاية هذا الشهر.' }
+        ],
+        vocab: [
+          { en: 'experience', ar: 'خبرة' }, { en: 'customer service', ar: 'خدمة العملاء' },
+          { en: 'evening shifts', ar: 'ورديات مسائية' }, { en: 'flexible', ar: 'مرن' }
+        ],
+        tip: 'عبارة Do you mind...? تعني "هل تمانع؟"، وعند الموافقة وعدم الممانعة نُجيب بـ No, I don\'t (لا أمانع).',
+        quiz: [
+          { q: 'Does Yousef have experience in customer service?', opts: ['Yes, he does.', "No, he doesn't.", 'Yes, I do.'], ans: 'Yes, he does.' },
+          { q: 'Does Yousef mind working evening shifts?', opts: ["No, he doesn't.", 'Yes, he does.', "No, I don't."], ans: "No, he doesn't." },
+          { q: 'When does his current contract end?', opts: ['At the end of this month', 'Next year', 'Tomorrow'], ans: 'At the end of this month' }
+        ]
+      },
+      {
+        id: 10, level: 'Intermediate', icon: '🩺', titleAr: 'في عيادة الطبيب والعادات الصحية', titleEn: "At the Doctor's Clinic & Health Habits",
+        a: { name: 'Dr. Elena', ar: 'د. إيلينا', av: '👩🏻‍⚕️', gender: 'female' }, b: { name: 'Fadi', ar: 'فادي', av: '👨🏻', gender: 'male' },
+        lines: [
+          { sp: 'A', en: 'Hello Fadi! Do you get enough sleep every night?', ar: 'مرحباً فادي! هل تحصل على قسط كافٍ من النوم كل ليلة؟' },
+          { sp: 'B', en: "No, I don't. I usually sleep only five hours.", ar: 'لا، لا أحصل عليه. عادةً ما أنام خمس ساعات فقط.' },
+          { sp: 'A', en: 'Do you drink enough water during the day?', ar: 'هل تشرب كمية كافية من الماء خلال اليوم؟' },
+          { sp: 'B', en: 'Yes, I do. I drink about two liters of water.', ar: 'نعم، أفعل. أشرب حوالي لترين من الماء.' },
+          { sp: 'A', en: 'Does your stomach hurt after eating?', ar: 'هل تؤلمك معدتك بعد الأكل؟' },
+          { sp: 'B', en: "No, it doesn't. I just feel tired and dizzy.", ar: 'لا، لا تؤلمني. أشعر فقط بالتعب والدوار.' },
+          { sp: 'A', en: 'Do you smoke or drink too much caffeine?', ar: 'هل تدخن أو تشرب الكثير من الكافيين؟' },
+          { sp: 'B', en: "No, I don't smoke, but I drink four cups of coffee a day.", ar: 'لا، لا أدخن، لكنني أشرب أربعة أكواب من القهوة يومياً.' },
+          { sp: 'A', en: 'You need to reduce coffee and sleep eight hours!', ar: 'تحتاج لتقليل القهوة والنوم ثماني ساعات!' }
+        ],
+        vocab: [
+          { en: 'enough sleep', ar: 'نوم كافٍ' }, { en: 'stomach hurt', ar: 'ألم في المعدة' },
+          { en: 'dizzy', ar: 'دوار / دوخة' }, { en: 'reduce', ar: 'يقلّل' }
+        ],
+        tip: 'عندما نسأل عن عضو في الجسم (your stomach) نستخدم Does + المفرد، ونجيب بـ No, it doesn\'t.',
+        quiz: [
+          { q: 'Does Fadi get enough sleep?', opts: ["No, he doesn't.", 'Yes, he does.', "No, I don't."], ans: "No, he doesn't." },
+          { q: 'Does Fadi’s stomach hurt after eating?', opts: ["No, it doesn't.", 'Yes, it does.', "No, he doesn't."], ans: "No, it doesn't." },
+          { q: 'Does Fadi drink enough water?', opts: ['Yes, he does.', "No, he doesn't.", 'Yes, they do.'], ans: 'Yes, he does.' }
+        ]
+      },
+      {
+        id: 11, level: 'Intermediate', icon: '✈️', titleAr: 'تسجيل الوصول في المطار وخطط السفر', titleEn: 'Airport Check-in & Travel Plans',
+        a: { name: 'Sam', ar: 'سام', av: '👨🏻‍✈️', gender: 'male' }, b: { name: 'Sophie', ar: 'صوفي', av: '👩🏻', gender: 'female' },
+        lines: [
+          { sp: 'A', en: 'Good afternoon! Do you have your passport and ticket?', ar: 'مساء الخير! هل معك جواز السفر والتذكرة؟' },
+          { sp: 'B', en: 'Yes, I do. Here they are.', ar: 'نعم، معي. ها هما.' },
+          { sp: 'A', en: 'Do you have any checked luggage today?', ar: 'هل لديك أي أمتعة للشحن اليوم؟' },
+          { sp: 'B', en: 'Yes, I do. Just this one large suitcase.', ar: 'نعم، لدي. هذه الحقيبة الكبيرة فقط.' },
+          { sp: 'A', en: 'Does your bag contain any fragile items?', ar: 'هل تحتوي حقيبتك على أي أشياء قابلة للكسر؟' },
+          { sp: 'B', en: "No, it doesn't. It only has clothes and books.", ar: 'لا، لا تحتوي. فيها ملابس وكتب فقط.' },
+          { sp: 'A', en: 'Do you prefer a window seat or an aisle seat?', ar: 'هل تفضلين مقعداً بجانب النافذة أم بجانب الممر؟' },
+          { sp: 'B', en: 'I prefer a window seat, please. What time does the flight board?', ar: 'أفضل مقعداً بجانب النافذة، من فضلك. في أي وقت يبدأ صعود الطائرة؟' },
+          { sp: 'A', en: 'It boards at five-fifteen from Gate 4.', ar: 'يبدأ الصعود في الخامسة والربع من البوابة 4.' }
+        ],
+        vocab: [
+          { en: 'checked luggage', ar: 'أمتعة مشحونة' }, { en: 'fragile items', ar: 'أشياء قابلة للكسر' },
+          { en: 'aisle seat', ar: 'مقعد بجانب الممر' }, { en: 'board', ar: 'يصعد إلى الطائرة' }
+        ],
+        tip: 'في المواعيد الثابتة (مثل مواعيد الطائرات والقطارات) نستخدم الحاضر البسيط: What time does the flight board?',
+        quiz: [
+          { q: 'Does Sophie have any checked luggage?', opts: ['Yes, she does.', "No, she doesn't.", 'Yes, I do.'], ans: 'Yes, she does.' },
+          { q: 'Does her bag contain fragile items?', opts: ["No, it doesn't.", 'Yes, it does.', "No, she doesn't."], ans: "No, it doesn't." },
+          { q: 'Does Sophie prefer a window seat?', opts: ['Yes, she does.', "No, she doesn't.", 'Yes, they do.'], ans: 'Yes, she does.' }
+        ]
+      },
+      {
+        id: 12, level: 'Beginner', icon: '🎬', titleAr: 'الأفلام والموسيقى وأوقات الفراغ', titleEn: 'Movies, Music & Free Time',
+        a: { name: 'Rana', ar: 'رنا', av: '👩🏻‍🦱', gender: 'female' }, b: { name: 'Amira', ar: 'أميرة', av: '👩🏻', gender: 'female' },
+        lines: [
+          { sp: 'A', en: 'Amira, what do you do in your free time?', ar: 'أميرة، ماذا تفعلين في وقت فراغك؟' },
+          { sp: 'B', en: 'I usually listen to music or watch documentaries.', ar: 'عادةً ما أستمع إلى الموسيقى أو أشاهد الأفلام الوثائقية.' },
+          { sp: 'A', en: 'Do you go to the cinema often?', ar: 'هل تذهبين إلى السينما كثيراً؟' },
+          { sp: 'B', en: "No, I don't. I prefer watching movies at home.", ar: 'لا، لا أفعل. أفضل مشاهدة الأفلام في المنزل.' },
+          { sp: 'A', en: 'Do you like action movies or comedies?', ar: 'هل تحبين أفلام الحركة أم الكوميديا؟' },
+          { sp: 'B', en: 'I love comedies! They make me laugh.', ar: 'أحب الكوميديا! إنها تجعلني أضحك.' },
+          { sp: 'A', en: 'Does your sister play any musical instrument?', ar: 'هل تعزف أختك على أي آلة موسيقية؟' },
+          { sp: 'B', en: 'Yes, she does. She plays the piano very nicely.', ar: 'نعم، تفعل. تعزف على البيانو بشكل جميل جداً.' }
+        ],
+        vocab: [
+          { en: 'documentaries', ar: 'أفلام وثائقية' }, { en: 'comedies', ar: 'أفلام كوميدية' },
+          { en: 'instrument', ar: 'آلة موسيقية' }, { en: 'free time', ar: 'وقت الفراغ' }
+        ],
+        tip: 'عندما نسأل عن "الأنشطة" نستخدم What do you do in your free time?',
+        quiz: [
+          { q: 'Does Amira go to the cinema often?', opts: ["No, she doesn't.", 'Yes, she does.', "No, I don't."], ans: "No, she doesn't." },
+          { q: 'Does Amira’s sister play the piano?', opts: ['Yes, she does.', "No, she doesn't.", 'Yes, he does.'], ans: 'Yes, she does.' },
+          { q: 'Do comedies make Amira laugh?', opts: ['Yes, they do.', 'Yes, it does.', "No, they don't."], ans: 'Yes, they do.' }
+        ]
+      },
+      {
+        id: 13, level: 'Beginner', icon: '🌦️', titleAr: 'الطقس وأنشطة الفصول الأربعة', titleEn: 'Weather & Seasonal Activities',
+        a: { name: 'Hassan', ar: 'حسن', av: '👦🏻', gender: 'male' }, b: { name: 'Khalid', ar: 'خالد', av: '👨🏻', gender: 'male' },
+        lines: [
+          { sp: 'A', en: 'Khalid, does it snow in your city during winter?', ar: 'خالد، هل تتساقط الثلوج في مدينتك خلال الشتاء؟' },
+          { sp: 'B', en: "No, it doesn't, but it rains a lot in January.", ar: 'لا، لا تتساقط، لكنها تمطر كثيراً في يناير.' },
+          { sp: 'A', en: 'Do you like cold winter days?', ar: 'هل تحب أيام الشتاء الباردة؟' },
+          { sp: 'B', en: 'Yes, I do! I love sitting near the heater with warm tea.', ar: 'نعم، أحبها! أحب الجلوس قرب المدفأة مع الشاي الدافئ.' },
+          { sp: 'A', en: 'What do people do in the summer?', ar: 'ماذا يفعل الناس في الصيف؟' },
+          { sp: 'B', en: 'They usually go to the mountains or the sea.', ar: 'يذهبون عادةً إلى الجبال أو البحر.' },
+          { sp: 'A', en: 'Does the temperature rise very high in August?', ar: 'هل ترتفع درجة الحرارة كثيراً في أغسطس؟' },
+          { sp: 'B', en: 'Yes, it does. It gets really hot during the afternoon.', ar: 'نعم، ترتفع. يصبح الجو حاراً جداً بعد الظهر.' }
+        ],
+        vocab: [
+          { en: 'snow', ar: 'تثلج / ثلج' }, { en: 'heater', ar: 'مدفأة' },
+          { en: 'temperature', ar: 'درجة الحرارة' }, { en: 'afternoon', ar: 'بعد الظهر' }
+        ],
+        tip: 'عند الحديث عن الطقس نستخدم دائماً الفاعل it مع الفعل المساعد Does: Does it snow? / No, it doesn\'t.',
+        quiz: [
+          { q: 'Does it snow in Khalid’s city in winter?', opts: ["No, it doesn't.", 'Yes, it does.', "No, they don't."], ans: "No, it doesn't." },
+          { q: 'Does Khalid like cold winter days?', opts: ['Yes, he does.', "No, he doesn't.", 'Yes, I do.'], ans: 'Yes, he does.' },
+          { q: 'Does the temperature rise very high in August?', opts: ['Yes, it does.', "No, it doesn't.", 'Yes, they do.'], ans: 'Yes, it does.' }
+        ]
+      },
+      {
+        id: 14, level: 'Advanced', icon: '🏢', titleAr: 'استئجار شقة والتعرف على الحي', titleEn: 'Renting an Apartment & Neighborhood',
+        a: { name: 'Mark', ar: 'مارك', av: '🧔🏻', gender: 'male' }, b: { name: 'Sami', ar: 'سامي', av: '👨🏽', gender: 'male' },
+        lines: [
+          { sp: 'A', en: 'Welcome, Sami! Do you have any questions about this apartment?', ar: 'أهلاً يا سامي! هل لديك أي أسئلة حول هذه الشقة؟' },
+          { sp: 'B', en: 'Yes, I do. Does the monthly rent include water and electricity?', ar: 'نعم، لدي. هل يشمل الإيجار الشهري الماء والكهرباء؟' },
+          { sp: 'A', en: "No, it doesn't. Tenants pay those utility bills separately.", ar: 'لا، لا يشملها. يدفع المستأجرون فواتير الخدمات تلك بشكل منفصل.' },
+          { sp: 'B', en: 'Does the building have an elevator and private parking?', ar: 'هل يحتوي المبنى على مصعد وموقف سيارات خاص؟' },
+          { sp: 'A', en: 'Yes, it does. Your parking spot is on the ground floor.', ar: 'نعم، يحتوي. موقف سيارتك في الطابق الأرضي.' },
+          { sp: 'B', en: 'Do the neighbors make a lot of noise at night?', ar: 'هل يُصدر الجيران الكثير من الضوضاء ليلاً؟' },
+          { sp: 'A', en: "No, they don't. This neighborhood is remarkably peaceful.", ar: 'لا، لا يفعلون. هذا الحي هادئ بشكل ملحوظ.' },
+          { sp: 'B', en: 'When does the maintenance team inspect the heating system?', ar: 'متى يفحص فريق الصيانة نظام التدفئة؟' },
+          { sp: 'A', en: 'They inspect it twice a year, before winter and spring.', ar: 'يفحصونه مرتين في السنة، قبل الشتاء والربيع.' }
+        ],
+        vocab: [
+          { en: 'monthly rent', ar: 'الإيجار الشهري' }, { en: 'utility bills', ar: 'فواتير الخدمات' },
+          { en: 'elevator', ar: 'مصعد كهربائي' }, { en: 'maintenance team', ar: 'فريق الصيانة' }
+        ],
+        tip: 'في المحادثات الرسمية حول العقود والمباني نستخدم الحاضر البسيط للسؤال عن القوانين والخدمات الثابتة.',
+        quiz: [
+          { q: 'Does the rent include water and electricity?', opts: ["No, it doesn't.", 'Yes, it does.', "No, they don't."], ans: "No, it doesn't." },
+          { q: 'Does the building have an elevator?', opts: ['Yes, it does.', "No, it doesn't.", 'Yes, they do.'], ans: 'Yes, it does.' },
+          { q: 'Do the neighbors make noise at night?', opts: ["No, they don't.", 'Yes, they do.', "No, it doesn't."], ans: "No, they don't." }
+        ]
+      },
+      {
+        id: 15, level: 'Advanced', icon: '♻️', titleAr: 'العادات البيئية وإعادة التدوير', titleEn: 'Environmental Habits & Recycling',
+        a: { name: 'Tamer', ar: 'تامر', av: '👨🏽', gender: 'male' }, b: { name: 'Majd', ar: 'مجد', av: '🧑🏻', gender: 'male' },
+        lines: [
+          { sp: 'A', en: 'Majd, does your household recycle plastic and paper?', ar: 'مجد، هل تعيد أسرتك تدوير البلاستيك والورق؟' },
+          { sp: 'B', en: 'Yes, we do. We separate our waste into colored bins.', ar: 'نعم، نفعل. نفصل نفاياتنا في صناديق ملونة.' },
+          { sp: 'A', en: 'Do you use reusable bags when you go shopping?', ar: 'هل تستخدم أكياساً قابلة لإعادة الاستخدام عند التسوق؟' },
+          { sp: 'B', en: 'Yes, I do. Plastic bags harm the environment badly.', ar: 'نعم، أفعل. الأكياس البلاستيكية تضر بالبيئة بشدة.' },
+          { sp: 'A', en: 'Does your local school teach students about climate change?', ar: 'هل تعلم مدرستكم المحلية الطلاب عن تغير المناخ؟' },
+          { sp: 'B', en: 'Yes, it does. They even plant trees in the spring!', ar: 'نعم، تفعل. حتى إنهم يزرعون الأشجار في الربيع!' },
+          { sp: 'A', en: 'How do you save electricity at home?', ar: 'كيف توفرون الكهرباء في المنزل؟' },
+          { sp: 'B', en: 'We turn off lights and use energy-saving LED bulbs.', ar: 'نطفئ الأضواء ونستخدم مصابيح LED الموفرة للطاقة.' }
+        ],
+        vocab: [
+          { en: 'recycle', ar: 'يعيد التدوير' }, { en: 'reusable bags', ar: 'أكياس قابلة لإعادة الاستخدام' },
+          { en: 'climate change', ar: 'تغير المناخ' }, { en: 'energy-saving', ar: 'موفر للطاقة' }
+        ],
+        tip: 'كلمة household (الأسرة/المنزل) تُعامل كمفرد في السؤال: Does your household recycle...?',
+        quiz: [
+          { q: 'Does Majd’s household recycle plastic?', opts: ['Yes, they do.', "No, they don't.", 'Yes, it does.'], ans: 'Yes, they do.' },
+          { q: 'Does Majd use reusable shopping bags?', opts: ['Yes, he does.', "No, he doesn't.", 'Yes, I do.'], ans: 'Yes, he does.' },
+          { q: 'Does the school teach about climate change?', opts: ['Yes, it does.', "No, it doesn't.", 'Yes, they do.'], ans: 'Yes, it does.' }
+        ]
+      },
+      {
+        id: 16, level: 'Intermediate', icon: '☕', titleAr: 'ترتيب موعد مع صديقة في المقهى', titleEn: 'Making Plans with a Friend / Café Chat',
+        a: { name: 'Mona', ar: 'منى', av: '👩🏻', gender: 'female' }, b: { name: 'Suha', ar: 'سها', av: '👩🏻‍🦰', gender: 'female' },
+        lines: [
+          { sp: 'A', en: 'Hi Suha! Do you have free time this afternoon?', ar: 'مرحباً سها! هل لديك وقت فراغ بعد ظهر اليوم؟' },
+          { sp: 'B', en: 'Yes, I do. I finish my classes at three o’clock.', ar: 'نعم، لدي. أنتهي من دروسي في الساعة الثالثة.' },
+          { sp: 'A', en: 'Do you want to meet at the new café downtown?', ar: 'هل تريدين أن نلتقي في المقهى الجديد وسط المدينة؟' },
+          { sp: 'B', en: 'Yes, I do! That sounds great. Does it serve fresh desserts?', ar: 'نعم، أريد! يبدو ذلك رائعاً. هل يقدم حلويات طازجة؟' },
+          { sp: 'A', en: 'Yes, it does. Their cheesecake is amazing.', ar: 'نعم، يقدمها. كعكة الجبن لديهم مذهلة.' },
+          { sp: 'B', en: 'Does the café offer free Wi-Fi?', ar: 'هل يوفر المقهى خدمة واي فاي مجانية؟' },
+          { sp: 'A', en: 'Yes, it does, so we can finish our project there too.', ar: 'نعم، يوفرها، لذلك يمكننا إنهاء مشروعنا هناك أيضاً.' },
+          { sp: 'B', en: 'Do we need to bring our laptops?', ar: 'هل نحتاج إلى إحضار حواسيبنا المحمولة؟' },
+          { sp: 'A', en: "No, we don't. I already saved the files on my tablet.", ar: 'لا، لا نحتاج. لقد حفظت الملفات بالفعل على جهازي اللوحي.' }
+        ],
+        vocab: [
+          { en: 'downtown', ar: 'وسط المدينة' }, { en: 'fresh desserts', ar: 'حلويات طازجة' },
+          { en: 'free Wi-Fi', ar: 'واي فاي مجاني' }, { en: 'tablet', ar: 'جهاز لوحي' }
+        ],
+        tip: 'لا نحتاج لتكرار الفعل في الجواب القصير: Do we need to bring our laptops? — No, we don\'t.',
+        quiz: [
+          { q: 'Does Suha have free time this afternoon?', opts: ['Yes, she does.', "No, she doesn't.", 'Yes, I do.'], ans: 'Yes, she does.' },
+          { q: 'Does the café offer free Wi-Fi?', opts: ['Yes, it does.', "No, it doesn't.", 'Yes, they do.'], ans: 'Yes, it does.' },
+          { q: 'Do they need to bring their laptops?', opts: ["No, they don't.", 'Yes, they do.', "No, we don't."], ans: "No, they don't." }
+        ]
+      }
+    ];
+
+    // ==================== 2. الحالة العامة والتخزين المحلي (localStorage) ====================
+    let state = {
+      activeIdx: 0,
+      filterLevel: 'all',
+      filterPair: 'all', // all | FF | MM | MF
+      mode: 'dialogue', // dialogue | roleplay | blanks | quiz | vocab
+      accent: 'en-US',
+      speed: 1.0,
+      voicePairMode: 'auto', // auto | FF | MM | MF | FM
+      manualVoiceA: 'auto',
+      manualVoiceB: 'auto',
+      showTrans: true,
+      showGrammar: true,
+      loop: false,
+      fontSize: 'md',
+      theater: false,
+      favorites: [],
+      completed: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('ps_lab_pro_v3');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.favorites = parsed.favorites || [];
+          state.completed = parsed.completed || [];
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('ps_lab_pro_v3', JSON.stringify({
+          favorites: state.favorites,
+          completed: state.completed
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      el.className = 'bg-slate-900 text-white border border-teal-400 px-4 py-2.5 rounded-2xl shadow-xl text-xs font-extrabold fade-in';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    // ==================== 3. محرك الاقتران الذكي للأصوات (Smart Voice Pairing Engine) ====================
+    const FEMALE_VOICE_HINTS = ['female', 'samantha', 'zira', 'victoria', 'karen', 'tessa', 'hazel', 'aria', 'jenny', 'susan', 'moira', 'fiona', 'libby', 'sonia', 'ava', 'allison', 'kate', 'serena', 'martha', 'salli', 'joanna'];
+    const MALE_VOICE_HINTS = ['male', 'david', 'mark', 'daniel', 'alex', 'george', 'guy', 'ryan', 'james', 'fred', 'oliver', 'arthur', 'tom', 'aaron', 'gordon', 'matthew', 'joey'];
+
+    function guessVoiceGender(voice) {
+      const n = (voice.name || '').toLowerCase();
+      if (FEMALE_VOICE_HINTS.some(k => n.includes(k))) return 'female';
+      if (MALE_VOICE_HINTS.some(k => n.includes(k))) return 'male';
+      return 'unknown';
+    }
+
+    function getDialoguePairCode(d) {
+      if (d.a.gender === 'female' && d.b.gender === 'female') return 'FF';
+      if (d.a.gender === 'male' && d.b.gender === 'male') return 'MM';
+      return 'MF';
+    }
+
+    function getEffectiveGenders(d) {
+      if (state.voicePairMode === 'FF') return { A: 'female', B: 'female' };
+      if (state.voicePairMode === 'MM') return { A: 'male', B: 'male' };
+      if (state.voicePairMode === 'MF') return { A: 'male', B: 'female' };
+      if (state.voicePairMode === 'FM') return { A: 'female', B: 'male' };
+      return { A: d.a.gender, B: d.b.gender };
+    }
+
+    function populateVoiceDropdowns() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      const selA = document.getElementById('voiceSelectA');
+      const selB = document.getElementById('voiceSelectB');
+      if (!selA || !selB) return;
+
+      const makeOptions = (selectedVal) => {
+        let html = `<option value="auto">Auto (اختيار ذكي حسب الجنس)</option>`;
+        voices.forEach(v => {
+          const g = guessVoiceGender(v);
+          const tag = g === 'female' ? '♀' : g === 'male' ? '♂' : '•';
+          const isSel = selectedVal === v.name ? 'selected' : '';
+          html += `<option value="${v.name.replace(/"/g, '&quot;')}" ${isSel}>${tag} ${v.name} (${v.lang})</option>`;
+        });
+        return html;
+      };
+
+      selA.innerHTML = makeOptions(state.manualVoiceA);
+      selB.innerHTML = makeOptions(state.manualVoiceB);
+    }
+
+    function resolveVoiceAndPitch(speakerSlot, dialogue) {
+      const genders = getEffectiveGenders(dialogue);
+      const targetGender = genders[speakerSlot];
+      const otherGender = genders[speakerSlot === 'A' ? 'B' : 'A'];
+      const manualName = speakerSlot === 'A' ? state.manualVoiceA : state.manualVoiceB;
+
+      const allEn = ('speechSynthesis' in window)
+        ? window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('en'))
+        : [];
+
+      let chosenVoice = null;
+      if (manualName && manualName !== 'auto') {
+        chosenVoice = allEn.find(v => v.name === manualName) || null;
+      }
+
+      if (!chosenVoice && allEn.length > 0) {
+        const sameAccent = allEn.filter(v => v.lang.toLowerCase() === state.accent.toLowerCase());
+        const pool = sameAccent.length > 0 ? sameAccent : allEn;
+        const genderMatches = pool.filter(v => guessVoiceGender(v) === targetGender);
+
+        if (genderMatches.length > 0) {
+          // If same gender pair and >= 2 voices available, assign distinct voice index to A vs B
+          if (targetGender === otherGender && genderMatches.length >= 2) {
+            chosenVoice = speakerSlot === 'A' ? genderMatches[0] : genderMatches[1];
+          } else {
+            chosenVoice = genderMatches[0];
+          }
+        } else {
+          // Fallback to any English voice matching accent
+          chosenVoice = pool[0];
+        }
+      }
+
+      // Acoustic pitch differentiation so A and B ALWAYS sound distinct
+      let pitch = 1.0;
+      if (targetGender === 'female') {
+        pitch = (targetGender === otherGender)
+          ? (speakerSlot === 'A' ? 1.15 : 1.32)
+          : 1.20;
+      } else {
+        pitch = (targetGender === otherGender)
+          ? (speakerSlot === 'A' ? 0.78 : 0.94)
+          : 0.84;
+      }
+
+      return { voice: chosenVoice, pitch };
+    }
+
+    function setVoicePairMode(mode) {
+      state.voicePairMode = mode;
+      ['auto', 'FF', 'MM', 'MF', 'FM'].forEach(m => {
+        const btn = document.getElementById(`vmode-${m}`);
+        if (!btn) return;
+        btn.className = m === mode
+          ? 'vmode-btn px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white shadow-2xs cursor-pointer'
+          : 'vmode-btn px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 cursor-pointer';
+      });
+      renderWorkspaceHeader();
+      const labels = {
+        auto: 'تلقائي حسب شخصيات الحوار',
+        FF: 'أنثوي + أنثوي',
+        MM: 'ذكوري + ذكوري',
+        MF: 'ذكوري + أنثوي',
+        FM: 'أنثوي + ذكوري'
+      };
+      showToast(`🎚️ وضع الأصوات: ${labels[mode]}`);
+    }
+
+    function setManualVoice(slot, voiceName) {
+      if (slot === 'A') state.manualVoiceA = voiceName;
+      else state.manualVoiceB = voiceName;
+    }
+
+    function testBothVoices() {
+      stopAudioPlayback();
+      const d = dialoguesDB[state.activeIdx];
+      const genders = getEffectiveGenders(d);
+      const lineA = `Hello! I am ${d.a.name}. Speaking as ${genders.A}.`;
+      const lineB = `And I am ${d.b.name}. Speaking as ${genders.B}.`;
+      const rA = resolveVoiceAndPitch('A', d);
+      const rB = resolveVoiceAndPitch('B', d);
+      speakSentence(lineA, rA.pitch, null, () => {
+        setTimeout(() => speakSentence(lineB, rB.pitch, null), 350);
+      }, rA.voice);
+    }
+
+    // ==================== 4. التحكم الصوتي (Multi-Voice Web Speech API) ====================
+    let isPlayingFull = false;
+    let isPaused = false;
+    let playStep = 0;
+    let roleplayActive = false;
+    let userRole = 'A';
+    let rpStep = 0;
+
+    function changeAccent(acc) {
+      state.accent = acc;
+      showToast(acc === 'en-US' ? '🇺🇸 تم اختيار اللهجة الأمريكية' : '🇬🇧 تم اختيار اللهجة البريطانية');
+    }
+
+    function setSpeed(spd) {
+      state.speed = spd;
+      [0.7, 0.85, 1, 1.15].forEach(r => {
+        const btn = document.getElementById(`spd-${r}`);
+        if (btn) {
+          btn.className = r === spd
+            ? 'spd-btn px-2 py-1 rounded-lg bg-teal-600 text-white cursor-pointer'
+            : 'spd-btn px-2 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer';
+        }
+      });
+    }
+
+    function speakSentence(text, pitch = 1.0, el = null, onEnd = null, specificVoice = null) {
+      if (!('speechSynthesis' in window)) {
+        if (onEnd) onEnd();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.speaking-active').forEach(x => x.classList.remove('speaking-active'));
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = state.accent;
+        utter.rate = state.speed;
+        utter.pitch = pitch;
+
+        if (specificVoice) {
+          utter.voice = specificVoice;
+        } else {
+          const voices = window.speechSynthesis.getVoices();
+          const chosen = voices.find(v => v.lang === state.accent) || voices.find(v => v.lang.startsWith('en'));
+          if (chosen) utter.voice = chosen;
+        }
+
+        if (el) {
+          el.classList.add('speaking-active');
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        utter.onend = () => {
+          if (el) el.classList.remove('speaking-active');
+          if (onEnd) onEnd();
+        };
+        utter.onerror = () => {
+          if (el) el.classList.remove('speaking-active');
+          if (onEnd) onEnd();
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (onEnd) onEnd();
+      }
+    }
+
+    function speakDialogueLineByIndex(lineIdx, elId) {
+      const d = dialoguesDB[state.activeIdx];
+      const line = d.lines[lineIdx];
+      const { voice, pitch } = resolveVoiceAndPitch(line.sp, d);
+      const el = elId ? document.getElementById(elId) : null;
+      speakSentence(line.en, pitch, el, null, voice);
+    }
+
+    function stopAudioPlayback() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isPlayingFull = false;
+      isPaused = false;
+      playStep = 0;
+      document.getElementById('btnPlayPause').innerHTML = `<span>▶️</span> تشغيل الكل`;
+      document.querySelectorAll('.speaking-active').forEach(x => x.classList.remove('speaking-active'));
+    }
+
+    function playPauseFullDialogue() {
+      if (state.mode !== 'dialogue') switchMode('dialogue');
+      if (isPlayingFull && !isPaused) {
+        window.speechSynthesis.pause();
+        isPaused = true;
+        document.getElementById('btnPlayPause').innerHTML = `<span>▶️</span> استئناف`;
+        return;
+      }
+      if (isPlayingFull && isPaused) {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        document.getElementById('btnPlayPause').innerHTML = `<span>⏸️</span> إيقاف مؤقت`;
+        return;
+      }
+      isPlayingFull = true;
+      isPaused = false;
+      playStep = 0;
+      document.getElementById('btnPlayPause').innerHTML = `<span>⏸️</span> إيقاف مؤقت`;
+      runFullPlaybackStep();
+    }
+
+    function runFullPlaybackStep() {
+      if (!isPlayingFull) return;
+      const dlg = dialoguesDB[state.activeIdx];
+      if (playStep >= dlg.lines.length) {
+        if (state.loop) {
+          playStep = 0;
+          setTimeout(runFullPlaybackStep, 600);
+        } else {
+          stopAudioPlayback();
+        }
+        return;
+      }
+      const line = dlg.lines[playStep];
+      const { voice, pitch } = resolveVoiceAndPitch(line.sp, dlg);
+      const el = document.getElementById(`bubble-${playStep}`);
+      speakSentence(line.en, pitch, el, () => {
+        playStep++;
+        if (isPlayingFull) setTimeout(runFullPlaybackStep, 450);
+      }, voice);
+    }
+
+    function toggleLoopDialogue() {
+      state.loop = !state.loop;
+      const btn = document.getElementById('btnLoop');
+      btn.className = state.loop
+        ? 'px-3 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold transition cursor-pointer'
+        : 'px-3 py-2 rounded-xl bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-200 text-xs font-bold transition cursor-pointer';
+      showToast(state.loop ? '🔁 تم تفعيل التكرار التلقائي' : 'تم إيقاف التكرار التلقائي');
+    }
+
+    // ==================== 5. الواجهة: الوضع الليلي، المسرح، حجم الخط ====================
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      document.getElementById('darkBtn').textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebarPanel').classList.toggle('hidden');
+      document.getElementById('mobileBackdrop').classList.toggle('hidden');
+    }
+
+    function toggleTheaterMode() {
+      state.theater = !state.theater;
+      const side = document.getElementById('sidebarPanel');
+      const main = document.getElementById('mainWorkspace');
+      const btn = document.getElementById('btnTheater');
+      if (state.theater) {
+        side.classList.add('lg:hidden');
+        main.classList.replace('lg:col-span-8', 'lg:col-span-12');
+        btn.innerHTML = `<span>📚</span> <span>إظهار القائمة</span>`;
+      } else {
+        side.classList.remove('lg:hidden');
+        main.classList.replace('lg:col-span-12', 'lg:col-span-8');
+        btn.innerHTML = `<span>🎬</span> <span>وضع التركيز</span>`;
+      }
+    }
+
+    function setFontSize(sz) {
+      state.fontSize = sz;
+      ['sm', 'md', 'lg'].forEach(s => {
+        document.getElementById(`fbtn-${s}`).className = s === sz
+          ? 'fsize-btn px-2 py-0.5 rounded-lg bg-teal-600 text-white cursor-pointer'
+          : 'fsize-btn px-2 py-0.5 rounded-lg text-sky-100 hover:bg-white/10 cursor-pointer';
+      });
+      if (state.mode === 'dialogue') renderDialogueMode();
+    }
+
+    // ==================== 6. القائمة الجانبية والتصفية ====================
+    function setFilterLevel(lvl) {
+      state.filterLevel = lvl;
+      ['all', 'Beginner', 'Intermediate', 'Advanced', 'fav'].forEach(l => {
+        const el = document.getElementById(`lvl-${l}`);
+        el.className = l === lvl
+          ? 'lvl-pill px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-teal-600 text-white cursor-pointer'
+          : 'lvl-pill px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer';
+      });
+      renderSidebarList();
+    }
+
+    function setFilterPair(pair) {
+      state.filterPair = pair;
+      ['all', 'FF', 'MM', 'MF'].forEach(p => {
+        const el = document.getElementById(`pairf-${p}`);
+        if (!el) return;
+        el.className = p === pair
+          ? 'pairf-pill px-2.5 py-1 rounded-lg bg-teal-600 text-white cursor-pointer'
+          : 'pairf-pill px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer';
+      });
+      renderSidebarList();
+    }
+
+    function getPairBadgeHtml(d) {
+      const code = getDialoguePairCode(d);
+      if (code === 'FF') return `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-pink-50 dark:bg-pink-950/60 text-pink-700 dark:text-pink-300">♀ أنثى+أنثى</span>`;
+      if (code === 'MM') return `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">♂ ذكر+ذكر</span>`;
+      return `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300">♂♀ ذكر+أنثى</span>`;
+    }
+
+    function renderSidebarList() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const doneCount = state.completed.length;
+      const pct = Math.round((doneCount / dialoguesDB.length) * 100);
+      document.getElementById('sidebarProgressText').textContent = `${doneCount} / ${dialoguesDB.length} (${pct}%)`;
+      document.getElementById('sidebarProgressBar').style.width = `${pct}%`;
+
+      const filtered = dialoguesDB.filter(d => {
+        const matchLvl = state.filterLevel === 'all'
+          ? true
+          : state.filterLevel === 'fav'
+          ? state.favorites.includes(d.id)
+          : d.level === state.filterLevel;
+        const matchPair = state.filterPair === 'all'
+          ? true
+          : getDialoguePairCode(d) === state.filterPair;
+        const matchQ = !q || d.titleAr.includes(q) || d.titleEn.toLowerCase().includes(q);
+        return matchLvl && matchPair && matchQ;
+      });
+
+      const list = document.getElementById('dialogueListContainer');
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="text-center text-xs text-slate-400 py-6">لا توجد محادثات مطابقة.</p>`;
+        return;
+      }
+
+      const lvlLabel = { Beginner: 'مبتدئ', Intermediate: 'متوسط', Advanced: 'متقدم' };
+      list.innerHTML = filtered.map(d => {
+        const idx = dialoguesDB.findIndex(x => x.id === d.id);
+        const active = idx === state.activeIdx;
+        const isDone = state.completed.includes(d.id);
+        const isFav = state.favorites.includes(d.id);
+        return `
+          <button onclick="selectDialogue(${idx})" class="w-full text-right p-3 rounded-2xl border-2 transition flex items-center justify-between gap-2 cursor-pointer ${
+            active
+              ? 'bg-teal-50/90 dark:bg-teal-950/60 border-teal-600'
+              : 'bg-slate-50/70 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700 hover:border-teal-400'
+          }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xl shrink-0">${d.icon}</span>
+              <div class="min-w-0 space-y-0.5">
+                <p class="font-extrabold text-xs sm:text-sm truncate text-slate-900 dark:text-white">${d.titleAr}</p>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] text-slate-500 font-bold">${lvlLabel[d.level]}</span>
+                  ${getPairBadgeHtml(d)}
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0 text-xs">
+              ${isFav ? '<span>⭐</span>' : ''}
+              ${isDone ? '<span>✅</span>' : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDialogue(idx) {
+      stopAudioPlayback();
+      roleplayActive = false;
+      state.activeIdx = idx;
+      if (window.innerWidth < 1024) {
+        document.getElementById('sidebarPanel').classList.add('hidden');
+        document.getElementById('mobileBackdrop').classList.add('hidden');
+      }
+      renderSidebarList();
+      renderWorkspaceHeader();
+      switchMode(state.mode);
+    }
+
+    function renderWorkspaceHeader() {
+      const d = dialoguesDB[state.activeIdx];
+      const lvlAr = { Beginner: 'مبتدئ', Intermediate: 'متوسط', Advanced: 'متقدم' };
+      const gEff = getEffectiveGenders(d);
+      const gText = (g) => g === 'female' ? 'أنثى ♀' : 'ذكر ♂';
+
+      document.getElementById('dlgBadgeLevel').textContent = `${d.icon} مستوى ${lvlAr[d.level]}`;
+      document.getElementById('dlgBadgeLines').textContent = `${d.lines.length} جمل متبادلة`;
+
+      const pairBadge = document.getElementById('dlgBadgeGenderPair');
+      const pairLabel = (gEff.A === 'female' && gEff.B === 'female')
+        ? '♀ أنثى + أنثى'
+        : (gEff.A === 'male' && gEff.B === 'male')
+        ? '♂ ذكر + ذكر'
+        : (gEff.A === 'male' && gEff.B === 'female')
+        ? '♂♀ ذكر + أنثى'
+        : '♀♂ أنثى + ذكر';
+      pairBadge.textContent = pairLabel;
+
+      document.getElementById('voiceLabelA').textContent = `${d.a.name} (${gText(gEff.A)}):`;
+      document.getElementById('voiceLabelB').textContent = `${d.b.name} (${gText(gEff.B)}):`;
+
+      document.getElementById('dlgTitleAr').textContent = d.titleAr;
+      document.getElementById('dlgTitleEn').textContent = d.titleEn;
+
+      const isFav = state.favorites.includes(d.id);
+      const isDone = state.completed.includes(d.id);
+      document.getElementById('btnFavCurrent').innerHTML = isFav ? '⭐ في المفضلة' : '☆ مفضلة';
+      document.getElementById('btnCompleteCurrent').innerHTML = isDone ? '✅ مكتمل' : '⬜ تحديد كمكتمل';
+    }
+
+    function toggleFavoriteCurrent() {
+      const id = dialoguesDB[state.activeIdx].id;
+      if (state.favorites.includes(id)) {
+        state.favorites = state.favorites.filter(x => x !== id);
+        showToast('تمت الإزالة من المفضلة');
+      } else {
+        state.favorites.push(id);
+        showToast('⭐ تمت الإضافة إلى المفضلة');
+      }
+      saveState();
+      renderWorkspaceHeader();
+      renderSidebarList();
+    }
+
+    function toggleCompleteCurrent() {
+      const id = dialoguesDB[state.activeIdx].id;
+      if (state.completed.includes(id)) {
+        state.completed = state.completed.filter(x => x !== id);
+      } else {
+        state.completed.push(id);
+        showToast('✅ أحسنت! تم تحديد المحادثة كمكتملة');
+      }
+      saveState();
+      renderWorkspaceHeader();
+      renderSidebarList();
+    }
+
+    // ==================== 7. تبديل أوضاع التعلم الخمسة ====================
+    function switchMode(mode) {
+      stopAudioPlayback();
+      roleplayActive = false;
+      state.mode = mode;
+
+      ['dialogue', 'roleplay', 'blanks', 'quiz', 'vocab'].forEach(m => {
+        const btn = document.getElementById(`mode-${m}`);
+        btn.className = m === mode
+          ? 'mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 dark:bg-teal-600 text-white whitespace-nowrap cursor-pointer'
+          : 'mode-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 whitespace-nowrap cursor-pointer';
+      });
+
+      if (mode === 'dialogue') renderDialogueMode();
+      else if (mode === 'roleplay') renderRoleplayMode();
+      else if (mode === 'blanks') renderBlanksMode();
+      else if (mode === 'quiz') renderQuizMode();
+      else if (mode === 'vocab') renderVocabMode();
+    }
+
+    function highlightGrammar(txt) {
+      let html = txt;
+      html = html.replace(/\b(Yes,\s+(?:I|you|we|they|he|she|it)\s+(?:do|does)|No,\s+(?:I|you|we|they|he|she|it)\s+(?:don't|doesn't))/gi, '<span class="gram-short">$1</span>');
+      html = html.replace(/\b(What time|How often|How many|Where|When|Why|What|Which|Who)\b/g, '<span class="gram-wh">$1</span>');
+      html = html.replace(/(?<!<span class="gram-short">[^<]*)\b(Do|Does|do|does|don't|doesn't)\b/g, '<span class="gram-aux">$1</span>');
+      return html;
+    }
+
+    // الوضع 1: عرض المحادثة
+    function renderDialogueMode() {
+      const d = dialoguesDB[state.activeIdx];
+      const box = document.getElementById('modeContentContainer');
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800 no-print">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+            <span class="gram-aux en-text">Do / Does</span>
+            <span class="gram-short en-text">Short Answer</span>
+            <span class="gram-wh en-text">Wh- Word</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="state.showTrans = !state.showTrans; renderDialogueMode();" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">
+              ${state.showTrans ? '🙈 إخفاء الترجمات' : '👁️ إظهار الترجمات'}
+            </button>
+            <button onclick="state.showGrammar = !state.showGrammar; renderDialogueMode();" class="px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-bold cursor-pointer">
+              🎨 ${state.showGrammar ? 'تعطيل الألوان' : 'تفعيل الألوان'}
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3 dlg-font-${state.fontSize} ${state.showGrammar ? '' : 'no-grammar'}">
+          ${d.lines.map((line, i) => {
+            const isA = line.sp === 'A';
+            const sp = isA ? d.a : d.b;
+            return `
+              <div id="bubble-${i}" class="print-bubble flex items-start gap-3 ${isA ? 'flex-row' : 'flex-row-reverse'}">
+                <div class="flex flex-col items-center shrink-0 mt-1">
+                  <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl border ${isA ? 'bg-blue-50 dark:bg-blue-950 border-blue-200' : 'bg-teal-50 dark:bg-teal-950 border-teal-200'}">
+                    ${sp.av}
+                  </div>
+                  <span class="en-text text-[10px] font-bold text-slate-500 mt-1">${sp.name}</span>
+                </div>
+                <div class="flex-1 max-w-2xl rounded-2xl p-4 border-2 transition ${isA ? 'bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700' : 'bg-sky-50/50 dark:bg-slate-800/50 border-sky-200 dark:border-slate-700'}">
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="en-text en-line font-bold text-slate-900 dark:text-white flex-1">${highlightGrammar(line.en)}</p>
+                    <div class="flex gap-1 no-print shrink-0">
+                      <button onclick="speakDialogueLineByIndex(${i}, 'bubble-${i}')" class="w-8 h-8 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs cursor-pointer">🔊</button>
+                      <button onclick="document.getElementById('tr-${i}').classList.toggle('hidden')" class="w-8 h-8 rounded-xl bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs cursor-pointer">🇸🇦</button>
+                    </div>
+                  </div>
+                  <p id="tr-${i}" class="print-ar ${state.showTrans ? '' : 'hidden'} mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
+                    ${line.ar}
+                  </p>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // الوضع 2: التمثيل الصوتي (Roleplay Mode)
+    function renderRoleplayMode() {
+      const d = dialoguesDB[state.activeIdx];
+      document.getElementById('modeContentContainer').innerHTML = `
+        <div class="bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 rounded-2xl p-4 mb-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm font-extrabold text-indigo-950 dark:text-indigo-200">🎭 اختر الشخصية التي ستتقمص دورها واقرأ جملها بصوت عالٍ (سيتم استخدام الأصوات المختارة أعلاه):</p>
+            <div class="flex gap-2">
+              <button onclick="beginRoleplay('A')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold cursor-pointer">أؤدي دور ${d.a.name} (${d.a.ar})</button>
+              <button onclick="beginRoleplay('B')" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-extrabold cursor-pointer">أؤدي دور ${d.b.name} (${d.b.ar})</button>
+            </div>
+          </div>
+          <div id="rpStatusBox" class="hidden bg-white dark:bg-slate-900 p-3 rounded-xl border border-indigo-200 flex flex-wrap items-center justify-between gap-2">
+            <span id="rpPromptText" class="text-xs sm:text-sm font-extrabold text-indigo-900 dark:text-indigo-200"></span>
+            <button id="rpNextBtn" onclick="nextRoleplayTurn()" class="hidden px-4 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold cursor-pointer">✅ قرأت دوري ← التالي</button>
+          </div>
+        </div>
+        <div class="space-y-2.5">
+          ${d.lines.map((l, i) => `
+            <div id="rp-line-${i}" class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70">
+              <span class="en-text text-xs font-extrabold text-teal-600 block">${l.sp === 'A' ? d.a.name : d.b.name}:</span>
+              <p class="en-text font-bold text-sm sm:text-base">${l.en}</p>
+              <p class="text-xs text-slate-500 mt-1">${l.ar}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function beginRoleplay(role) {
+      stopAudioPlayback();
+      roleplayActive = true;
+      userRole = role;
+      rpStep = 0;
+      document.getElementById('rpStatusBox').classList.remove('hidden');
+      stepRoleplay();
+    }
+
+    function stepRoleplay() {
+      if (!roleplayActive) return;
+      const d = dialoguesDB[state.activeIdx];
+      const st = document.getElementById('rpPromptText');
+      const btn = document.getElementById('rpNextBtn');
+      if (rpStep >= d.lines.length) {
+        st.textContent = '🎉 أحسنت! أنهيت التمثيل الصوتي للمحادثة كاملة.';
+        btn.classList.add('hidden');
+        return;
+      }
+      const line = d.lines[rpStep];
+      const el = document.getElementById(`rp-line-${rpStep}`);
+      document.querySelectorAll('.speaking-active').forEach(x => x.classList.remove('speaking-active'));
+      if (el) el.classList.add('speaking-active');
+
+      if (line.sp === userRole) {
+        st.textContent = `🎤 دورك الآن! اقرأ الجملة المظللة بصوت واضح ثم اضغط التالي.`;
+        btn.classList.remove('hidden');
+      } else {
+        st.textContent = `🔊 استمع الآن للطرف الآخر...`;
+        btn.classList.add('hidden');
+        const { voice, pitch } = resolveVoiceAndPitch(line.sp, d);
+        speakSentence(line.en, pitch, el, () => {
+          rpStep++;
+          if (roleplayActive) setTimeout(stepRoleplay, 500);
+        }, voice);
+      }
+    }
+
+    function nextRoleplayTurn() {
+      rpStep++;
+      stepRoleplay();
+    }
+
+    // الوضع 3: اختبار الفراغات (Fill-in-the-Blanks)
+    let blanksAnswers = [];
+    function renderBlanksMode() {
+      const d = dialoguesDB[state.activeIdx];
+      blanksAnswers = [];
+      let bCounter = 0;
+
+      const rowsHtml = d.lines.map(l => {
+        const replaced = l.en.replace(/\b(Do|Does|do|does|don't|doesn't)\b/g, (match) => {
+          const id = bCounter++;
+          blanksAnswers.push({ id, ans: match.toLowerCase() });
+          return `<select id="blank-sel-${id}" class="en-text mx-1 px-2 py-0.5 rounded-lg border-2 border-teal-500 bg-white dark:bg-slate-900 font-black text-teal-700 dark:text-teal-300 text-xs sm:text-sm">
+            <option value="">___</option>
+            <option value="do">do</option>
+            <option value="does">does</option>
+            <option value="don't">don't</option>
+            <option value="doesn't">doesn't</option>
+          </select>`;
+        });
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <span class="en-text text-xs font-extrabold text-slate-400">${l.sp === 'A' ? d.a.name : d.b.name}:</span>
+            <p class="en-text font-bold text-sm sm:text-base leading-loose">${replaced}</p>
+            <p class="text-xs text-slate-500 mt-1">${l.ar}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('modeContentContainer').innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
+            <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">اختر الكلمة الصحيحة (<span class="en-text font-bold">do / does / don't / doesn't</span>) لإكمال جميع الفراغات:</p>
+            <button onclick="gradeBlanks()" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold cursor-pointer">✅ تصحيح الإجابات</button>
+          </div>
+          <div id="blanksResultBanner" class="hidden p-3 rounded-xl text-center text-sm font-black"></div>
+          ${rowsHtml}
+        </div>
+      `;
+    }
+
+    function gradeBlanks() {
+      let score = 0;
+      blanksAnswers.forEach(item => {
+        const sel = document.getElementById(`blank-sel-${item.id}`);
+        if (!sel) return;
+        const ok = sel.value.toLowerCase() === item.ans;
+        if (ok) {
+          score++;
+          sel.className = 'en-text mx-1 px-2 py-0.5 rounded-lg border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-black text-xs sm:text-sm';
+        } else {
+          sel.className = 'en-text mx-1 px-2 py-0.5 rounded-lg border-2 border-rose-500 bg-rose-50 text-rose-800 font-black text-xs sm:text-sm';
+        }
+      });
+      const banner = document.getElementById('blanksResultBanner');
+      banner.classList.remove('hidden');
+      banner.className = score === blanksAnswers.length
+        ? 'p-3 rounded-xl text-center text-sm font-black bg-emerald-100 text-emerald-900'
+        : 'p-3 rounded-xl text-center text-sm font-black bg-amber-100 text-amber-900';
+      banner.textContent = `نتيجتك: ${score} من ${blanksAnswers.length} ${score === blanksAnswers.length ? '🎉 ممتاز!' : '— راجع الفراغات الحمراء!'}`;
+    }
+
+    // الوضع 4: فهم واستيعاب (Comprehension Quiz)
+    function renderQuizMode() {
+      const d = dialoguesDB[state.activeIdx];
+      document.getElementById('modeContentContainer').innerHTML = `
+        <div class="space-y-4">
+          ${d.quiz.map((q, qi) => `
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center justify-between">
+                <p class="en-text font-extrabold text-sm sm:text-base">${qi + 1}. ${q.q}</p>
+                <button onclick="speakSentence('${q.q.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 text-xs cursor-pointer">🔊</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                ${q.opts.map(o => `
+                  <button onclick="checkQuizOption(${qi}, '${o.replace(/'/g, "\\'")}', this)" class="en-text py-2.5 px-3 rounded-xl border-2 border-slate-200 dark:border-slate-600 hover:border-teal-500 bg-white dark:bg-slate-900 font-bold text-xs sm:text-sm cursor-pointer">${o}</button>
+                `).join('')}
+              </div>
+              <p id="qfb-${qi}" class="hidden text-xs font-bold"></p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function checkQuizOption(qi, chosen, btn) {
+      const d = dialoguesDB[state.activeIdx];
+      const q = d.quiz[qi];
+      const ok = chosen === q.ans;
+      const fb = document.getElementById(`qfb-${qi}`);
+      fb.classList.remove('hidden');
+      if (ok) {
+        btn.className = 'en-text py-2.5 px-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold text-xs sm:text-sm';
+        fb.className = 'text-xs font-bold text-emerald-700 dark:text-emerald-400';
+        fb.textContent = `✅ إجابة صحيحة!`;
+      } else {
+        btn.className = 'en-text py-2.5 px-3 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold text-xs sm:text-sm';
+        fb.className = 'text-xs font-bold text-rose-700 dark:text-rose-400';
+        fb.textContent = `❌ الصواب هو: ${q.ans}`;
+      }
+      speakSentence(q.ans);
+    }
+
+    // الوضع 5: المفردات والملاحظات النحوية
+    function renderVocabMode() {
+      const d = dialoguesDB[state.activeIdx];
+      document.getElementById('modeContentContainer').innerHTML = `
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-700">
+            <h4 class="font-black text-amber-900 dark:text-amber-300 text-sm mb-1">💡 الملاحظة النحوية لهذا الحوار:</h4>
+            <p class="text-xs sm:text-sm font-semibold text-amber-950 dark:text-amber-100">${d.tip}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${d.vocab.map(v => `
+              <div onclick="speakSentence('${v.en.replace(/'/g, "\\'")}', 1.0, this)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-teal-500 cursor-pointer flex items-center justify-between">
+                <div>
+                  <p class="en-text font-black text-sm sm:text-base text-teal-700 dark:text-teal-300">${v.en}</p>
+                  <p class="text-xs font-bold text-slate-600 dark:text-slate-300 mt-0.5">${v.ar}</p>
+                </div>
+                <span class="text-sm">🔊</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 8. مسجّل الصوت الشخصي (MediaRecorder API) ====================
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let isRecording = false;
+
+    async function toggleRecording() {
+      const btn = document.getElementById('btnRecord');
+      const status = document.getElementById('recorderStatus');
+
+      if (!isRecording) {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          status.textContent = '⚠️ متصفحك لا يدعم تسجيل الصوت، أو أن الصفحة غير آمنة (HTTPS).';
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          recordedChunks = [];
+          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+            const url = URL.createObjectURL(blob);
+            document.getElementById('recordedAudioEl').src = url;
+            document.getElementById('audioPlaybackWrap').classList.remove('hidden');
+            stream.getTracks().forEach(t => t.stop());
+          };
+          mediaRecorder.start();
+          isRecording = true;
+          btn.innerHTML = `<span>⏹️</span> إيقاف التسجيل`;
+          btn.className = 'px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold animate-pulse cursor-pointer';
+          status.textContent = '🎙️ جارٍ التسجيل الآن... اقرأ جمل المحادثة بصوت واضح.';
+        } catch (err) {
+          status.textContent = '⚠️ تعذر الوصول للميكروفون. يرجى السماح بصلاحية الميكروفون في المتصفح.';
+        }
+      } else {
+        if (mediaRecorder) mediaRecorder.stop();
+        isRecording = false;
+        btn.innerHTML = `<span>●</span> تسجيل جديد`;
+        btn.className = 'px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold cursor-pointer';
+        status.textContent = '✅ تم التسجيل! اضغط تشغيل للاستماع إلى نطقك.';
+      }
+    }
+
+    function deleteRecording() {
+      document.getElementById('recordedAudioEl').src = '';
+      document.getElementById('audioPlaybackWrap').classList.add('hidden');
+      document.getElementById('recorderStatus').textContent = 'تم حذف التسجيل. يمكنك التسجيل مرة أخرى!';
+    }
+
+    // ==================== 9. التهيئة الأولية ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      populateVoiceDropdowns();
+      if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = populateVoiceDropdowns;
+      }
+      renderSidebarList();
+      renderWorkspaceHeader();
+      renderDialogueMode();
+    });
+  </script>
+</body>
+</html>
+```
