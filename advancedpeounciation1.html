@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Mastery — لوحة الأحرف والقواعد الاحترافية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@400;600;700;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#0a0618; --bg2:#1a1040; --bg3:#0d1b3a;
+  --accent:#ffd54f; --accent2:#ff6b9d; --accent3:#4ecdc4;
+  --accent4:#a78bfa; --accent5:#51cf66;
+  --glass:rgba(255,255,255,0.07);
+  --glass-border:rgba(255,255,255,0.15);
+  --text:#f1f5ff; --muted:#a8b5d6;
+  --success:#4ecdc4; --danger:#ff6b9d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Cairo','Poppins',sans-serif;
+  background:radial-gradient(circle at 15% 15%, #3d2a7a 0%, transparent 45%),
+             radial-gradient(circle at 85% 85%, #1a4a6e 0%, transparent 50%),
+             radial-gradient(circle at 50% 50%, #2a1a5e 0%, transparent 60%),
+             linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+  background-attachment:fixed;
+  color:var(--text);
+  padding:16px;
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1.5px 1.5px at 80% 20%, rgba(255,213,79,.4), transparent),
+    radial-gradient(1px 1px at 40% 90%, rgba(167,139,250,.5), transparent),
+    radial-gradient(2px 2px at 90% 60%, rgba(78,205,196,.4), transparent);
+  background-size:250px 250px,350px 350px,300px 300px,220px 220px,280px 280px;
+  animation:stars 80s linear infinite;
+  pointer-events:none;z-index:0;opacity:.7;
+}
+@keyframes stars{
+  from{background-position:0 0,0 0,0 0,0 0,0 0}
+  to{background-position:250px 250px,350px 350px,300px 300px,220px 220px,280px 280px}
+}
+.container{max-width:1300px;margin:0 auto;position:relative;z-index:1}
+
+/* ===== Header ===== */
+header{text-align:center;margin-bottom:18px}
+h1{
+  font-family:'Poppins',sans-serif;font-weight:800;
+  font-size:clamp(1.5rem,3.5vw,2.2rem);
+  background:linear-gradient(135deg,#ffd54f,#ff6b9d,#4ecdc4,#a78bfa,#51cf66);
+  background-size:300% 300%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gradShift 6s ease infinite;
+  margin-bottom:4px;letter-spacing:-.5px;
+}
+@keyframes gradShift{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+.subtitle{font-size:.9rem;color:var(--muted);font-weight:500}
+
+/* ===== Control Panel ===== */
+.control-panel{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:18px;padding:12px 16px;margin-bottom:16px;
+  backdrop-filter:blur(14px);
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+.voice-selector{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(0,0,0,.25);padding:5px;border-radius:14px;
+}
+.voice-label{font-size:.75rem;color:var(--muted);padding:0 8px;font-weight:700}
+.voice-btn{
+  border:none;background:transparent;color:var(--text);
+  padding:7px 12px;border-radius:10px;cursor:pointer;
+  font-family:inherit;font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;gap:5px;transition:all .25s;
+}
+.voice-btn.active{
+  background:linear-gradient(135deg,#ff6b9d,#a78bfa);
+  box-shadow:0 4px 15px rgba(255,107,157,.5);
+}
+.voice-btn .avatar{
+  width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+  background:rgba(255,255,255,.15);
+}
+.voice-btn.active .avatar{background:rgba(255,255,255,.3)}
+
+.speed-control{
+  display:flex;align-items:center;gap:8px;
+  font-size:.82rem;color:var(--muted);font-weight:700;
+}
+.speed-control input[type=range]{accent-color:var(--accent);width:100px;cursor:pointer}
+.speed-val{color:var(--accent);font-family:'Poppins',sans-serif;font-weight:700;min-width:36px}
+
+.icon-btn{
+  background:var(--glass);border:1px solid var(--glass-border);
+  color:var(--text);padding:7px 11px;border-radius:10px;
+  cursor:pointer;font-family:inherit;font-weight:700;font-size:.82rem;
+  display:flex;align-items:center;gap:5px;transition:all .25s;
+}
+.icon-btn:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.icon-btn:active{transform:scale(.96)}
+.icon-btn.on{background:linear-gradient(135deg,#4ecdc4,#2a9d8f);color:#fff}
+.icon-btn.danger{background:linear-gradient(135deg,#ff6b9d,#c9184a);color:#fff}
+
+/* ===== Stats Bar ===== */
+.stats-bar{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:10px;margin-bottom:16px;
+}
+.stat-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:14px;padding:10px 14px;backdrop-filter:blur(12px);
+  display:flex;align-items:center;gap:10px;
+}
+.stat-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  background:linear-gradient(135deg,rgba(255,213,79,.25),rgba(255,107,157,.15));
+  flex-shrink:0;
+}
+.stat-info{flex:1;min-width:0}
+.stat-value{
+  font-family:'Poppins',sans-serif;font-weight:800;
+  font-size:1.1rem;color:var(--accent);line-height:1;
+}
+.stat-label{font-size:.72rem;color:var(--muted);font-weight:600;margin-top:2px}
+
+/* ===== Progress ===== */
+.progress-wrap{
+  margin-bottom:14px;display:flex;align-items:center;gap:10px;
+  font-size:.85rem;color:var(--muted);font-weight:700;
+}
+.progress-bar{
+  flex:1;height:10px;background:rgba(255,255,255,.1);
+  border-radius:10px;overflow:hidden;position:relative;
+}
+.progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#4ecdc4,#a78bfa,#ff6b9d);
+  border-radius:10px;
+  transition:width .5s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 0 12px rgba(167,139,250,.6);
+}
+.progress-text{color:var(--accent);font-family:'Poppins',sans-serif;min-width:70px;text-align:center}
+
+/* ===== Tabs ===== */
+.tabs{
+  display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;
+  padding-bottom:4px;scrollbar-width:thin;
+}
+.tab{
+  background:var(--glass);border:1px solid var(--glass-border);
+  color:var(--text);padding:9px 16px;border-radius:12px;
+  cursor:pointer;font-family:inherit;font-weight:700;font-size:.88rem;
+  white-space:nowrap;transition:all .25s;
+  display:flex;align-items:center;gap:6px;
+}
+.tab:hover{background:rgba(255,255,255,.15)}
+.tab.active{
+  background:linear-gradient(135deg,#ffd54f,#ffb300);
+  color:#1e3c72;box-shadow:0 4px 15px rgba(255,213,79,.4);
+  border-color:transparent;
+}
+
+/* ===== Board ===== */
+.board-wrap{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:22px;padding:16px;margin-bottom:16px;
+  backdrop-filter:blur(14px);box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+.board{
+  direction:ltr;
+  display:grid;grid-template-columns:repeat(13,1fr);gap:8px;
+}
+@media (max-width:1000px){.board{grid-template-columns:repeat(7,1fr)}}
+@media (max-width:600px){.board{grid-template-columns:repeat(5,1fr);gap:6px}}
+
+.letter{
+  position:relative;
+  background:linear-gradient(145deg,#ffffff,#e0e8fc);
+  color:#1e3c72;border-radius:14px;padding:11px 4px 8px;
+  text-align:center;cursor:pointer;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+  box-shadow:0 5px 12px rgba(0,0,0,.25), inset 0 -3px 0 rgba(0,0,0,.08);
+  user-select:none;overflow:hidden;aspect-ratio:1/1.15;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.letter:hover{transform:translateY(-5px) scale(1.06);box-shadow:0 12px 24px rgba(0,0,0,.4)}
+.letter:active{transform:scale(.95)}
+.letter .char{
+  font-family:'Fredoka','Poppins',sans-serif;
+  font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:700;line-height:1;
+  color:#1e3c72;
+}
+.letter .name{
+  font-size:.68rem;color:#556;margin-top:4px;display:block;
+  font-family:'Cairo',sans-serif;font-weight:700;
+}
+.letter .phonetic{
+  font-family:'Poppins',sans-serif;font-size:.55rem;
+  color:#789;letter-spacing:.3px;margin-top:1px;
+}
+.letter.playing{
+  background:linear-gradient(145deg,#ffd54f,#ffb300);
+  animation:pulse .7s ease;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15) rotate(-2deg);box-shadow:0 0 30px rgba(255,213,79,.8)}
+  100%{transform:scale(1)}
+}
+.letter.learned{background:linear-gradient(145deg,#4ecdc4,#2a9d8f)}
+.letter.learned .char{color:#fff}
+.letter.learned .name{color:#e0f7f5}
+.letter.learned .phonetic{color:#b8ecea}
+.letter .badge{
+  position:absolute;top:3px;left:3px;width:14px;height:14px;
+  background:#51cf66;color:#fff;border-radius:50%;font-size:9px;
+  display:none;align-items:center;justify-content:center;font-weight:700;
+  box-shadow:0 2px 5px rgba(0,0,0,.3);
+}
+.letter.learned .badge{display:flex}
+
+/* ===== Vocabulary ===== */
+.vocab-wrap{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:22px;padding:16px;margin-bottom:16px;
+  backdrop-filter:blur(14px);
+}
+.vocab-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:10px;
+}
+.vocab-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.04));
+  border:1px solid var(--glass-border);
+  border-radius:14px;padding:12px;
+  cursor:pointer;transition:all .25s;position:relative;overflow:hidden;
+}
+.vocab-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%, rgba(255,213,79,.25), transparent 60%);
+  opacity:0;transition:opacity .3s;
+}
+.vocab-card:hover{
+  transform:translateY(-4px) scale(1.03);
+  box-shadow:0 10px 22px rgba(0,0,0,.35);
+  border-color:rgba(255,213,79,.4);
+}
+.vocab-card:hover::before{opacity:1}
+.vocab-card:active{transform:scale(.97)}
+.vocab-card.playing{
+  background:linear-gradient(145deg,#ffd54f,#ffb300);
+  animation:pulse .7s ease;
+}
+.vocab-card.playing .word{color:#1e3c72}
+.vocab-card.playing .arabic{color:#1e3c72}
+.vocab-card.playing .emoji{filter:none}
+
+.vocab-emoji{font-size:1.6rem;display:block;margin-bottom:5px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}
+.vocab-word{
+  font-family:'Poppins',sans-serif;font-weight:700;
+  font-size:.95rem;color:#fff;display:block;
+  direction:ltr;text-align:center;margin-bottom:3px;
+}
+.vocab-arabic{
+  font-family:'Cairo',sans-serif;font-weight:700;
+  font-size:.8rem;color:var(--accent);display:block;text-align:center;
+}
+.vocab-category{
+  position:absolute;top:6px;right:6px;
+  font-size:.6rem;color:var(--muted);
+  background:rgba(0,0,0,.3);padding:2px 6px;border-radius:6px;
+  font-weight:600;
+}
+.vocab-learned-badge{
+  position:absolute;top:6px;left:6px;
+  width:16px;height:16px;background:#51cf66;
+  border-radius:50%;display:none;align-items:center;
+  justify-content:center;font-size:10px;color:#fff;
+}
+.vocab-card.learned .vocab-learned-badge{display:flex}
+
+.filter-chips{
+  display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;
+}
+.chip{
+  background:var(--glass);border:1px solid var(--glass-border);
+  color:var(--text);padding:6px 12px;border-radius:20px;
+  cursor:pointer;font-family:inherit;font-weight:700;font-size:.78rem;
+  transition:all .25s;
+}
+.chip:hover{background:rgba(255,255,255,.15)}
+.chip.active{
+  background:linear-gradient(135deg,#a78bfa,#7c3aed);
+  color:#fff;border-color:transparent;
+  box-shadow:0 3px 12px rgba(167,139,250,.4);
+}
+
+/* ===== Rules ===== */
+.section-title{
+  font-family:'Poppins',sans-serif;font-weight:800;font-size:1.2rem;
+  color:var(--accent);margin:20px 0 12px;
+  display:flex;align-items:center;gap:10px;
+  text-shadow:0 2px 12px rgba(255,213,79,.3);
+}
+.section-title::after{
+  content:'';flex:1;height:2px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  border-radius:2px;
+}
+.search-box{
+  width:100%;padding:11px 16px;border-radius:14px;
+  border:1px solid var(--glass-border);background:var(--glass);
+  color:var(--text);font-family:inherit;font-size:.92rem;
+  margin-bottom:12px;outline:none;transition:all .25s;
+  backdrop-filter:blur(10px);
+}
+.search-box:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(255,213,79,.2);
+}
+.search-box::placeholder{color:var(--muted)}
+
+.rules{display:grid;gap:12px}
+.rule-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:16px;padding:14px 18px;backdrop-filter:blur(14px);
+  transition:transform .25s, box-shadow .25s, border-color .25s;
+  position:relative;overflow:hidden;
+}
+.rule-card::before{
+  content:'';position:absolute;top:0;right:0;width:4px;height:100%;
+  background:linear-gradient(180deg,#ffd54f,#ff6b9d,#a78bfa);
+  opacity:0;transition:opacity .3s;
+}
+.rule-card:hover{
+  transform:translateX(-4px);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  border-color:rgba(255,213,79,.4);
+}
+.rule-card:hover::before{opacity:1}
+.rule-card h3{
+  font-family:'Cairo',sans-serif;font-size:1rem;
+  color:var(--accent);margin-bottom:7px;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-card h3 .num{
+  background:linear-gradient(135deg,#ff6b9d,#a78bfa);
+  color:#fff;width:26px;height:26px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:.82rem;font-weight:800;
+  flex-shrink:0;
+}
+.rule-card p{
+  font-size:.88rem;line-height:1.8;color:#e0e8ff;margin-bottom:9px;
+}
+.rule-card .tip-box{
+  background:rgba(78,205,196,.12);
+  border-right:3px solid #4ecdc4;
+  padding:7px 11px;border-radius:8px;
+  font-size:.82rem;color:#c8e8e5;margin-bottom:9px;
+  font-weight:600;
+}
+.examples{display:flex;flex-wrap:wrap;gap:7px}
+.example{
+  background:linear-gradient(135deg, rgba(255,213,79,.15), rgba(255,107,157,.1));
+  border:1px solid rgba(255,213,79,.35);
+  border-radius:20px;padding:6px 12px;font-size:.83rem;
+  cursor:pointer;transition:all .25s;color:#fff;
+  display:flex;align-items:center;gap:7px;
+  font-family:'Poppins',sans-serif;font-weight:600;
+}
+.example .flag{
+  width:16px;height:16px;
+  background:linear-gradient(135deg,#012169,#C8102E);
+  border-radius:3px;display:inline-flex;align-items:center;
+  justify-content:center;font-size:9px;flex-shrink:0;
+}
+.example .ar{
+  color:var(--accent);font-size:.75rem;
+  font-family:'Cairo',sans-serif;font-weight:700;
+}
+.example:hover{
+  background:linear-gradient(135deg, rgba(255,213,79,.35), rgba(255,107,157,.25));
+  transform:translateY(-2px) scale(1.04);
+  box-shadow:0 6px 16px rgba(255,213,79,.3);
+}
+.example:active{transform:scale(.96)}
+.example.playing{
+  background:linear-gradient(135deg,#ffd54f,#ffb300);
+  color:#1e3c72;animation:shine .6s ease;
+}
+.example.playing .ar{color:#1e3c72}
+@keyframes shine{
+  0%,100%{box-shadow:0 0 0 rgba(255,213,79,0)}
+  50%{box-shadow:0 0 20px rgba(255,213,79,.9)}
+}
+
+/* ===== Quiz Modal ===== */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.75);
+  backdrop-filter:blur(6px);display:none;
+  align-items:center;justify-content:center;z-index:1000;padding:16px;
+}
+.modal-overlay.show{display:flex}
+.modal{
+  background:linear-gradient(145deg,#1e1b4b,#312e81);
+  border:1px solid rgba(255,213,79,.3);
+  border-radius:22px;padding:26px;max-width:520px;width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+  animation:popIn .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.modal h3{
+  font-family:'Poppins',sans-serif;font-size:1.3rem;
+  color:var(--accent);text-align:center;margin-bottom:16px;
+}
+.quiz-word{
+  font-family:'Poppins',sans-serif;font-size:2.2rem;font-weight:800;
+  color:#fff;text-align:center;margin:16px 0;
+  direction:ltr;
+}
+.quiz-options{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;
+}
+.quiz-option{
+  background:rgba(255,255,255,.1);border:1px solid var(--glass-border);
+  color:#fff;padding:12px;border-radius:12px;cursor:pointer;
+  font-family:'Cairo',sans-serif;font-weight:700;font-size:.95rem;
+  transition:all .25s;
+}
+.quiz-option:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.quiz-option.correct{background:linear-gradient(135deg,#51cf66,#2a9d8f);border-color:transparent}
+.quiz-option.wrong{background:linear-gradient(135deg,#ff6b9d,#c9184a);border-color:transparent}
+.quiz-feedback{
+  text-align:center;font-size:1rem;font-weight:700;
+  padding:10px;border-radius:10px;margin-bottom:12px;
+  min-height:44px;
+}
+.quiz-feedback.correct{background:rgba(81,207,102,.2);color:#51cf66}
+.quiz-feedback.wrong{background:rgba(255,107,157,.2);color:#ff6b9d}
+.quiz-actions{display:flex;gap:10px;justify-content:center}
+.quiz-score{
+  text-align:center;font-family:'Poppins',sans-serif;
+  color:var(--accent);font-weight:700;margin-bottom:12px;
+}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;bottom:20px;left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:linear-gradient(135deg,#4ecdc4,#2a9d8f);
+  color:#fff;padding:11px 22px;border-radius:14px;
+  font-weight:700;font-size:.88rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  z-index:2000;pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ===== Footer ===== */
+footer{
+  text-align:center;padding:20px 0;
+  font-size:.85rem;color:var(--muted);font-weight:500;
+}
+
+.hidden{display:none !important}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.05)}
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#ffd54f,#a78bfa);border-radius:9px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🎓 English Mastery — الاحترافي</h1>
+    <p class="subtitle">✨ أحرف + 50 مفردة + قواعد لفظ موسّعة — بلهجة بريطانية 🇬🇧</p>
+  </header>
+
+  <!-- Control Panel -->
+  <div class="control-panel">
+    <div class="voice-selector">
+      <span class="voice-label">الصوت:</span>
+      <button class="voice-btn active" data-voice="female">
+        <span class="avatar">👩</span> أنثى
+      </button>
+      <button class="voice-btn" data-voice="male">
+        <span class="avatar">👨</span> ذكر
+      </button>
+    </div>
+
+    <div class="speed-control">
+      <span>السرعة:</span>
+      <input type="range" id="speed" min="0.5" max="1.3" step="0.05" value="0.9">
+      <span class="speed-val" id="speedVal">0.9x</span>
+    </div>
+
+    <button class="icon-btn" id="autoPlayBtn">▶️ تشغيل الأحرف</button>
+    <button class="icon-btn" id="quizBtn">🎯 اختبار سريع</button>
+    <button class="icon-btn danger" id="resetBtn">🔄 إعادة تعيين</button>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-icon">🔤</div>
+      <div class="stat-info">
+        <div class="stat-value" id="statLetters">0/26</div>
+        <div class="stat-label">الأحرف المُنجزة</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📖</div>
+      <div class="stat-info">
+        <div class="stat-value" id="statVocab">0/50</div>
+        <div class="stat-label">المفردات المُنجزة</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📚</div>
+      <div class="stat-info">
+        <div class="stat-value" id="statRules">25</div>
+        <div class="stat-label">قواعد اللفظ</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-info">
+        <div class="stat-value" id="statScore">0</div>
+        <div class="stat-label">نقاط الاختبار</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <span>التقدم الكلي:</span>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-text" id="progressText">0%</span>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" data-tab="letters">🔤 الأحرف (26)</button>
+    <button class="tab" data-tab="vocab">📖 المفردات (50)</button>
+    <button class="tab" data-tab="rules">📚 قواعد اللفظ (25)</button>
+  </div>
+
+  <!-- Letters Tab -->
+  <div id="tab-letters">
+    <div class="board-wrap">
+      <div class="board" id="board"></div>
+    </div>
+  </div>
+
+  <!-- Vocab Tab -->
+  <div id="tab-vocab" class="hidden">
+    <div class="vocab-wrap">
+      <div class="filter-chips" id="vocabFilters"></div>
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </div>
+  </div>
+
+  <!-- Rules Tab -->
+  <div id="tab-rules" class="hidden">
+    <h2 class="section-title">📚 قواعد لفظ الحروف الاحترافية</h2>
+    <input type="text" class="search-box" id="searchBox" placeholder="🔍 ابحث في القواعد أو الأمثلة...">
+    <div class="rules" id="rules"></div>
+  </div>
+
+  <footer>
+    <p>💡 اضغط على أي حرف، مفردة، أو مثال لسماع النطق — يعمل مع Chrome / Edge</p>
+  </footer>
+</div>
+
+<!-- Quiz Modal -->
+<div class="modal-overlay" id="quizModal">
+  <div class="modal">
+    <h3>🎯 اختبار سريع</h3>
+    <div class="quiz-score" id="quizScore">النقاط: 0 | السؤال 1/10</div>
+    <div class="quiz-word" id="quizWord">—</div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-actions">
+      <button class="icon-btn" id="quizNextBtn" style="display:none">➡️ التالي</button>
+      <button class="icon-btn danger" id="quizCloseBtn">✖️ إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   1) بيانات الأحرف (26)
+   ============================================================ */
+const letters = [
+  {char:'A', name:'إيه',  sound:'A', phonetic:'/eɪ/'},
+  {char:'B', name:'بي',   sound:'B', phonetic:'/biː/'},
+  {char:'C', name:'سي',   sound:'C', phonetic:'/siː/'},
+  {char:'D', name:'دي',   sound:'D', phonetic:'/diː/'},
+  {char:'E', name:'إي',   sound:'E', phonetic:'/iː/'},
+  {char:'F', name:'إف',   sound:'F', phonetic:'/ef/'},
+  {char:'G', name:'جي',   sound:'G', phonetic:'/dʒiː/'},
+  {char:'H', name:'إتش',  sound:'H', phonetic:'/eɪtʃ/'},
+  {char:'I', name:'آي',   sound:'I', phonetic:'/aɪ/'},
+  {char:'J', name:'جيه',  sound:'J', phonetic:'/dʒeɪ/'},
+  {char:'K', name:'كيه',  sound:'K', phonetic:'/keɪ/'},
+  {char:'L', name:'إل',   sound:'L', phonetic:'/el/'},
+  {char:'M', name:'إم',   sound:'M', phonetic:'/em/'},
+  {char:'N', name:'إن',   sound:'N', phonetic:'/en/'},
+  {char:'O', name:'أو',   sound:'O', phonetic:'/oʊ/'},
+  {char:'P', name:'بي',   sound:'P', phonetic:'/piː/'},
+  {char:'Q', name:'كيو',  sound:'Q', phonetic:'/kjuː/'},
+  {char:'R', name:'آر',   sound:'R', phonetic:'/ɑːr/'},
+  {char:'S', name:'إس',   sound:'S', phonetic:'/es/'},
+  {char:'T', name:'تي',   sound:'T', phonetic:'/tiː/'},
+  {char:'U', name:'يو',   sound:'U', phonetic:'/juː/'},
+  {char:'V', name:'في',   sound:'V', phonetic:'/viː/'},
+  {char:'W', name:'دبليو',sound:'W', phonetic:'/ˈdʌbəljuː/'},
+  {char:'X', name:'إكس',  sound:'X', phonetic:'/eks/'},
+  {char:'Y', name:'واي',  sound:'Y', phonetic:'/waɪ/'},
+  {char:'Z', name:'زد',   sound:'Z', phonetic:'/zed/'}
+];
+
+/* ============================================================
+   2) 50 مفردة أساسية (منطوقة)
+   ============================================================ */
+const vocabularies = [
+  // ألوان (8)
+  {word:'Red',    ar:'أحمر',      emoji:'🔴', cat:'ألوان'},
+  {word:'Blue',   ar:'أزرق',      emoji:'🔵', cat:'ألوان'},
+  {word:'Green',  ar:'أخضر',      emoji:'🟢', cat:'ألوان'},
+  {word:'Yellow', ar:'أصفر',      emoji:'🟡', cat:'ألوان'},
+  {word:'Black',  ar:'أسود',      emoji:'⚫', cat:'ألوان'},
+  {word:'White',  ar:'أبيض',      emoji:'⚪', cat:'ألوان'},
+  {word:'Orange', ar:'برتقالي',   emoji:'🟠', cat:'ألوان'},
+  {word:'Purple', ar:'بنفسجي',    emoji:'🟣', cat:'ألوان'},
+
+  // أرقام (8)
+  {word:'One',   ar:'واحد',   emoji:'1️⃣', cat:'أرقام'},
+  {word:'Two',   ar:'اثنان',  emoji:'2️⃣', cat:'أرقام'},
+  {word:'Three', ar:'ثلاثة',  emoji:'3️⃣', cat:'أرقام'},
+  {word:'Four',  ar:'أربعة',  emoji:'4️⃣', cat:'أرقام'},
+  {word:'Five',  ar:'خمسة',   emoji:'5️⃣', cat:'أرقام'},
+  {word:'Six',   ar:'ستة',    emoji:'6️⃣', cat:'أرقام'},
+  {word:'Seven', ar:'سبعة',   emoji:'7️⃣', cat:'أرقام'},
+  {word:'Eight', ar:'ثمانية', emoji:'8️⃣', cat:'أرقام'},
+
+  // حيوانات (10)
+  {word:'Cat',    ar:'قطة',    emoji:'🐱', cat:'حيوانات'},
+  {word:'Dog',    ar:'كلب',    emoji:'🐶', cat:'حيوانات'},
+  {word:'Bird',   ar:'طائر',   emoji:'🐦', cat:'حيوانات'},
+  {word:'Fish',   ar:'سمكة',   emoji:'🐟', cat:'حيوانات'},
+  {word:'Horse',  ar:'حصان',   emoji:'🐴', cat:'حيوانات'},
+  {word:'Lion',   ar:'أسد',    emoji:'🦁', cat:'حيوانات'},
+  {word:'Elephant',ar:'فيل',   emoji:'🐘', cat:'حيوانات'},
+  {word:'Rabbit', ar:'أرنب',   emoji:'🐰', cat:'حيوانات'},
+  {word:'Tiger',  ar:'نمر',    emoji:'🐯', cat:'حيوانات'},
+  {word:'Monkey', ar:'قرد',    emoji:'🐵', cat:'حيوانات'},
+
+  // فواكه (8)
+  {word:'Apple',      ar:'تفاحة',   emoji:'🍎', cat:'فواكه'},
+  {word:'Banana',     ar:'موزة',    emoji:'🍌', cat:'فواكه'},
+  {word:'Orange',     ar:'برتقالة', emoji:'🍊', cat:'فواكه'},
+  {word:'Grapes',     ar:'عنب',     emoji:'🍇', cat:'فواكه'},
+  {word:'Strawberry', ar:'فراولة',  emoji:'🍓', cat:'فواكه'},
+  {word:'Watermelon', ar:'بطيخ',    emoji:'🍉', cat:'فواكه'},
+  {word:'Lemon',      ar:'ليمون',   emoji:'🍋', cat:'فواكه'},
+  {word:'Cherry',     ar:'كرز',     emoji:'🍒', cat:'فواكه'},
+
+  // عائلة (8)
+  {word:'Mother',  ar:'أم',    emoji:'👩', cat:'عائلة'},
+  {word:'Father',  ar:'أب',    emoji:'👨', cat:'عائلة'},
+  {word:'Sister',  ar:'أخت',   emoji:'👧', cat:'عائلة'},
+  {word:'Brother', ar:'أخ',    emoji:'👦', cat:'عائلة'},
+  {word:'Grandmother',ar:'جدة', emoji:'👵', cat:'عائلة'},
+  {word:'Grandfather',ar:'جد',  emoji:'👴', cat:'عائلة'},
+  {word:'Baby',    ar:'طفل',   emoji:'👶', cat:'عائلة'},
+  {word:'Family',  ar:'عائلة', emoji:'👨‍👩‍👧', cat:'عائلة'},
+
+  // أفعال (8)
+  {word:'Run',    ar:'يجري',  emoji:'🏃', cat:'أفعال'},
+  {word:'Eat',    ar:'يأكل',  emoji:'🍽️', cat:'أفعال'},
+  {word:'Drink',  ar:'يشرب',  emoji:'🥤', cat:'أفعال'},
+  {word:'Sleep',  ar:'ينام',  emoji:'😴', cat:'أفعال'},
+  {word:'Read',   ar:'يقرأ',  emoji:'📖', cat:'أفعال'},
+  {word:'Write',  ar:'يكتب',  emoji:'✍️', cat:'أفعال'},
+  {word:'Play',   ar:'يلعب',  emoji:'🎮', cat:'أفعال'},
+  {word:'Sing',   ar:'يغني',  emoji:'🎤', cat:'أفعال'}
+];
+
+/* ============================================================
+   3) قواعد اللفظ الاحترافية (25)
+   ============================================================ */
+const rulesData = [
+  {title:'حرف C — النطق (س) أو (ك)', text:'يُنطق C مثل (س) عندما يسبق e أو i أو y، ويُنطق (ك) في غير ذلك.', tip:'💡 تذكّر: C + e/i/y = س | C + a/o/u = ك', examples:[{word:'City',ar:'سيتي (مدينة)'},{word:'Cat',ar:'كات (قطة)'},{word:'Cent',ar:'سنت (عملة)'},{word:'Cup',ar:'كاب (كوب)'}]},
+  {title:'حرف G — النطق (ج) أو (غ)', text:'يُنطق G مثل (ج) عندما يسبق e أو i أو y، ويُنطق (غ) في غير ذلك.', tip:'💡 G + e/i/y = ج | G + a/o/u = غ', examples:[{word:'Giraffe',ar:'جيراف (زرافة)'},{word:'Go',ar:'غو (اذهب)'},{word:'Giant',ar:'جاينت (عملاق)'},{word:'Game',ar:'غيم (لعبة)'}]},
+  {title:'حرف Y — صامت أو علة', text:'يُنطق Y مثل (ي) في بداية الكلمة، ومثل (آي) أو (إي) في نهاية الكلمة.', tip:'💡 Y في البداية = ي | Y في النهاية = آي/إي', examples:[{word:'Yes',ar:'يس (نعم)'},{word:'Happy',ar:'هابي (سعيد)'},{word:'Yellow',ar:'يلو (أصفر)'},{word:'Sky',ar:'سكاي (سماء)'}]},
+  {title:'حرف W — الصامت', text:'يُنطق W مثل (و)، لكنه صامت عندما يسبق حرف R في بعض الكلمات.', tip:'💡 wr = ر فقط (حرف W صامت)', examples:[{word:'Water',ar:'واتر (ماء)'},{word:'Write',ar:'رايت (اكتب)'},{word:'Winter',ar:'وينتر (شتاء)'},{word:'Wrong',ar:'رونغ (خطأ)'}]},
+  {title:'حرف H — الصامت', text:'يُنطق H مثل (ه)، لكنه صامت في كلمات مثل hour و honest.', tip:'💡 h في hour/honest = صامتة', examples:[{word:'Hello',ar:'هيلو (مرحباً)'},{word:'Hour',ar:'آور (ساعة)'},{word:'Happy',ar:'هابي (سعيد)'},{word:'Honest',ar:'أونست (صادق)'}]},
+  {title:'حرف K — الصامت', text:'يُنطق K مثل (ك)، لكنه صامت عندما يسبق حرف N في بداية الكلمة.', tip:'💡 kn = ن فقط (حرف K صامت)', examples:[{word:'Key',ar:'كي (مفتاح)'},{word:'Know',ar:'نو (يعرف)'},{word:'King',ar:'كينغ (ملك)'},{word:'Knife',ar:'نايف (سكين)'}]},
+  {title:'حرف L — الصامت', text:'يُنطق L مثل (ل)، لكنه صامت في كلمات مثل walk و talk.', tip:'💡 alk = أوك (حرف L صامت)', examples:[{word:'Love',ar:'لاف (حب)'},{word:'Walk',ar:'ووك (يمشي)'},{word:'Light',ar:'لايت (ضوء)'},{word:'Talk',ar:'توك (يتكلم)'}]},
+  {title:'حرف B — الصامت', text:'يُنطق B مثل (ب)، لكنه صامت عندما يأتي بعد M في نهاية الكلمة.', tip:'💡 mb في النهاية = م فقط', examples:[{word:'Book',ar:'بوك (كتاب)'},{word:'Comb',ar:'كوم (مشط)'},{word:'Ball',ar:'بول (كرة)'},{word:'Lamb',ar:'لام (حَمَل)'}]},
+  {title:'حرف T — الصامت', text:'يُنطق T مثل (ت)، لكنه صامت في كلمات مثل listen و castle.', tip:'💡 sten = سن (حرف T صامت)', examples:[{word:'Table',ar:'تيبل (طاولة)'},{word:'Listen',ar:'ليسن (يستمع)'},{word:'Time',ar:'تايم (وقت)'},{word:'Castle',ar:'كاسل (قلعة)'}]},
+  {title:'حرف N — الصامت', text:'يُنطق N مثل (ن)، لكنه صامت بعد M في نهاية الكلمة.', tip:'💡 mn في النهاية = م فقط', examples:[{word:'Name',ar:'نيم (اسم)'},{word:'Autumn',ar:'أوتَم (خريف)'},{word:'Night',ar:'نايت (ليل)'},{word:'Column',ar:'كولم (عمود)'}]},
+  {title:'حرف P — الصامت', text:'يُنطق P مثل (ب) المهموسة، لكنه صامت في بداية كلمات مثل psychology.', tip:'💡 ps/PN في البداية = س/ن', examples:[{word:'Pen',ar:'بن (قلم)'},{word:'Psychology',ar:'سايكولوجي (علم النفس)'},{word:'Pencil',ar:'بنسل (قلم رصاص)'},{word:'Pneumonia',ar:'نيومونيا (التهاب رئوي)'}]},
+  {title:'حرف S — النطق (س) أو (ز)', text:'يُنطق S مثل (س) عادةً، ومثل (ز) عندما يكون بين حرفين علة.', tip:'💡 S بين حرفين علة = ز', examples:[{word:'Sun',ar:'صن (شمس)'},{word:'Rose',ar:'روز (وردة)'},{word:'Star',ar:'ستار (نجمة)'},{word:'Music',ar:'ميوزك (موسيقى)'}]},
+  {title:'حرف D — الصامت', text:'يُنطق D مثل (د)، لكنه صامت في كلمات مثل Wednesday و handsome.', tip:'💡 Wednesday = وينزدي (D صامتة)', examples:[{word:'Dog',ar:'دوغ (كلب)'},{word:'Wednesday',ar:'وينزدي (الأربعاء)'},{word:'Day',ar:'داي (يوم)'},{word:'Handsome',ar:'هانسوم (وسيم)'}]},
+  {title:'حرف R — النطق البريطاني', text:'يُنطق R مثل (ر) مرققة، وفي اللهجة البريطانية لا يُنطق في نهاية الكلمة.', tip:'💡 في البريطانية: car = كا (بدون ر)', examples:[{word:'Red',ar:'ريد (أحمر)'},{word:'Car',ar:'كا (سيارة)'},{word:'Run',ar:'رن (يجري)'},{word:'Father',ar:'فاذه (أب)'}]},
+  {title:'حرف O — النطق (أو) أو (آ)', text:'يُنطق O مثل (أو) في الكلمات المفتوحة، ومثل (آ) في بعض الكلمات.', tip:'💡 open syllable = أو | closed = آ', examples:[{word:'Go',ar:'غو (اذهب)'},{word:'Hot',ar:'هات (حار)'},{word:'Home',ar:'هوم (بيت)'},{word:'Dog',ar:'دوغ (كلب)'}]},
+  {title:'حرف U — النطق (يو) أو (أ)', text:'يُنطق U مثل (يو) في بداية الكلمة، ومثل (أ) في بعض الكلمات.', tip:'💡 U بعد ساكن = أ (cup)', examples:[{word:'Umbrella',ar:'أمبريلا (مظلة)'},{word:'Cup',ar:'كاب (كوب)'},{word:'Uncle',ar:'أنكل (عم)'},{word:'Sun',ar:'صن (شمس)'}]},
+  {title:'حرف A — النطق (إيه) أو (آ)', text:'يُنطق A مثل (إيه) في الكلمات المفتوحة، ومثل (آ) في الكلمات المغلقة.', tip:'💡 name = إيه | cat = آ', examples:[{word:'Name',ar:'نيم (اسم)'},{word:'Cat',ar:'كات (قطة)'},{word:'Cake',ar:'كيك (كعكة)'},{word:'Hat',ar:'هات (قبعة)'}]},
+  {title:'حرف E — النطق (إي) أو (إ)', text:'يُنطق E مثل (إي) في الكلمات المفتوحة، ومثل (إ) في الكلمات المغلقة.', tip:'💡 E في النهاية قد تكون صامتة', examples:[{word:'See',ar:'سي (يرى)'},{word:'Bed',ar:'بد (سرير)'},{word:'Tree',ar:'تري (شجرة)'},{word:'Pen',ar:'بن (قلم)'}]},
+  {title:'حرف I — النطق (آي) أو (إ)', text:'يُنطق I مثل (آي) في الكلمات المفتوحة، ومثل (إ) في الكلمات المغلقة.', tip:'💡 time = آي | sit = إ', examples:[{word:'Time',ar:'تايم (وقت)'},{word:'Sit',ar:'سِت (يجلس)'},{word:'Bike',ar:'بايك (دراجة)'},{word:'Fish',ar:'فِش (سمكة)'}]},
+  {title:'تركيبة TH — (ث) أو (ذ)', text:'تُنطق TH مثل (ث) في think، ومثل (ذ) في this.', tip:'💡 th في الأسماء/الضمائر = ذ | في الأفعال = ث', examples:[{word:'Think',ar:'ثينك (يفكر)'},{word:'This',ar:'ذيس (هذا)'},{word:'Three',ar:'ثري (ثلاثة)'},{word:'Mother',ar:'ماذر (أم)'}]},
+  {title:'تركيبة SH — (ش)', text:'تُنطق SH مثل (ش) في جميع الكلمات.', tip:'💡 sh = ش دائماً', examples:[{word:'Ship',ar:'شيب (سفينة)'},{word:'She',ar:'شي (هي)'},{word:'Fish',ar:'فِش (سمكة)'},{word:'Shop',ar:'شوب (متجر)'}]},
+  {title:'تركيبة CH — (تش)', text:'تُنطق CH مثل (تش) في معظم الكلمات.', tip:'💡 ch = تش (لكن في كلمات فرنسية = ش)', examples:[{word:'Chair',ar:'تشير (كرسي)'},{word:'Cheese',ar:'تشيز (جبن)'},{word:'Child',ar:'تشايلد (طفل)'},{word:'Teacher',ar:'تيتشر (معلم)'}]},
+  {title:'تركيبة PH — (ف)', text:'تُنطق PH مثل (ف) في الكلمات اليونانية الأصل.', tip:'💡 ph = ف دائماً', examples:[{word:'Phone',ar:'فون (هاتف)'},{word:'Photo',ar:'فوتو (صورة)'},{word:'Elephant',ar:'إليفنت (فيل)'},{word:'Graph',ar:'غراف (رسم بياني)'}]},
+  {title:'تركيبة GH — الصامتة', text:'تُنطق GH صامتة (غير منطوقة) في معظم الكلمات.', tip:'💡 igh = آي (gh صامتة)', examples:[{word:'Night',ar:'نايت (ليل)'},{word:'Light',ar:'لايت (ضوء)'},{word:'Right',ar:'رايت (صحيح)'},{word:'High',ar:'هاي (عالي)'}]},
+  {title:'تركيبة OO — (وو) أو (أُ)', text:'تُنطق OO مثل (وو) في moon، ومثل (أُ) في book.', tip:'💡 oo طويلة = وو | قصيرة = أُ', examples:[{word:'Moon',ar:'مون (قمر)'},{word:'Book',ar:'بوك (كتاب)'},{word:'Food',ar:'فود (طعام)'},{word:'Foot',ar:'فوت (قدم)'}]}
+];
+
+/* ============================================================
+   4) الحالة العامة
+   ============================================================ */
+const state = {
+  voice:'female',
+  speed:0.9,
+  learnedLetters:new Set(),
+  learnedVocab:new Set(),
+  quizScore:0,
+  activeCategory:'الكل',
+  activeTab:'letters',
+  isAutoPlaying:false
+};
+
+/* ============================================================
+   5) عناصر DOM
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const board = $('board');
+const vocabGrid = $('vocabGrid');
+const vocabFilters = $('vocabFilters');
+const rulesContainer = $('rules');
+const progressFill = $('progressFill');
+const progressText = $('progressText');
+const searchBox = $('searchBox');
+const speedInput = $('speed');
+const speedVal = $('speedVal');
+const autoPlayBtn = $('autoPlayBtn');
+const quizBtn = $('quizBtn');
+const resetBtn = $('resetBtn');
+const toast = $('toast');
+const quizModal = $('quizModal');
+const quizWord = $('quizWord');
+const quizOptions = $('quizOptions');
+const quizFeedback = $('quizFeedback');
+const quizScore = $('quizScore');
+const quizNextBtn = $('quizNextBtn');
+const quizCloseBtn = $('quizCloseBtn');
+
+/* ============================================================
+   6) Toast
+   ============================================================ */
+let toastTimer;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toast.classList.remove('show'),2200);
+}
+
+/* ============================================================
+   7) نظام النطق (British Voice)
+   ============================================================ */
+let voices = [];
+function loadVoices(){
+  voices = window.speechSynthesis.getVoices();
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function pickBritishVoice(){
+  const isFemale = state.voice === 'female';
+  const femaleK = ['female','woman','samantha','kate','serena','victoria','libby','sonia','hazel','emma','amelie'];
+  const maleK   = ['male','man','daniel','george','oliver','arthur','ryan','tom','brian','guy'];
+
+  let candidates = voices.filter(v => v.lang === 'en-GB' || v.lang.startsWith('en-GB'));
+  if(candidates.length === 0) candidates = voices.filter(v => v.lang.startsWith('en'));
+
+  const keywords = isFemale ? femaleK : maleK;
+  const gendered = candidates.filter(v => {
+    const n = v.name.toLowerCase();
+    return keywords.some(k => n.includes(k));
+  });
+  return gendered[0] || candidates[0] || null;
+}
+
+function speak(text, onEnd){
+  if(!('speechSynthesis' in window)){
+    showToast('⚠️ المتصفح لا يدعم النطق الصوتي');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  const voice = pickBritishVoice();
+  if(voice) utter.voice = voice;
+  utter.lang = 'en-GB';
+  utter.rate = state.speed;
+  utter.pitch = state.voice === 'female' ? 1.15 : 0.85;
+  if(onEnd) utter.onend = onEnd;
+  window.speechSynthesis.speak(utter);
+}
+
+/* ============================================================
+   8) بناء لوحة الأحرف
+   ============================================================ */
+function buildBoard(){
+  board.innerHTML = '';
+  letters.forEach(letter => {
+    const div = document.createElement('div');
+    div.className = 'letter';
+    if(state.learnedLetters.has(letter.char)) div.classList.add('learned');
+    div.innerHTML = `
+      <span class="badge">✓</span>
+      <span class="char">${letter.char}</span>
+      <span class="name">${letter.name}</span>
+      <span class="phonetic">${letter.phonetic}</span>
+    `;
+    div.dataset.char = letter.char;
+    div.addEventListener('click', () => {
+      if(state.isAutoPlaying) return;
+      speak(letter.sound);
+      animate(div);
+      markLetterLearned(letter.char);
+    });
+    board.appendChild(div);
+  });
+  updateProgress();
+}
+
+function animate(el){
+  el.classList.add('playing');
+  setTimeout(()=>el.classList.remove('playing'),700);
+}
+
+function markLetterLearned(char){
+  if(state.learnedLetters.has(char)) return;
+  state.learnedLetters.add(char);
+  const el = board.querySelector(`.letter[data-char="${char}"]`);
+  if(el) el.classList.add('learned');
+  updateProgress();
+  save();
+  if(state.learnedLetters.size === 26){
+    showToast('🎉 أحسنت! أكملت جميع الأحرف الـ 26');
+  }
+}
+
+/* ============================================================
+   9) بناء المفردات
+   ============================================================ */
+const categories = ['الكل', ...new Set(vocabularies.map(v=>v.cat))];
+
+function buildVocabFilters(){
+  vocabFilters.innerHTML = '';
+  categories.forEach(cat => {
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (state.activeCategory === cat ? ' active' : '');
+    chip.textContent = cat;
+    chip.addEventListener('click', () => {
+      state.activeCategory = cat;
+      buildVocabFilters();
+      buildVocab();
+    });
+    vocabFilters.appendChild(chip);
+  });
+}
+
+function buildVocab(){
+  vocabGrid.innerHTML = '';
+  const list = state.activeCategory === 'الكل'
+    ? vocabularies
+    : vocabularies.filter(v=>v.cat === state.activeCategory);
+
+  list.forEach(v => {
+    const card = document.createElement('div');
+    card.className = 'vocab-card';
+    if(state.learnedVocab.has(v.word)) card.classList.add('learned');
+    card.innerHTML = `
+      <span class="vocab-learned-badge">✓</span>
+      <span class="vocab-category">${v.cat}</span>
+      <span class="vocab-emoji">${v.emoji}</span>
+      <span class="vocab-word">${v.word}</span>
+      <span class="vocab-arabic">${v.ar}</span>
+    `;
+    card.addEventListener('click', () => {
+      speak(v.word);
+      card.classList.add('playing');
+      setTimeout(()=>card.classList.remove('playing'),700);
+      if(!state.learnedVocab.has(v.word)){
+        state.learnedVocab.add(v.word);
+        card.classList.add('learned');
+        updateProgress();
+        save();
+      }
+    });
+    vocabGrid.appendChild(card);
+  });
+}
+
+/* ============================================================
+   10) بناء القواعد
+   ============================================================ */
+function buildRules(filter=''){
+  const q = filter.trim().toLowerCase();
+  const filtered = rulesData.filter(r => {
+    if(!q) return true;
+    return r.title.toLowerCase().includes(q)
+        || r.text.toLowerCase().includes(q)
+        || (r.tip && r.tip.toLowerCase().includes(q))
+        || r.examples.some(e => e.word.toLowerCase().includes(q) || e.ar.toLowerCase().includes(q));
+  });
+
+  rulesContainer.innerHTML = '';
+  if(filtered.length === 0){
+    rulesContainer.innerHTML = `<div class="rule-card" style="text-align:center;color:var(--muted)">لا توجد نتائج مطابقة 🔍</div>`;
+    return;
+  }
+
+  filtered.forEach((rule, idx) => {
+    const card = document.createElement('div');
+    card.className = 'rule-card';
+    card.innerHTML = `
+      <h3><span class="num">${idx+1}</span> ${rule.title}</h3>
+      <p>${rule.text}</p>
+      ${rule.tip ? `<div class="tip-box">${rule.tip}</div>` : ''}
+      <div class="examples">
+        ${rule.examples.map(ex => `
+          <span class="example" data-word="${ex.word}">
+            <span class="flag">🇬🇧</span>
+            <span>${ex.word}</span>
+            <span class="ar">${ex.ar}</span>
+          </span>
+        `).join('')}
+      </div>
+    `;
+    rulesContainer.appendChild(card);
+  });
+
+  rulesContainer.querySelectorAll('.example').forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      speak(el.dataset.word);
+      el.classList.add('playing');
+      setTimeout(()=>el.classList.remove('playing'),700);
+    });
+  });
+}
+
+/* ============================================================
+   11) التقدم والإحصاءات
+   ============================================================ */
+function updateProgress(){
+  const totalL = 26;
+  const totalV = vocabularies.length;
+  const doneL = state.learnedLetters.size;
+  const doneV = state.learnedVocab.size;
+  const pct = ((doneL + doneV) / (totalL + totalV)) * 100;
+
+  progressFill.style.width = pct + '%';
+  progressText.textContent = Math.round(pct) + '%';
+
+  $('statLetters').textContent = `${doneL}/${totalL}`;
+  $('statVocab').textContent = `${doneV}/${totalV}`;
+  $('statRules').textContent = rulesData.length;
+  $('statScore').textContent = state.quizScore;
+}
+
+/* ============================================================
+   12) الحفظ التلقائي
+   ============================================================ */
+function save(){
+  const data = {
+    letters:[...state.learnedLetters],
+    vocab:[...state.learnedVocab],
+    score:state.quizScore
+  };
+  try{ localStorage.setItem('englishMastery', JSON.stringify(data)); }catch(e){}
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem('englishMastery');
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    (data.letters||[]).forEach(c=>state.learnedLetters.add(c));
+    (data.vocab||[]).forEach(w=>state.learnedVocab.add(w));
+    state.quizScore = data.score || 0;
+  }catch(e){}
+}
+
+/* ============================================================
+   13) التبويبات
+   ============================================================ */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const target = tab.dataset.tab;
+    state.activeTab = target;
+    ['letters','vocab','rules'].forEach(t=>{
+      $('tab-'+t).classList.toggle('hidden', t !== target);
+    });
+  });
+});
+
+/* ============================================================
+   14) تبديل الصوت
+   ============================================================ */
+document.querySelectorAll('.voice-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.voice-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.voice = btn.dataset.voice;
+    speak(state.voice === 'female'
+      ? 'Hello, I am your female teacher'
+      : 'Hello, I am your male teacher');
+    showToast(state.voice === 'female' ? '👩 الصوت الأنثوي' : '👨 الصوت الذكري');
+  });
+});
+
+/* ============================================================
+   15) السرعة
+   ============================================================ */
+speedInput.addEventListener('input', () => {
+  state.speed = parseFloat(speedInput.value);
+  speedVal.textContent = state.speed.toFixed(2).replace(/0$/,'') + 'x';
+});
+
+/* ============================================================
+   16) البحث
+   ============================================================ */
+searchBox.addEventListener('input', () => buildRules(searchBox.value));
+
+/* ============================================================
+   17) إعادة التعيين
+   ============================================================ */
+resetBtn.addEventListener('click', () => {
+  if(!confirm('هل تريد إعادة تعيين كل التقدم؟')) return;
+  state.learnedLetters.clear();
+  state.learnedVocab.clear();
+  state.quizScore = 0;
+  document.querySelectorAll('.letter').forEach(l=>l.classList.remove('learned'));
+  document.querySelectorAll('.vocab-card').forEach(c=>c.classList.remove('learned'));
+  updateProgress();
+  save();
+  showToast('🔄 تم إعادة تعيين كل التقدم');
+});
+
+/* ============================================================
+   18) التشغيل التلقائي للأحرف
+   ============================================================ */
+autoPlayBtn.addEventListener('click', () => {
+  if(state.isAutoPlaying){
+    window.speechSynthesis.cancel();
+    state.isAutoPlaying = false;
+    autoPlayBtn.classList.remove('on');
+    autoPlayBtn.textContent = '▶️ تشغيل الأحرف';
+    showToast('⏹️ تم الإيقاف');
+    return;
+  }
+  state.isAutoPlaying = true;
+  autoPlayBtn.classList.add('on');
+  autoPlayBtn.textContent = '⏹️ إيقاف';
+  showToast('▶️ جاري تشغيل الأحرف...');
+
+  let i = 0;
+  const next = () => {
+    if(!state.isAutoPlaying || i >= letters.length){
+      state.isAutoPlaying = false;
+      autoPlayBtn.classList.remove('on');
+      autoPlayBtn.textContent = '▶️ تشغيل الأحرف';
+      if(i >= letters.length) showToast('✅ اكتمل التشغيل التلقائي');
+      return;
+    }
+    const L = letters[i];
+    const el = board.querySelector(`.letter[data-char="${L.char}"]`);
+    if(el){
+      animate(el);
+      el.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    markLetterLearned(L.char);
+    speak(L.sound, () => { i++; setTimeout(next, 300); });
+  };
+  next();
+});
+
+/* ============================================================
+   19) الاختبار السريع
+   ============================================================ */
+let quizState = {current:null, index:0, total:10, answered:false, score:0};
+
+function startQuiz(){
+  quizState = {current:null, index:0, total:10, answered:false, score:0};
+  quizModal.classList.add('show');
+  nextQuizQuestion();
+}
+
+function nextQuizQuestion(){
+  if(quizState.index >= quizState.total){
+    endQuiz();
+    return;
+  }
+  quizState.index++;
+  quizState.answered = false;
+  quizFeedback.textContent = '';
+  quizFeedback.className = 'quiz-feedback';
+  quizNextBtn.style.display = 'none';
+
+  // اختر مفردة عشوائية
+  const pool = vocabularies;
+  const correct = pool[Math.floor(Math.random()*pool.length)];
+  quizState.current = correct;
+
+  // 3 خيارات خاطئة
+  const wrongs = [];
+  while(wrongs.length < 3){
+    const w = pool[Math.floor(Math.random()*pool.length)];
+    if(w.word !== correct.word && !wrongs.find(x=>x.word===w.word)){
+      wrongs.push(w);
+    }
+  }
+  const options = [correct, ...wrongs].sort(()=>Math.random()-.5);
+
+  quizWord.textContent = correct.word;
+  quizScore.textContent = `النقاط: ${quizState.score} | السؤال ${quizState.index}/${quizState.total}`;
+
+  quizOptions.innerHTML = '';
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt.ar;
+    btn.addEventListener('click', () => {
+      if(quizState.answered) return;
+      quizState.answered = true;
+      // نطق الكلمة الصحيحة تلقائياً
+      speak(correct.word);
+
+      if(opt.word === correct.word){
+        btn.classList.add('correct');
+        quizFeedback.textContent = '✅ إجابة صحيحة!';
+        quizFeedback.className = 'quiz-feedback correct';
+        quizState.score += 10;
+        state.quizScore += 10;
+      }else{
+        btn.classList.add('wrong');
+        // إظهار الإجابة الصحيحة
+        Array.from(quizOptions.children).forEach(b=>{
+          if(b.textContent === correct.ar) b.classList.add('correct');
+        });
+        quizFeedback.textContent = `❌ الصحيح: ${correct.ar}`;
+        quizFeedback.className = 'quiz-feedback wrong';
+      }
+      quizScore.textContent = `النقاط: ${quizState.score} | السؤال ${quizState.index}/${quizState.total}`;
+      quizNextBtn.style.display = 'flex';
+      updateProgress();
+      save();
+    });
+    quizOptions.appendChild(btn);
+  });
+}
+
+function endQuiz(){
+  quizWord.textContent = '🏁 انتهى الاختبار!';
+  quizOptions.innerHTML = '';
+  quizFeedback.textContent = `نتيجتك النهائية: ${quizState.score} / ${quizState.total * 10}`;
+  quizFeedback.className = 'quiz-feedback correct';
+  quizScore.textContent = `النقاط: ${quizState.score}`;
+  quizNextBtn.style.display = 'none';
+  showToast(`🏆 نتيجتك: ${quizState.score} نقطة`);
+}
+
+quizBtn.addEventListener('click', startQuiz);
+quizNextBtn.addEventListener('click', nextQuizQuestion);
+quizCloseBtn.addEventListener('click', () => {
+  quizModal.classList.remove('show');
+  window.speechSynthesis.cancel();
+});
+
+/* ============================================================
+   20) اختصارات لوحة المفاتيح
+   ============================================================ */
+document.addEventListener('keydown', e => {
+  if(e.target.tagName === 'INPUT') return;
+  if(e.code === 'Space'){
+    e.preventDefault();
+    window.speechSynthesis.cancel();
+  }
+  if(e.key === '1') document.querySelector('[data-tab="letters"]').click();
+  if(e.key === '2') document.querySelector('[data-tab="vocab"]').click();
+  if(e.key === '3') document.querySelector('[data-tab="rules"]').click();
+  if(e.key === 'q' || e.key === 'Q') startQuiz();
+});
+
+/* ============================================================
+   21) التهيئة
+   ============================================================ */
+load();
+buildBoard();
+buildVocabFilters();
+buildVocab();
+buildRules();
+updateProgress();
+
+window.addEventListener('beforeunload', () => window.speechSynthesis.cancel());
+</script>
+</body>
+</html>
