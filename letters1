@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الأحرف الإنكليزية التفاعلية</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #fff;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  h2 {
+    text-align: center;
+    margin: 30px 0 15px;
+    font-size: 1.5rem;
+    color: #ffd54f;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 12px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .letter {
+    background: linear-gradient(145deg, #ffffff, #e0e0e0);
+    color: #1e3c72;
+    border-radius: 14px;
+    padding: 15px 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    user-select: none;
+  }
+  .letter:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+  }
+  .letter:active { transform: scale(0.97); }
+  .letter .char {
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    line-height: 1;
+  }
+  .letter .name {
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 6px;
+    display: block;
+  }
+  .letter.playing {
+    background: linear-gradient(145deg, #ffd54f, #ffb300);
+    color: #1e3c72;
+    animation: pulse 0.6s ease;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+  .rules {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .rule-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(6px);
+  }
+  .rule-card h3 {
+    font-size: 1.1rem;
+    color: #ffd54f;
+    margin-bottom: 8px;
+  }
+  .rule-card p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #e8e8e8;
+  }
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .example {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    color: #fff;
+  }
+  .example:hover { background: rgba(255,213,79,0.35); transform: scale(1.05); }
+  .example:active { transform: scale(0.96); }
+  .example .ar { color: #ffd54f; font-size: 0.85rem; margin-right: 6px; }
+  .tip {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #cfe0ff;
+    margin: 12px 0 20px;
+  }
+  @media (max-width: 480px) {
+    .board { grid-template-columns: repeat(4, 1fr); }
+    .letter .char { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🔤 لوحة الأحرف الإنكليزية التفاعلية</h1>
+<p class="tip">اضغط على أي حرف أو مثال لسماع النطق الصحيح</p>
+
+<div class="board" id="board"></div>
+
+<h2>📚 قواعد لفظ الحروف</h2>
+<div class="rules" id="rules"></div>
+
+<script>
+/* ============ بيانات الأحرف ============ */
+const letters = [
+  { char: 'A', name: 'إيه',   sound: 'A' },
+  { char: 'B', name: 'بي',    sound: 'B' },
+  { char: 'C', name: 'سي',    sound: 'C' },
+  { char: 'D', name: 'دي',    sound: 'D' },
+  { char: 'E', name: 'إي',    sound: 'E' },
+  { char: 'F', name: 'إف',    sound: 'F' },
+  { char: 'G', name: 'جي',    sound: 'G' },
+  { char: 'H', name: 'إتش',   sound: 'H' },
+  { char: 'I', name: 'آي',    sound: 'I' },
+  { char: 'J', name: 'جيه',   sound: 'J' },
+  { char: 'K', name: 'كيه',   sound: 'K' },
+  { char: 'L', name: 'إل',    sound: 'L' },
+  { char: 'M', name: 'إم',    sound: 'M' },
+  { char: 'N', name: 'إن',    sound: 'N' },
+  { char: 'O', name: 'أو',    sound: 'O' },
+  { char: 'P', name: 'بي',    sound: 'P' },
+  { char: 'Q', name: 'كيو',   sound: 'Q' },
+  { char: 'R', name: 'آر',    sound: 'R' },
+  { char: 'S', name: 'إس',    sound: 'S' },
+  { char: 'T', name: 'تي',    sound: 'T' },
+  { char: 'U', name: 'يو',    sound: 'U' },
+  { char: 'V', name: 'في',    sound: 'V' },
+  { char: 'W', name: 'دبليو', sound: 'W' },
+  { char: 'X', name: 'إكس',   sound: 'X' },
+  { char: 'Y', name: 'واي',   sound: 'Y' },
+  { char: 'Z', name: 'زد',    sound: 'Z' }
+];
+
+/* ============ بناء لوحة الأحرف ============ */
+const board = document.getElementById('board');
+letters.forEach(letter => {
+  const div = document.createElement('div');
+  div.className = 'letter';
+  div.innerHTML = `<span class="char">${letter.char}</span><span class="name">${letter.name}</span>`;
+  div.addEventListener('click', () => {
+    speak(letter.sound, 'en-US');
+    div.classList.add('playing');
+    setTimeout(() => div.classList.remove('playing'), 600);
+  });
+  board.appendChild(div);
+});
+
+/* ============ قواعد اللفظ ============ */
+const rulesData = [
+  {
+    title: '1) حرف C — النطق (س) أو (ك)',
+    text: 'يُنطق C مثل (س) عندما يسبق e أو i أو y، ويُنطق (ك) في غير ذلك.',
+    examples: [
+      { word: 'City', ar: 'سيتي (مدينة)' },
+      { word: 'Cat', ar: 'كات (قطة)' }
+    ]
+  },
+  {
+    title: '2) حرف G — النطق (ج) أو (غ)',
+    text: 'يُنطق G مثل (ج) عندما يسبق e أو i أو y، ويُنطق (غ) في غير ذلك (مع استثناءات قليلة).',
+    examples: [
+      { word: 'Giraffe', ar: 'جيراف (زرافة)' },
+      { word: 'Go', ar: 'غو (اذهب)' }
+    ]
+  },
+  {
+    title: '3) حرف Y — حرف صامت أو علة',
+    text: 'يُنطق Y مثل (ي) في بداية الكلمة، ومثل (آي) أو (إي) في نهاية الكلمة.',
+    examples: [
+      { word: 'Yes', ar: 'يس (نعم)' },
+      { word: 'Happy', ar: 'هابي (سعيد)' }
+    ]
+  },
+  {
+    title: '4) حرف W — الصامت',
+    text: 'يُنطق W مثل (و)، لكنه يكون صامتاً (غير منطوق) عندما يسبق حرف R في بعض الكلمات.',
+    examples: [
+      { word: 'Water', ar: 'واتر (ماء)' },
+      { word: 'Write', ar: 'رايت (اكتب)' }
+    ]
+  },
+  {
+    title: '5) حرف H — الصامت',
+    text: 'يُنطق H مثل (ه)، لكنه يكون صامتاً في بعض الكلمات مثل hour و honest.',
+    examples: [
+      { word: 'Hello', ar: 'هيلو (مرحباً)' },
+      { word: 'Hour', ar: 'آور (ساعة)' }
+    ]
+  },
+  {
+    title: '6) حرف K — الصامت',
+    text: 'يُنطق K مثل (ك)، لكنه يكون صامتاً عندما يسبق حرف N في بداية الكلمة.',
+    examples: [
+      { word: 'Key', ar: 'كي (مفتاح)' },
+      { word: 'Know', ar: 'نو (يعرف)' }
+    ]
+  },
+  {
+    title: '7) حرف L — الصامت',
+    text: 'يُنطق L مثل (ل)، لكنه يكون صامتاً في بعض الكلمات مثل walk و talk.',
+    examples: [
+      { word: 'Love', ar: 'لاف (حب)' },
+      { word: 'Walk', ar: 'ووك (يمشي)' }
+    ]
+  },
+  {
+    title: '8) حرف B — الصامت',
+    text: 'يُنطق B مثل (ب)، لكنه يكون صامتاً عندما يأتي بعد حرف M في نهاية الكلمة.',
+    examples: [
+      { word: 'Book', ar: 'بوك (كتاب)' },
+      { word: 'Comb', ar: 'كوم (مشط)' }
+    ]
+  },
+  {
+    title: '9) حرف T — الصامت',
+    text: 'يُنطق T مثل (ت)، لكنه يكون صامتاً في بعض الكلمات مثل listen و castle.',
+    examples: [
+      { word: 'Table', ar: 'تيبل (طاولة)' },
+      { word: 'Listen', ar: 'ليسن (يستمع)' }
+    ]
+  },
+  {
+    title: '10) حرف N — الصامت',
+    text: 'يُنطق N مثل (ن)، لكنه يكون صامتاً عندما يأتي بعد حرف M في نهاية الكلمة.',
+    examples: [
+      { word: 'Name', ar: 'نيم (اسم)' },
+      { word: 'Autumn', ar: 'أوتَم (خريف)' }
+    ]
+  },
+  {
+    title: '11) حرف P — الصامت',
+    text: 'يُنطق P مثل (ب) المهموسة، لكنه يكون صامتاً في بداية بعض الكلمات مثل psychology.',
+    examples: [
+      { word: 'Pen', ar: 'بن (قلم)' },
+      { word: 'Psychology', ar: 'سايكولوجي (علم النفس)' }
+    ]
+  },
+  {
+    title: '12) حرف S — النطق (س) أو (ز)',
+    text: 'يُنطق S مثل (س) عادةً، ومثل (ز) عندما يكون بين حرفين علة أو في نهاية بعض الكلمات.',
+    examples: [
+      { word: 'Sun', ar: 'صن (شمس)' },
+      { word: 'Rose', ar: 'روز (وردة)' }
+    ]
+  },
+  {
+    title: '13) حرف D — الصامت',
+    text: 'يُنطق D مثل (د)، لكنه يكون صامتاً في بعض الكلمات مثل Wednesday و handsome.',
+    examples: [
+      { word: 'Dog', ar: 'دوغ (كلب)' },
+      { word: 'Wednesday', ar: 'وينزدي (الأربعاء)' }
+    ]
+  },
+  {
+    title: '14) حرف R — النطق',
+    text: 'يُنطق R مثل (ر) مرققة، وفي اللهجة الأمريكية يكون خفيفاً في نهاية الكلمة.',
+    examples: [
+      { word: 'Red', ar: 'ريد (أحمر)' },
+      { word: 'Car', ar: 'كار (سيارة)' }
+    ]
+  },
+  {
+    title: '15) حرف O — النطق (أو) أو (آ)',
+    text: 'يُنطق O مثل (أو) في الكلمات المفتوحة، ومثل (آ) في بعض الكلمات.',
+    examples: [
+      { word: 'Go', ar: 'غو (اذهب)' },
+      { word: 'Hot', ar: 'هات (حار)' }
+    ]
+  },
+  {
+    title: '16) حرف U — النطق (يو) أو (أ)',
+    text: 'يُنطق U مثل (يو) في بداية الكلمة أو بعد حرف ساكن، ومثل (أ) في بعض الكلمات.',
+    examples: [
+      { word: 'Umbrella', ar: 'أمبريلا (مظلة)' },
+      { word: 'Cup', ar: 'كاب (كوب)' }
+    ]
+  },
+  {
+    title: '17) حرف A — النطق (إيه) أو (آ)',
+    text: 'يُنطق A مثل (إيه) في الكلمات المفتوحة، ومثل (آ) في الكلمات المغلقة.',
+    examples: [
+      { word: 'Name', ar: 'نيم (اسم)' },
+      { word: 'Cat', ar: 'كات (قطة)' }
+    ]
+  },
+  {
+    title: '18) حرف E — النطق (إي) أو (إ)',
+    text: 'يُنطق E مثل (إي) في الكلمات المفتوحة، ومثل (إ) في الكلمات المغلقة، وقد يكون صامتاً في نهاية الكلمة.',
+    examples: [
+      { word: 'See', ar: 'سي (يرى)' },
+      { word: 'Bed', ar: 'بد (سرير)' }
+    ]
+  },
+  {
+    title: '19) حرف I — النطق (آي) أو (إ)',
+    text: 'يُنطق I مثل (آي) في الكلمات المفتوحة، ومثل (إ) في الكلمات المغلقة.',
+    examples: [
+      { word: 'Time', ar: 'تايم (وقت)' },
+      { word: 'Sit', ar: 'سِت (يجلس)' }
+    ]
+  },
+  {
+    title: '20) تركيبة TH — النطق (ث) أو (ذ)',
+    text: 'تُنطق TH مثل (ث) في الكلمات مثل think، ومثل (ذ) في الكلمات مثل this.',
+    examples: [
+      { word: 'Think', ar: 'ثينك (يفكر)' },
+      { word: 'This', ar: 'ذيس (هذا)' }
+    ]
+  },
+  {
+    title: '21) تركيبة SH — النطق (ش)',
+    text: 'تُنطق SH مثل (ش) في جميع الكلمات.',
+    examples: [
+      { word: 'Ship', ar: 'شيب (سفينة)' },
+      { word: 'She', ar: 'شي (هي)' }
+    ]
+  },
+  {
+    title: '22) تركيبة CH — النطق (تش)',
+    text: 'تُنطق CH مثل (تش) في معظم الكلمات.',
+    examples: [
+      { word: 'Chair', ar: 'تشير (كرسي)' },
+      { word: 'Cheese', ar: 'تشيز (جبن)' }
+    ]
+  },
+  {
+    title: '23) تركيبة PH — النطق (ف)',
+    text: 'تُنطق PH مثل (ف) في الكلمات اليونانية الأصل.',
+    examples: [
+      { word: 'Phone', ar: 'فون (هاتف)' },
+      { word: 'Photo', ar: 'فوتو (صورة)' }
+    ]
+  },
+  {
+    title: '24) تركيبة GH — الصامتة',
+    text: 'تُنطق GH صامتة (غير منطوقة) في معظم الكلمات.',
+    examples: [
+      { word: 'Night', ar: 'نايت (ليل)' },
+      { word: 'Light', ar: 'لايت (ضوء)' }
+    ]
+  }
+];
+
+/* ============ بناء قواعد اللفظ ============ */
+const rulesContainer = document.getElementById('rules');
+rulesData.forEach(rule => {
+  const card = document.createElement('div');
+  card.className = 'rule-card';
+  card.innerHTML = `
+    <h3>${rule.title}</h3>
+    <p>${rule.text}</p>
+    <div class="examples">
+      ${rule.examples.map(ex => `
+        <span class="example" data-word="${ex.word}">
+          ${ex.word} <span class="ar">${ex.ar}</span>
+        </span>
+      `).join('')}
+    </div>
+  `;
+  rulesContainer.appendChild(card);
+});
+
+/* ============ النطق ============ */
+function speak(text, lang = 'en-US') {
+  if (!('speechSynthesis' in window)) {
+    alert('متصفحك لا يدعم النطق الصوتي. جرّب Chrome أو Edge.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang;
+  utter.rate = 0.9;
+  utter.pitch = 1;
+  window.speechSynthesis.speak(utter);
+}
+
+/* ============ أحداث الأمثلة ============ */
+document.querySelectorAll('.example').forEach(el => {
+  el.addEventListener('click', () => {
+    speak(el.dataset.word, 'en-US');
+    el.style.background = 'rgba(255,213,79,0.5)';
+    setTimeout(() => el.style.background = '', 500);
+  });
+});
+</script>
+</body>
+</html>
