@@ -1,0 +1,1184 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تعلّم الحروف الإنجليزية التفاعلي | A–Z</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo (Arabic) & Fredoka/Outfit (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fredoka:wght@500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Fredoka', 'Outfit', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 35px -10px rgba(15, 23, 42, 0.08)',
+            glow: '0 10px 30px -5px rgba(79, 70, 229, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar for horizontal letter tabs */
+    .tabs-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .tabs-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .tabs-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    .tabs-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Smooth transitions & active animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-panel {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.08); opacity: 0; }
+      100% { transform: scale(1.08); opacity: 0; }
+    }
+    .playing-ring::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 3px solid #10b981;
+      animation: pulseRing 1.4s infinite;
+      pointer-events: none;
+    }
+
+    /* SVG handwriting guide styles */
+    .guide-line {
+      stroke-dasharray: 7 7;
+    }
+    .trace-stroke {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+<body class="font-arabic bg-gradient-to-br from-slate-50 via-indigo-50/40 to-sky-50 min-h-screen text-slate-800 selection:bg-indigo-200 selection:text-indigo-900">
+
+  <!-- Toast notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+    <div id="toastContent" class="bg-slate-900 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-xl flex items-center gap-2">
+      <span>🔊</span>
+      <span id="toastText">جاري النطق...</span>
+    </div>
+  </div>
+
+  <!-- Main Wrapper -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur-md rounded-3xl shadow-soft border border-white/80 p-4 sm:p-6 mb-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 text-white flex items-center justify-center shadow-glow font-english text-2xl sm:text-3xl font-bold shrink-0">
+            Aa
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">
+              أكاديمية الحروف الإنجليزية التفاعلية
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+              استمع للنطق الصحيح، تعلّم كتابة الحرف بحركة اليد، واستكشف الأمثلة وقواعد اللفظ
+            </p>
+          </div>
+        </div>
+
+        <!-- Auto-Play & Navigation Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="prevLetterBtn" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-sm transition flex items-center gap-1.5" title="الحرف السابق">
+            <span>السابق</span>
+            <span class="font-english">←</span>
+          </button>
+
+          <button id="autoPlayBtn" class="relative px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:scale-95 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center gap-2">
+            <span id="autoPlayIcon" class="text-base">▶</span>
+            <span id="autoPlayText">تشغيل تلقائي (A–Z)</span>
+          </button>
+
+          <button id="nextLetterBtn" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-sm transition flex items-center gap-1.5" title="الحرف التالي">
+            <span class="font-english">→</span>
+            <span>التالي</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar for Auto-Play -->
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+          <span id="progressLabel">الحرف الحالي: <strong class="text-indigo-600 font-english text-sm">Aa</strong> (1 من 26)</span>
+          <span id="autoPlayStatus" class="font-semibold text-slate-400">الوضع اليدوي</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden" dir="ltr">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 rounded-full transition-all duration-500" style="width: 3.84%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top Navigation / Letter Tabs (LTR Direction) -->
+    <nav class="mb-6 bg-white/85 backdrop-blur-md rounded-3xl shadow-soft border border-white/80 p-3" aria-label="الحروف الإنجليزية">
+      <div id="letterTabs" dir="ltr" class="tabs-scroll flex items-center gap-2 overflow-x-auto pb-2 pt-1 px-1">
+        <!-- Tabs dynamically rendered via JS -->
+      </div>
+    </nav>
+
+    <!-- Main Letter Detail View -->
+    <main id="detailContainer" class="animate-panel space-y-6">
+
+      <!-- Top Grid: Hero Card + Handwriting Canvas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Hero Card: Big Letter & Listen -->
+        <section class="lg:col-span-5 bg-white rounded-3xl shadow-soft border border-slate-100 p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-indigo-50 blur-2xl pointer-events-none"></div>
+          <div class="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-violet-50 blur-2xl pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <span id="letterTypeBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">
+                حرف علة (Vowel)
+              </span>
+              <span id="letterOrderBadge" class="text-xs font-bold text-slate-400 font-english" dir="ltr">#01 / 26</span>
+            </div>
+
+            <!-- Huge Letter Display -->
+            <div class="my-4 py-8 px-4 rounded-3xl bg-gradient-to-br from-slate-50 to-indigo-50/60 border border-indigo-100/70 flex flex-col items-center justify-center text-center">
+              <div dir="ltr" class="font-english font-bold tracking-tight flex items-baseline justify-center gap-3 select-none">
+                <span id="heroUpper" class="text-7xl sm:text-8xl lg:text-9xl text-indigo-600 drop-shadow-sm transition-transform hover:scale-105">A</span>
+                <span id="heroLower" class="text-6xl sm:text-7xl lg:text-8xl text-violet-500 drop-shadow-sm transition-transform hover:scale-105">a</span>
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-center justify-center gap-2" dir="ltr">
+                <span id="heroName" class="px-3 py-1 rounded-xl bg-white shadow-sm border border-slate-100 text-sm font-english font-semibold text-slate-700">
+                  Name: /eɪ/
+                </span>
+                <span id="heroIpa" class="px-3 py-1 rounded-xl bg-indigo-600 text-white shadow-sm text-sm font-outfit font-semibold">
+                  IPA: /eɪ/ · /æ/
+                </span>
+              </div>
+              <p id="heroArabicName" class="mt-3 text-base font-bold text-slate-700">
+                يُنطق اسم الحرف: <span class="text-indigo-600">إيه (A)</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+            <button id="speakLetterBtn" class="py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-sm shadow-glow transition flex items-center justify-center gap-2">
+              <span class="text-lg">🔊</span>
+              <span>نطق الحرف</span>
+            </button>
+            <button id="speakAllExamplesBtn" class="py-3.5 px-4 rounded-2xl bg-violet-50 hover:bg-violet-100 active:scale-95 text-violet-700 border border-violet-200 font-bold text-sm transition flex items-center justify-center gap-2">
+              <span class="text-lg">🗣️</span>
+              <span>نطق الأمثلة الثلاثة</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Interactive Handwriting Animation Card -->
+        <section class="lg:col-span-7 bg-white rounded-3xl shadow-soft border border-slate-100 p-5 sm:p-6 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                <span>✍️</span>
+                <span>تعلّم كتابة الحرف بحركة اليد</span>
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">شاهد حركة القلم خطوة بخطوة على السطور الإنجليزية</p>
+            </div>
+
+            <!-- Mode Selector: Both / Upper / Lower -->
+            <div class="flex items-center bg-slate-100 p-1 rounded-2xl text-xs font-bold">
+              <button data-mode="both" class="mode-btn px-3 py-1.5 rounded-xl bg-white text-indigo-700 shadow-sm transition">كلاهما</button>
+              <button data-mode="upper" class="mode-btn px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 transition">كبير <span class="font-english">A</span></button>
+              <button data-mode="lower" class="mode-btn px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 transition">صغير <span class="font-english">a</span></button>
+            </div>
+          </div>
+
+          <!-- SVG Handwriting Canvas -->
+          <div class="relative w-full bg-gradient-to-b from-amber-50/40 via-white to-sky-50/40 rounded-3xl border-2 border-dashed border-slate-200 overflow-hidden flex items-center justify-center flex-1 min-h-[260px] sm:min-h-[290px]" dir="ltr">
+            <svg id="handwritingSvg" viewBox="0 0 600 280" class="w-full h-full max-h-[300px] select-none">
+              <!-- Notebook Guidelines -->
+              <line x1="25" y1="60" x2="575" y2="60" stroke="#93c5fd" stroke-width="2" />
+              <text x="580" y="64" fill="#60a5fa" font-size="11" font-family="Outfit, sans-serif" font-weight="600">Top</text>
+
+              <line x1="25" y1="135" x2="575" y2="135" stroke="#fca5a5" stroke-width="2" class="guide-line" />
+              <text x="580" y="139" fill="#f87171" font-size="11" font-family="Outfit, sans-serif" font-weight="600">Mid</text>
+
+              <line x1="25" y1="210" x2="575" y2="210" stroke="#93c5fd" stroke-width="2.5" />
+              <text x="580" y="214" fill="#3b82f6" font-size="11" font-family="Outfit, sans-serif" font-weight="600">Base</text>
+
+              <line x1="25" y1="255" x2="575" y2="255" stroke="#cbd5e1" stroke-width="1.5" class="guide-line" />
+
+              <!-- Group for Guide/Ghost Letters -->
+              <g id="ghostGroup"></g>
+
+              <!-- Group for Animated Ink Strokes -->
+              <g id="strokeGroup"></g>
+
+              <!-- Animated Hand / Pen Cursor -->
+              <g id="penCursor" opacity="0" style="pointer-events: none;">
+                <circle r="10" fill="rgba(79, 70, 229, 0.22)" />
+                <circle r="4.5" fill="#4f46e5" />
+                <g transform="translate(-4, -36) rotate(12)">
+                  <text font-size="30" y="28" x="-4" style="filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));">✍️</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Handwriting Controls -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button id="replayAnimBtn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                <span>↻</span>
+                <span>إعادة الكتابة</span>
+              </button>
+              <button id="speedToggleBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                <span>⚡</span>
+                <span id="speedLabel">السرعة: عادية (1x)</span>
+              </button>
+            </div>
+            <span id="animStatusText" class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-full">
+              جاهز للكتابة
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Three Example Words Cards -->
+      <section>
+        <div class="flex items-center justify-between mb-3.5 px-1">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span>📚</span>
+            <span>أمثلة تطبيقية على مواقع الحرف في الكلمة</span>
+          </h2>
+          <span class="text-xs font-semibold text-slate-500 hidden sm:inline">اضغط على أي بطاقة لسماع نطق الكلمة</span>
+        </div>
+
+        <div id="examplesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Cards populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- Rich Pronunciation Guide -->
+      <section class="bg-white rounded-3xl shadow-soft border border-slate-100 p-6 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl shrink-0">
+              🎙️
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                الشرح الوافي لكيفية لفظ الحرف <span id="guideLetterTitle" class="font-english text-indigo-600 mx-1">Aa</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500">مخارج الصوت، وضع اللسان والشفاه، وأهم القواعد الصوتية</p>
+            </div>
+          </div>
+          <span id="guideIpaBadge" dir="ltr" class="self-start sm:self-center px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-outfit font-bold text-sm">
+            /eɪ/ · /æ/
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Card 1: Core Sound & Placement -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-indigo-50/70 to-white border border-indigo-100">
+            <h3 class="text-sm font-extrabold text-indigo-900 mb-2 flex items-center gap-2">
+              <span>👄</span>
+              <span>مخرج الصوت ووضع اللسان والشفاه</span>
+            </h3>
+            <p id="guidePlacement" class="text-sm leading-7 text-slate-700"></p>
+          </div>
+
+          <!-- Card 2: Rules & Variations -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-emerald-50/70 to-white border border-emerald-100">
+            <h3 class="text-sm font-extrabold text-emerald-900 mb-2 flex items-center gap-2">
+              <span>✨</span>
+              <span>أهم قواعد النطق والحالات المختلفة</span>
+            </h3>
+            <p id="guideRules" class="text-sm leading-7 text-slate-700"></p>
+          </div>
+        </div>
+
+        <!-- Extra Tip Bar -->
+        <div class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-start gap-3">
+          <span class="text-xl shrink-0">💡</span>
+          <p id="guideTip" class="text-xs sm:text-sm leading-6 text-slate-600 font-medium"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-8 pb-6 text-center text-xs text-slate-400 font-medium">
+      تطبيق تعليمي تفاعلي لدراسة الحروف الإنجليزية (A–Z) مع دعم النطق الصوتي عبر المتصفح (Web Speech API)
+    </footer>
+  </div>
+
+  <script>
+    // Complete dataset for all 26 English letters (A-Z)
+    const ALPHABET_DATA = [
+      {
+        upper: 'A', lower: 'a', nameAr: 'إيه', type: 'vowel', typeLabel: 'حرف علة (Vowel)',
+        nameIpa: '/eɪ/', ipa: '/eɪ/ · /æ/ · /ɑː/',
+        examples: {
+          start: { word: 'Apple', ar: 'تفاحة', emoji: '🍎', ipa: '/ˈæp.əl/' },
+          middle: { word: 'Cat', ar: 'قطة', emoji: '🐱', ipa: '/kæt/' },
+          end: { word: 'Pizza', ar: 'بيتزا', emoji: '🍕', ipa: '/ˈpiːt.sə/' }
+        },
+        placement: 'للفظ الصوت القصير /æ/ (مثل Apple) افتح فمك جيداً واجعل اللسان منخفضاً وممدوداً للأمام قليلاً مع إخراج هواء صوتي رنان. أما الصوت الطويل /eɪ/ (اسم الحرف مثل Cake) فيبدأ بصوت يشبه الفتحة المائلة ويُغلق تدريجياً نحو الياء الخفيفة.',
+        rules: 'ينطق طويلاً /eɪ/ إذا انتهت الكلمة بحرف e صامت (مثل Make)، أو في المقاطع المفتوحة. وينطق قصيراً /æ/ في الكلمات المغلقة (مثل Cat, Bag). وأحياناً ينطق /ɔː/ قبل حرف L (مثل Ball) أو /ɑː/ قبل R (مثل Car).',
+        tip: 'انتبه للفرق بين A و E؛ في كلمة Bad افتح فمك أكثر من كلمة Bed.'
+      },
+      {
+        upper: 'B', lower: 'b', nameAr: 'بي', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/biː/', ipa: '/b/',
+        examples: {
+          start: { word: 'Ball', ar: 'كرة', emoji: '⚽', ipa: '/bɔːl/' },
+          middle: { word: 'Rabbit', ar: 'أرنب', emoji: '🐰', ipa: '/ˈræb.ɪt/' },
+          end: { word: 'Web', ar: 'شبكة عنكبوت', emoji: '🕸️', ipa: '/web/' }
+        },
+        placement: 'أطبق شفتيك تماماً لمنع خروج الهواء للحظة قصيرة، ثم افتحهما فجأة مع اهتزاز الأحبال الصوتية في الحنجرة لإخراج صوت مجهور يشبه الباء العربية تماماً.',
+        rules: 'يُلفظ الحرف /b/ بوضوح في معظم الكلمات، لكنه يصبح صامتاً (Silent B) في حالتين شهيرتين: عندما يأتي في نهاية الكلمة بعد حرف M (مثل Climb, Lamb, Thumb)، وعندما يأتي قبل حرف T (مثل Doubt, Debt).',
+        tip: 'جرّب وضع يدك على حلقك أثناء نطق B، ستشعر باهتزاز واضح يميزه عن حرف P.'
+      },
+      {
+        upper: 'C', lower: 'c', nameAr: 'سي', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/siː/', ipa: '/k/ · /s/',
+        examples: {
+          start: { word: 'Car', ar: 'سيارة', emoji: '🚗', ipa: '/kɑːr/' },
+          middle: { word: 'Ice', ar: 'ثلج', emoji: '🧊', ipa: '/aɪs/' },
+          end: { word: 'Music', ar: 'موسيقى', emoji: '🎵', ipa: '/ˈmjuː.zɪk/' }
+        },
+        placement: 'لحرف C صوتان رئيسيان: الصوت القوي /k/ (يشبه الكاف) يخرج من مؤخرة اللسان مع سقف الحلق الخلفي، والصوت الناعم /s/ (يشبه السين) يخرج بوضع طرف اللسان قرب الأسنان الأمامية مع دفع هواء مستمر.',
+        rules: 'يُلفظ ناعماً /s/ إذا تبعه أحد الحروف الثلاثة: (e, i, y) مثل City, Center, Cycle. ويُلفظ قوياً /k/ مع باقي الحروف أو في نهاية الكلمة (مثل Cat, Cup, Music). وعند اتحاده مع H في (CH) يُلفظ غالباً /tʃ/ (مثل Chair).',
+        tip: 'تذكّر قاعدة (e, i, y) لأنها هي نفسها التي تحكم نطق حرف G أيضاً.'
+      },
+      {
+        upper: 'D', lower: 'd', nameAr: 'دي', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/diː/', ipa: '/d/',
+        examples: {
+          start: { word: 'Dog', ar: 'كلب', emoji: '🐶', ipa: '/dɒɡ/' },
+          middle: { word: 'Candy', ar: 'حلوى', emoji: '🍬', ipa: '/ˈkæn.di/' },
+          end: { word: 'Bed', ar: 'سرير', emoji: '🛏️', ipa: '/bed/' }
+        },
+        placement: 'ضع طرف لسانك خلف الأسنان العلوية مباشرة على اللثة، احبس الهواء قليلاً ثم أطلقه مع اهتزاز الأحبال الصوتية. يشبه حرف الدال في العربية لكنه يميل قليلاً للّثة العليا.',
+        rules: 'يُلفظ /d/ غالباً، لكنه قد يصبح صامتاً في بعض الكلمات الشائعة مثل (Wednesday, Sandwich, Handsome). كما أن نهاية الماضي (ed) تلفظ /t/ أو /d/ أو /ɪd/ حسب الصوت الذي يسبقها.',
+        tip: 'في اللهجة الأمريكية السريعة، قد يبدو D بين حرفي علة خفيفاً يشبه الراء المرفقة (مثل Water / Ladder).'
+      },
+      {
+        upper: 'E', lower: 'e', nameAr: 'إي', type: 'vowel', typeLabel: 'حرف علة (Vowel)',
+        nameIpa: '/iː/', ipa: '/iː/ · /e/',
+        examples: {
+          start: { word: 'Elephant', ar: 'فيل', emoji: '🐘', ipa: '/ˈel.ɪ.fənt/' },
+          middle: { word: 'Pen', ar: 'قلم حبر', emoji: '🖊️', ipa: '/pen/' },
+          end: { word: 'Tree', ar: 'شجرة', emoji: '🌳', ipa: '/triː/' }
+        },
+        placement: 'الصوت القصير /e/ (مثل Pen) ينطق بفتح الفم فتحاً متوسطاً ورفع وسط اللسان قليلاً. الصوت الطويل /iː/ (مثل Tree) ينطق بتمديد الشفتين قليلاً للجانبين وكأنك تبتسم مع شد عضلات اللسان.',
+        rules: 'ينطق طويلاً /iː/ عندما يتكرر (EE) مثل See أو في المقطع المفتوح (Me, He). ويكون غالباً صامتاً في نهاية الكلمة (Magic E) لكنه يغيّر نطق حرف العلة الذي قبله من قصير إلى طويل (مثل Cap ← Cape).',
+        tip: 'لا تلفظ حرف E الأخير في كلمات مثل Name, Home, Time؛ وظيفته فقط تطويل الحرف الذي يسبقه.'
+      },
+      {
+        upper: 'F', lower: 'f', nameAr: 'إف', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/ef/', ipa: '/f/',
+        examples: {
+          start: { word: 'Fish', ar: 'سمكة', emoji: '🐟', ipa: '/fɪʃ/' },
+          middle: { word: 'Coffee', ar: 'قهوة', emoji: '☕', ipa: '/ˈkɒf.i/' },
+          end: { word: 'Leaf', ar: 'ورقة شجر', emoji: '🍃', ipa: '/liːf/' }
+        },
+        placement: 'المس الشفة السفلى برفق بطرف الأسنان العلوية، ثم ادفع الهواء للخارج بهدوء دون اهتزاز الأحبال الصوتية (صوت مهموس تماماً يشبه الفاء العربية).',
+        rules: 'ينطق /f/ دائماً في الكلمات الإنجليزية، والاستثناء الأشهر هو كلمة (of) حيث يُنطق فيها /v/. كما أن التركيبة (PH) وغالباً (GH) في آخر بعض الكلمات تلفظ /f/ (مثل Phone, Laugh).',
+        tip: 'حرف F هو النظير المهموس لحرف V؛ الفرق الوحيد بينهما هو تشغيل الأحبال الصوتية مع V.'
+      },
+      {
+        upper: 'G', lower: 'g', nameAr: 'جي', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/dʒiː/', ipa: '/ɡ/ · /dʒ/',
+        examples: {
+          start: { word: 'Goat', ar: 'ماعز', emoji: '🐐', ipa: '/ɡəʊt/' },
+          middle: { word: 'Tiger', ar: 'نمر', emoji: '🐯', ipa: '/ˈtaɪ.ɡər/' },
+          end: { word: 'Dog', ar: 'كلب', emoji: '🐕', ipa: '/dɒɡ/' }
+        },
+        placement: 'له صوتان: الصوت القوي /ɡ/ (كالجيم المصرية) يخرج برفع مؤخرة اللسان نحو الحلق الخلفي مع اهتزاز الأحبال الصوتية. والصوت الناعم /dʒ/ (كالجيم المعطشة) يخرج من مقدمة سقف الحلق.',
+        rules: 'غالباً ما يُلفظ ناعماً /dʒ/ إذا تبعه (e, i, y) مثل Giraffe, Giant, Gym (مع استثناءات مثل Girl, Get, Give). ويُلفظ قوياً /ɡ/ مع باقي الحروف وفي نهاية الكلمات. ويكون صامتاً قبل N في أول أو آخر الكلمة (Sign, Gnat).',
+        tip: 'احفظ الاستثناءات الشهيرة التي تكسر القاعدة وتنطق /ɡ/: Get, Give, Girl, Gift.'
+      },
+      {
+        upper: 'H', lower: 'h', nameAr: 'إيتش', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/eɪtʃ/', ipa: '/h/',
+        examples: {
+          start: { word: 'Hat', ar: 'قبعة', emoji: '🎩', ipa: '/hæt/' },
+          middle: { word: 'Whale', ar: 'حوت', emoji: '🐋', ipa: '/weɪl/' },
+          end: { word: 'Fish', ar: 'سمكة (SH)', emoji: '🐠', ipa: '/fɪʃ/' }
+        },
+        placement: 'افتح فمك وأخرج نفساً دافئاً خفيفاً من الحنجرة دون احتكاك أو اهتزاز قوي، تماماً كصوت الهاء الخفيفة أو الزفير السريع عند التدفئة على اليدين.',
+        rules: 'في معظم الكلمات يُلفظ /h/، ولكنه يكون صامتاً في بعض الكلمات مثل (Hour, Honest, Honor, Ghost). كما يشكل ثنائيات صوتية مهمة جداً: CH /tʃ/, SH /ʃ/, TH /θ/ أو /ð/, PH /f/.',
+        tip: 'حرف H في نهاية الكلمات المنفردة غالباً لا ينطق كهاء مستقلة، بل يأتي ضمن تركيبة مثل SH أو CH أو TH.'
+      },
+      {
+        upper: 'I', lower: 'i', nameAr: 'آي', type: 'vowel', typeLabel: 'حرف علة (Vowel)',
+        nameIpa: '/aɪ/', ipa: '/aɪ/ · /ɪ/',
+        examples: {
+          start: { word: 'Ice Cream', ar: 'آيس كريم', emoji: '🍦', ipa: '/ˈaɪs ˌkriːm/' },
+          middle: { word: 'Milk', ar: 'حليب', emoji: '🥛', ipa: '/mɪlk/' },
+          end: { word: 'Kiwi', ar: 'كيوي', emoji: '🥝', ipa: '/ˈkiː.wiː/' }
+        },
+        placement: 'الصوت القصير /ɪ/ (مثل Sit, Milk) هو صوت قصير ومسترخٍ بين الكسرة والفتحة الخفيفة، واللسان مرتفع قليلاً نحو الأمام. الصوت الطويل /aɪ/ (مثل Kite, Ice) يبدأ مفتوحاً ثم يرتفع نحو الياء.',
+        rules: 'ينطق طويلاً /aɪ/ إذا انتهت الكلمة بـ e صامت (مثل Time, Nine) أو قبل (gh) مثل Night. وينطق قصيراً /ɪ/ في المقاطع المغلقة (مثل Big, Fish). ونادراً ما يأتي في آخر الكلمات الإنجليزية الأصلية (غالباً في كلمات مستعارة مثل Kiwi, Taxi).',
+        tip: 'الضمير "I" بمعنى (أنا) يُكتب دائماً بحرف كبير في أي مكان بالجملة ويُنطق /aɪ/.'
+      },
+      {
+        upper: 'J', lower: 'j', nameAr: 'جيه', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/dʒeɪ/', ipa: '/dʒ/',
+        examples: {
+          start: { word: 'Juice', ar: 'عصير', emoji: '🧃', ipa: '/dʒuːs/' },
+          middle: { word: 'Object', ar: 'غرض / شيء', emoji: '📦', ipa: '/ˈɒb.dʒɪkt/' },
+          end: { word: 'Hajj', ar: 'الحج', emoji: '🕋', ipa: '/hædʒ/' }
+        },
+        placement: 'يبدأ بحبس الهواء بطرف اللسان على اللثة العليا تماماً مثل D، ثم يُطلق الهواء مباشرة مع احتكاك خفيف (يشبه الجيم العربية الفصيحة المعطشة) مع اهتزاز الأحبال الصوتية.',
+        rules: 'حرف J ثابت جداً في نطقه ويُلفظ دائماً تقريباً /dʒ/. ونادراً جداً ما ينتهي به أي لفظ إنجليزي أصيل (تُستخدم بدلاً منه GE أو DGE في نهاية الكلمات مثل Bridge و Age).',
+        tip: 'إذا وجدت كلمة إنجليزية تنتهي بصوت /dʒ/ فستكتب غالباً بـ ge أو dge وليس j.'
+      },
+      {
+        upper: 'K', lower: 'k', nameAr: 'كيه', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/keɪ/', ipa: '/k/',
+        examples: {
+          start: { word: 'Key', ar: 'مفتاح', emoji: '🔑', ipa: '/kiː/' },
+          middle: { word: 'Rocket', ar: 'صاروخ', emoji: '🚀', ipa: '/ˈrɒk.ɪt/' },
+          end: { word: 'Book', ar: 'كتاب', emoji: '📖', ipa: '/bʊk/' }
+        },
+        placement: 'ارفع مؤخرة اللسان ليلامس الحلق الخلفي (الحنك اللين)، احبس الهواء ثم أطلقه بسرعة مع دفعة هواء خفيفة (نفخ بسيط) دون اهتزاز الأحبال الصوتية.',
+        rules: 'يُلفظ /k/ دائماً، لكنه يكون صامتاً (Silent K) في بداية الكلمة إذا تبعه حرف N مباشرة مثل: (Knife, Know, Knee, Knock).',
+        tip: 'في بداية الكلمات، حرف K يحمل دفعة هواء أقوى قليلاً من حرف الكاف العربي.'
+      },
+      {
+        upper: 'L', lower: 'l', nameAr: 'إل', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/el/', ipa: '/l/ · /ɫ/',
+        examples: {
+          start: { word: 'Lion', ar: 'أسد', emoji: '🦁', ipa: '/ˈlaɪ.ən/' },
+          middle: { word: 'Cloud', ar: 'سحابة', emoji: '☁️', ipa: '/klaʊd/' },
+          end: { word: 'Bell', ar: 'جرس', emoji: '🔔', ipa: '/bel/' }
+        },
+        placement: 'المس طرف اللسان اللثة خلف الأسنان العلوية، واسمح للهواء والاهتزاز الصوتي بالمرور من جانبي اللسان. في بداية الكلمة يكون "خفيفاً" (Light L)، وفي نهاية الكلمة يكون "ثقيلاً/مفخماً" (Dark L).',
+        rules: 'يكون حرف L صامتاً في عدة كلمات شهيرة مثل: (Walk, Talk, Half, Calm, Could, Would, Should). انتبه لعدم لفظه في هذه الكلمات.',
+        tip: 'جرّب مقارنة نطق L في كلمة Light (خفيفة) وكلمة Ball (مفخمة ومقعّرة قليلاً).'
+      },
+      {
+        upper: 'M', lower: 'm', nameAr: 'إم', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/em/', ipa: '/m/',
+        examples: {
+          start: { word: 'Moon', ar: 'قمر', emoji: '🌙', ipa: '/muːn/' },
+          middle: { word: 'Lemon', ar: 'ليمون', emoji: '🍋', ipa: '/ˈlem.ən/' },
+          end: { word: 'Drum', ar: 'طبل', emoji: '🥁', ipa: '/drʌm/' }
+        },
+        placement: 'أطبق شفتيك تماماً مع إخراج الصوت المجهور من الأنف (صوت أنفي/غنّة)، يشبه حرف الميم في اللغة العربية تماماً.',
+        rules: 'حرف M من أكثر الحروف استقراراً في اللغة الإنجليزية، يُلفظ /m/ دائماً أينما وقع في الكلمة (بداية أو وسط أو نهاية).',
+        tip: 'إذا أردت التأكد من صحة نطق M، أغلق أنفك بلطف أثناء نطقه وستجد أن الصوت يتوقف!'
+      },
+      {
+        upper: 'N', lower: 'n', nameAr: 'إن', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/en/', ipa: '/n/ · /ŋ/',
+        examples: {
+          start: { word: 'Nest', ar: 'عش', emoji: '🪺', ipa: '/nest/' },
+          middle: { word: 'Pencil', ar: 'قلم رصاص', emoji: '✏️', ipa: '/ˈpen.səl/' },
+          end: { word: 'Sun', ar: 'شمس', emoji: '☀️', ipa: '/sʌn/' }
+        },
+        placement: 'ضع طرف اللسان خلف الأسنان العلوية على اللثة، وأخرج الصوت المجهور عبر الأنف (يشبه النون العربية).',
+        rules: 'عندما يأتي N قبل G أو K في نهاية المقطع مثل (Sing, Think)، يتحول نطقه إلى صوت أنفي خلفي /ŋ/. ويكون حرف N صامتاً في نهاية الكلمة إذا سبقه M مباشرة مثل: (Autumn, Column).',
+        tip: 'في تركيبة NG مثل Singing، لا تضغط على حرف G بقوة، بل اجعل الصوت ناعماً من الأنف.'
+      },
+      {
+        upper: 'O', lower: 'o', nameAr: 'أو', type: 'vowel', typeLabel: 'حرف علة (Vowel)',
+        nameIpa: '/əʊ/', ipa: '/əʊ/ · /ɒ/ · /ɔː/',
+        examples: {
+          start: { word: 'Orange', ar: 'برتقالة', emoji: '🍊', ipa: '/ˈɒr.ɪndʒ/' },
+          middle: { word: 'Frog', ar: 'ضفدع', emoji: '🐸', ipa: '/frɒɡ/' },
+          end: { word: 'Mango', ar: 'مانجو', emoji: '🥭', ipa: '/ˈmæŋ.ɡəʊ/' }
+        },
+        placement: 'للصوت الطويل /oʊ/ (أو /əʊ/) ضمّ شفتيك على شكل دائرة واضحة وتراجع بلسانك للخلف. للصوت القصير /ɒ/ (أو /ɑː/ أمريكياً مثل Hot) افتح فمك أكثر مع تدوير خفيف للشفتين.',
+        rules: 'ينطق طويلاً إذا انتهت الكلمة بـ e صامت (مثل Home, Bone) أو في نهاية الكلمات (Go, Mango). ويأتي في تركيبات مهمة مثل OO (تُلفظ طويلاً في Moon أو قصيراً في Book).',
+        tip: 'تدرب على تدوير شفتيك بوضوح عند نطق اسم الحرف O حتى لا يختلط بصوت A.'
+      },
+      {
+        upper: 'P', lower: 'p', nameAr: 'بي (مهموس)', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/piː/', ipa: '/p/',
+        examples: {
+          start: { word: 'Panda', ar: 'باندا', emoji: '🐼', ipa: '/ˈpæn.də/' },
+          middle: { word: 'Apple', ar: 'تفاحة', emoji: '🍎', ipa: '/ˈæp.əl/' },
+          end: { word: 'Cup', ar: 'كوب', emoji: '☕', ipa: '/kʌp/' }
+        },
+        placement: 'أطبق شفتيك تماماً ثم أطلقهما باندفاع هوائي واضح (نفخة هواء قوية) دون أي اهتزاز في الأحبال الصوتية. لا يوجد هذا الصوت بهذا الشكل في العربية الفصحى.',
+        rules: 'يكون حرف P صامتاً في بداية الكلمات اليونانية قبل S أو N أو T مثل: (Psychology, Pneumonia). وعندما يتحد مع H في (PH) يُلفظ /f/ مثل (Phone, Photo).',
+        tip: 'اختبار الورقة: ضع ورقة خفيفة أمام فمك؛ عند نطق P يجب أن تتحرك الورقة بقوة، وعند نطق B لا تتحرك تقريباً.'
+      },
+      {
+        upper: 'Q', lower: 'q', nameAr: 'كيو', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/kjuː/', ipa: '/kw/',
+        examples: {
+          start: { word: 'Queen', ar: 'ملكة', emoji: '👑', ipa: '/kwiːn/' },
+          middle: { word: 'Square', ar: 'مربع', emoji: '🟦', ipa: '/skweər/' },
+          end: { word: 'Iraq', ar: 'العراق', emoji: '🌍', ipa: '/ɪˈrɑːk/' }
+        },
+        placement: 'يُلفظ الحرف Q مدمجاً مع U بصوت /kw/؛ يبدأ من مؤخرة اللسان (مثل K) وينتقل فوراً إلى ضم الشفتين السريع (مثل W).',
+        rules: 'في اللغة الإنجليزية يرافق الحرف U حرف Q دائماً تقريباً (مثل Quick, Question, Quiet). وفي كلمات قليلة يُلفظ /k/ فقط (مثل Unique, Mosque).',
+        tip: 'كلما رأيت Q في كلمة إنجليزية، توقع أن يكون الحرف الذي بعده هو U بنسبة 99%.'
+      },
+      {
+        upper: 'R', lower: 'r', nameAr: 'آر', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/ɑːr/', ipa: '/r/',
+        examples: {
+          start: { word: 'Rainbow', ar: 'قوس قزح', emoji: '🌈', ipa: '/ˈreɪn.bəʊ/' },
+          middle: { word: 'Carrot', ar: 'جزرة', emoji: '🥕', ipa: '/ˈkær.ət/' },
+          end: { word: 'Star', ar: 'نجمة', emoji: '⭐', ipa: '/stɑːr/' }
+        },
+        placement: 'انتبه: الراء الإنجليزية تختلف عن العربية! لا تجعل طرف اللسان يلمس سقف الحلق أو يتكرر، بل قوّس لسانك للخلف قليلاً في منتصف الفم دون تلامس مع تدوير خفيف للشفتين.',
+        rules: 'في اللهجة الأمريكية يُلفظ حرف R دائماً أينما كان. أما في اللهجة البريطانية القياسية فلا يُلفظ إذا جاء في نهاية الكلمة أو قبل حرف ساكن ما لم يتبعه صوت علة (مثل Car تُلفظ /kɑː/).',
+        tip: 'تجنب تكرير حرف R مثل الراء العربية المشددة؛ فقط اجعل اللسان معلقاً بالداخل مع تدوير الشفتين.'
+      },
+      {
+        upper: 'S', lower: 's', nameAr: 'إس', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/es/', ipa: '/s/ · /z/',
+        examples: {
+          start: { word: 'Sun', ar: 'شمس', emoji: '☀️', ipa: '/sʌn/' },
+          middle: { word: 'Desk', ar: 'مكتب', emoji: '🪑', ipa: '/desk/' },
+          end: { word: 'Bus', ar: 'حافلة', emoji: '🚌', ipa: '/bʌs/' }
+        },
+        placement: 'قرّب طرف اللسان من اللثة خلف الأسنان العلوية مع إطباق شبه كامل للأسنان ودفع تيار هواء مستمر وحاد (صوت صفير مهموس يشبه السين العربية).',
+        rules: 'أحياناً يُلفظ حرف S مثل حرف Z (/z/) خاصة إذا وقع بين حرفي علة (مثل Rose, Music) أو في نهاية الجمع بعد صوت مجهور (مثل Dogs). ويكون صامتاً في كلمة (Island).',
+        tip: 'عند اتحاد S مع H في (SH) ينتج صوت الشين العربية /ʃ/ مثل (Ship, Shop).'
+      },
+      {
+        upper: 'T', lower: 't', nameAr: 'تي', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/tiː/', ipa: '/t/',
+        examples: {
+          start: { word: 'Tiger', ar: 'نمر', emoji: '🐯', ipa: '/ˈtaɪ.ɡər/' },
+          middle: { word: 'Water', ar: 'ماء', emoji: '💧', ipa: '/ˈwɔː.tər/' },
+          end: { word: 'Hat', ar: 'قبعة', emoji: '🧢', ipa: '/hæt/' }
+        },
+        placement: 'ضع طرف اللسان على اللثة خلف الأسنان العلوية، احبس الهواء ثم أطلقه بدفعة واضحة مع نفخة هواء خفيفة (مهموسة، بدون اهتزاز الأحبال الصوتية).',
+        rules: 'يُلفظ /t/ في بداية الكلمات. في اللهجة الأمريكية، إذا جاء T بين حرفي علة (مثل Water, City) فإنه يُنطق كـ D خفيفة جداً (Flap T). ويكون صامتاً في بعض الكلمات مثل (Listen, Castle).',
+        tip: 'عند اتحاد T مع H ينتج إما صوت الثاء /θ/ (Think) أو الذال /ð/ (This).'
+      },
+      {
+        upper: 'U', lower: 'u', nameAr: 'يو', type: 'vowel', typeLabel: 'حرف علة (Vowel)',
+        nameIpa: '/juː/', ipa: '/juː/ · /ʌ/ · /ʊ/',
+        examples: {
+          start: { word: 'Umbrella', ar: 'مظلة', emoji: '☂️', ipa: '/ʌmˈbrel.ə/' },
+          middle: { word: 'Cup', ar: 'كوب', emoji: '🥤', ipa: '/kʌp/' },
+          end: { word: 'Menu', ar: 'قائمة طعام', emoji: '📋', ipa: '/ˈmen.juː/' }
+        },
+        placement: 'للصوت القصير /ʌ/ (مثل Cup, Sun) أرخِ فمك ولسانك تماماً في الوسط واخرج صوتاً قصيراً يشبه الفتحة المفخمة قليلاً. وللصوت الطويل /juː/ ابدأ بياء خفيفة ثم ضم شفتيك للأمام.',
+        rules: 'ينطق قصيراً /ʌ/ في الكلمات المغلقة (Bus, Run). وينطق طويلاً /juː/ مع e الصامتة في النهاية (Cute, Use) أو /uː/ (Blue, Ruler). كما يُلفظ /ʊ/ في كلمات مثل (Put, Push).',
+        tip: 'حرف U في أول الكلمة قد يبدأ بصوت ساكن /j/ كما في University، لذا نستخدم معها (a) وليس (an).'
+      },
+      {
+        upper: 'V', lower: 'v', nameAr: 'في', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/viː/', ipa: '/v/',
+        examples: {
+          start: { word: 'Violin', ar: 'كمان', emoji: '🎻', ipa: '/ˌvaɪ.əˈlɪn/' },
+          middle: { word: 'River', ar: 'نهر', emoji: '🏞️', ipa: '/ˈrɪv.ər/' },
+          end: { word: 'Love', ar: 'حب', emoji: '❤️', ipa: '/lʌv/' }
+        },
+        placement: 'نفس مخرج حرف F تماماً: ضع الأسنان العلوية بلطف على الشفة السفلى، لكن هذه المرة شغّل الأحبال الصوتية وأخرج اهتزازاً واضحاً مع الهواء.',
+        rules: 'يُلفظ /v/ دائماً بثبات. وتذكر قاعدة إملائية لطيفة: الكلمات الإنجليزية لا تنتهي بحرف V وحده غالباً، بل يُضاف بعدها حرف E صامت (مثل Have, Give, Love).',
+        tip: 'تأكد من عدم خلط V مع F؛ كلمة Fan تعني مروحة بينما Van تعني شاحنة صغيرة.'
+      },
+      {
+        upper: 'W', lower: 'w', nameAr: 'دبليو', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/ˈdʌb.əl.juː/', ipa: '/w/',
+        examples: {
+          start: { word: 'Watch', ar: 'ساعة يد', emoji: '⌚', ipa: '/wɒtʃ/' },
+          middle: { word: 'Flower', ar: 'زهرة', emoji: '🌸', ipa: '/ˈflaʊ.ər/' },
+          end: { word: 'Snow', ar: 'ثلج', emoji: '❄️', ipa: '/snəʊ/' }
+        },
+        placement: 'ضمّ شفتيك للأمام على شكل دائرة صغيرة جداً كما لو كنت ستُقبّل أو تنطق ضمة، ثم افتحهما فوراً نحو الحرف المتحرك التالي (يشبه الواو العربية).',
+        rules: 'يكون حرف W صامتاً تماماً في بداية الكلمة إذا تبعه حرف R مباشرة مثل: (Write, Wrong, Wrap)، وكذلك في كلمات مثل (Two, Who, Answer). وفي نهاية الكلمة مثل (Snow) يُعدّ جزءاً من صوت العلة.',
+        tip: 'اسم الحرف يعني حرفياً Double U (يو مزدوجة) لأن شكله يشبه حرفي U أو V متلاصقين.'
+      },
+      {
+        upper: 'X', lower: 'x', nameAr: 'إكس', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/eks/', ipa: '/ks/ · /ɡz/ · /z/',
+        examples: {
+          start: { word: 'Xylophone', ar: 'إكسيليفون', emoji: '🎼', ipa: '/ˈzaɪ.lə.fəʊn/' },
+          middle: { word: 'Sixteen', ar: 'ستة عشر', emoji: '🔢', ipa: '/ˌsɪkˈstiːn/' },
+          end: { word: 'Box', ar: 'صندوق', emoji: '📦', ipa: '/bɒks/' }
+        },
+        placement: 'حرف X يجمع صوتين في آن واحد: /ks/ (كاف ثم سين متتابعتين بسرعة) كما في Box و Six.',
+        rules: 'في وسط الكلمات ونهايتها يُلفظ غالباً /ks/. وإذا جاء في بداية المقطع المشدد بعد e (مثل Exam, Example) يُلفظ /ɡz/. أما إذا جاء في بداية الكلمة مباشرة (مثل Xylophone) فيُلفظ مثل حرف Z (/z/).',
+        tip: 'X هو الحرف الوحيد في الإنجليزية الذي يمثل صوتين ساكنين معاً في أبسط صوره.'
+      },
+      {
+        upper: 'Y', lower: 'y', nameAr: 'واي', type: 'semi-vowel', typeLabel: 'شبه علة (Semi-vowel)',
+        nameIpa: '/waɪ/', ipa: '/j/ · /aɪ/ · /i/',
+        examples: {
+          start: { word: 'Yellow', ar: 'أصفر', emoji: '💛', ipa: '/ˈjel.əʊ/' },
+          middle: { word: 'Bicycle', ar: 'دراجة', emoji: '🚲', ipa: '/ˈbaɪ.sɪ.kəl/' },
+          end: { word: 'Happy', ar: 'سعيد', emoji: '😊', ipa: '/ˈhæp.i/' }
+        },
+        placement: 'عندما يعمل كحرف ساكن في بداية الكلمة (مثل Yellow) يُلفظ /j/ مثل الياء العربية. وعندما يعمل كحرف علة في الوسط أو النهاية يكون نطقه كسرة طويلة /i/ أو مداً /aɪ/.',
+        rules: 'في بداية الكلمة: /j/ (Yes, You). في نهاية الكلمات القصيرة ذات المقطع الواحد: /aɪ/ (Fly, Sky, My). في نهاية الكلمات الطويلة: /i/ (Happy, Baby, City).',
+        tip: 'يُطلق على حرف Y أحياناً اسم "حرف العلة المتخفي" لأنه ينقذ الكلمات التي لا تحتوي على a, e, i, o, u.'
+      },
+      {
+        upper: 'Z', lower: 'z', nameAr: 'زي / زِد', type: 'consonant', typeLabel: 'حرف ساكن (Consonant)',
+        nameIpa: '/ziː/ · /zed/', ipa: '/z/',
+        examples: {
+          start: { word: 'Zebra', ar: 'حمار وحشي', emoji: '🦓', ipa: '/ˈzeb.rə/' },
+          middle: { word: 'Pizza', ar: 'بيتزا', emoji: '🍕', ipa: '/ˈpiːt.sə/' },
+          end: { word: 'Quiz', ar: 'اختبار قصير', emoji: '❓', ipa: '/kwɪz/' }
+        },
+        placement: 'نفس مخرج حرف S تماماً (طرف اللسان خلف الأسنان مع تيار هواء مستمر)، لكن مع تشغيل الأحبال الصوتية لإنتاج صوت أزيز واضح يشبه طنين النحلة أو حرف الزاي العربية.',
+        rules: 'يُلفظ الحرف /z/ بثبات شديد أينما وقع في الكلمة. وفي الإنجليزية الأمريكية يُسمى الحرف (Zee /ziː/) بينما في البريطانية يُسمى (Zed /zed/).',
+        tip: 'لتشعر بالفرق بين S و Z، ضع أصابعك على حلقك وانطق Sssss ثم Zzzzz.'
+      }
+    ];
+
+    // Stroke paths for clean, realistic handwriting animation in SVG coordinates (viewBox 600x280)
+    // Uppercase centered around x=190 (y: 60..210), Lowercase centered around x=410 (y: 60..255)
+    // Paths are scaled nicely inside each slot.
+    const STROKE_PATHS = {
+      A: ['M 140 210 L 195 60', 'M 195 60 L 250 210', 'M 159 158 L 231 158'],
+      a: ['M 442 152 C 425 130, 376 132, 376 172 C 376 212, 425 215, 442 192', 'M 442 135 L 442 210'],
+      B: ['M 155 60 L 155 210', 'M 155 60 L 212 60 C 245 60, 245 130, 210 132 L 155 132', 'M 155 132 L 218 132 C 254 132, 254 210, 215 210 L 155 210'],
+      b: ['M 380 60 L 380 210', 'M 380 154 C 398 128, 450 132, 450 172 C 450 212, 398 216, 380 190'],
+      C: ['M 244 84 C 218 52, 145 58, 145 135 C 145 212, 218 218, 244 186'],
+      c: ['M 442 150 C 422 128, 376 134, 376 172 C 376 210, 422 216, 442 194'],
+      D: ['M 155 60 L 155 210', 'M 155 60 L 195 60 C 255 60, 255 210, 195 210 L 155 210'],
+      d: ['M 445 60 L 445 210', 'M 445 154 C 426 128, 374 132, 374 172 C 374 212, 426 216, 445 190'],
+      E: ['M 240 60 L 155 60 L 155 210 L 242 210', 'M 155 135 L 228 135'],
+      e: ['M 376 172 L 446 172 C 446 132, 376 126, 376 172 C 376 216, 434 216, 446 196'],
+      F: ['M 240 60 L 155 60 L 155 210', 'M 155 135 L 226 135'],
+      f: ['M 438 76 C 428 56, 398 58, 398 86 L 398 210', 'M 374 135 L 430 135'],
+      G: ['M 242 82 C 218 52, 145 58, 145 135 C 145 212, 224 220, 246 184 L 246 142 L 200 142'],
+      g: ['M 444 152 C 424 128, 376 132, 376 172 C 376 210, 424 214, 444 190', 'M 444 135 L 444 222 C 444 256, 390 258, 378 238'],
+      H: ['M 152 60 L 152 210', 'M 242 60 L 242 210', 'M 152 135 L 242 135'],
+      h: ['M 380 60 L 380 210', 'M 380 162 C 392 130, 444 128, 444 168 L 444 210'],
+      I: ['M 162 60 L 232 60', 'M 197 60 L 197 210', 'M 162 210 L 232 210'],
+      i: ['M 412 135 L 412 210', 'M 412 96 L 412 102'],
+      J: ['M 168 60 L 244 60', 'M 218 60 L 218 174 C 218 218, 152 218, 148 180'],
+      j: ['M 424 135 L 424 224 C 424 256, 384 256, 374 238', 'M 424 96 L 424 102'],
+      K: ['M 154 60 L 154 210', 'M 242 60 L 156 142', 'M 176 123 L 244 210'],
+      k: ['M 384 60 L 384 210', 'M 442 135 L 386 176', 'M 402 164 L 444 210'],
+      L: ['M 158 60 L 158 210 L 240 210'],
+      l: ['M 412 60 L 412 210'],
+      M: ['M 138 210 L 148 60 L 197 162 L 246 60 L 256 210'],
+      m: ['M 358 135 L 358 210', 'M 358 158 C 368 128, 412 128, 412 162 L 412 210', 'M 412 158 C 422 128, 466 128, 466 162 L 466 210'],
+      N: ['M 152 210 L 152 60 L 242 210 L 242 60'],
+      n: ['M 380 135 L 380 210', 'M 380 160 C 392 128, 444 128, 444 168 L 444 210'],
+      O: ['M 197 60 C 138 60, 138 210, 197 210 C 256 210, 256 60, 197 60 Z'],
+      o: ['M 412 135 C 368 135, 368 210, 412 210 C 456 210, 456 135, 412 135 Z'],
+      P: ['M 155 60 L 155 210', 'M 155 60 L 210 60 C 250 60, 250 136, 210 136 L 155 136'],
+      p: ['M 380 135 L 380 252', 'M 380 154 C 398 128, 450 132, 450 172 C 450 212, 398 216, 380 190'],
+      Q: ['M 197 60 C 138 60, 138 210, 197 210 C 256 210, 256 60, 197 60 Z', 'M 208 168 L 250 216'],
+      q: ['M 444 152 C 424 128, 376 132, 376 172 C 376 212, 424 216, 444 190', 'M 444 135 L 444 252'],
+      R: ['M 155 60 L 155 210', 'M 155 60 L 210 60 C 248 60, 248 135, 210 135 L 155 135', 'M 198 135 L 244 210'],
+      r: ['M 386 135 L 386 210', 'M 386 164 C 396 134, 426 130, 442 142'],
+      S: ['M 238 82 C 218 52, 152 58, 154 98 C 156 134, 242 132, 242 174 C 242 214, 172 220, 148 188'],
+      s: ['M 440 150 C 426 128, 380 132, 382 156 C 384 176, 444 172, 444 194 C 444 214, 396 218, 378 198'],
+      T: ['M 142 60 L 252 60', 'M 197 60 L 197 210'],
+      t: ['M 412 80 L 412 192 C 412 212, 434 214, 444 202', 'M 384 135 L 438 135'],
+      U: ['M 150 60 L 150 158 C 150 220, 244 220, 244 158 L 244 60'],
+      u: ['M 380 135 L 380 182 C 380 218, 442 218, 442 182', 'M 442 135 L 442 210'],
+      V: ['M 142 60 L 197 210 L 252 60'],
+      v: ['M 374 135 L 412 210 L 450 135'],
+      W: ['M 128 60 L 160 210 L 197 110 L 234 210 L 266 60'],
+      w: ['M 358 135 L 382 210 L 412 148 L 442 210 L 466 135'],
+      X: ['M 146 60 L 248 210', 'M 248 60 L 146 210'],
+      x: ['M 378 135 L 446 210', 'M 446 135 L 378 210'],
+      Y: ['M 144 60 L 197 136', 'M 250 60 L 197 136', 'M 197 136 L 197 210'],
+      y: ['M 378 135 L 412 206', 'M 446 135 L 392 252'],
+      Z: ['M 148 60 L 246 60 L 148 210 L 248 210'],
+      z: ['M 378 135 L 446 135 L 378 210 L 448 210']
+    };
+
+    // Application State
+    let currentIndex = 0;
+    let drawMode = 'both'; // 'both' | 'upper' | 'lower'
+    let animSpeed = 1; // 1 | 1.6 | 0.6
+    let animFrameId = null;
+    let isAutoPlaying = false;
+    let autoPlayTimer = null;
+
+    // DOM Elements
+    const letterTabsEl = document.getElementById('letterTabs');
+    const detailContainer = document.getElementById('detailContainer');
+    const heroUpper = document.getElementById('heroUpper');
+    const heroLower = document.getElementById('heroLower');
+    const heroName = document.getElementById('heroName');
+    const heroIpa = document.getElementById('heroIpa');
+    const heroArabicName = document.getElementById('heroArabicName');
+    const letterTypeBadge = document.getElementById('letterTypeBadge');
+    const letterOrderBadge = document.getElementById('letterOrderBadge');
+    const examplesGrid = document.getElementById('examplesGrid');
+    const guideLetterTitle = document.getElementById('guideLetterTitle');
+    const guideIpaBadge = document.getElementById('guideIpaBadge');
+    const guidePlacement = document.getElementById('guidePlacement');
+    const guideRules = document.getElementById('guideRules');
+    const guideTip = document.getElementById('guideTip');
+    const progressBar = document.getElementById('progressBar');
+    const progressLabel = document.getElementById('progressLabel');
+    const autoPlayStatus = document.getElementById('autoPlayStatus');
+    const autoPlayBtn = document.getElementById('autoPlayBtn');
+    const autoPlayIcon = document.getElementById('autoPlayIcon');
+    const autoPlayText = document.getElementById('autoPlayText');
+    const ghostGroup = document.getElementById('ghostGroup');
+    const strokeGroup = document.getElementById('strokeGroup');
+    const penCursor = document.getElementById('penCursor');
+    const animStatusText = document.getElementById('animStatusText');
+    const speedLabel = document.getElementById('speedLabel');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    // Toast Notification helper
+    let toastTimeout = null;
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    // Speech Synthesis helper (Web Speech API)
+    function speakText(text, rate = 0.88, onEnd = null) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('المتصفح لا يدعم النطق الصوتي');
+          if (onEnd) onEnd();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = rate;
+        utterance.pitch = 1;
+        // Prefer an English US voice if available
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en'));
+        if (enVoice) utterance.voice = enVoice;
+
+        utterance.onend = () => {
+          if (onEnd) onEnd();
+        };
+        utterance.onerror = () => {
+          if (onEnd) onEnd();
+        };
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        console.error('Speech error:', e);
+        if (onEnd) onEnd();
+      }
+    }
+
+    // Highlight target letter in an English word
+    function highlightLetterInWord(word, targetUpper, position) {
+      const targetLower = targetUpper.toLowerCase();
+      let highlighted = false;
+      const chars = word.split('');
+      return chars.map((ch, idx) => {
+        const match = ch.toLowerCase() === targetLower;
+        let shouldHighlight = false;
+        if (match && !highlighted) {
+          if (position === 'start' && idx === 0) shouldHighlight = true;
+          else if (position === 'end' && idx === chars.length - 1) shouldHighlight = true;
+          else if (position === 'middle' && idx > 0 && idx < chars.length - 1) shouldHighlight = true;
+          else if (position === 'middle') shouldHighlight = true;
+        }
+        if (shouldHighlight) {
+          highlighted = true;
+          return `<span class="text-rose-600 bg-rose-50 px-0.5 rounded-md underline decoration-rose-400 decoration-2 underline-offset-4">${ch}</span>`;
+        }
+        return ch;
+      }).join('');
+    }
+
+    // Render all 26 top tabs (LTR)
+    function renderTabs() {
+      letterTabsEl.innerHTML = ALPHABET_DATA.map((item, idx) => {
+        const isActive = idx === currentIndex;
+        const isVowel = item.type === 'vowel';
+        const baseClasses = 'shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl font-english font-bold text-base sm:text-lg transition-all duration-200 flex items-center justify-center border select-none active:scale-95';
+        const activeClasses = isActive
+          ? 'bg-gradient-to-tr from-indigo-600 to-violet-600 text-white border-indigo-600 shadow-glow scale-105'
+          : isVowel
+            ? 'bg-amber-50/70 text-amber-800 border-amber-200/80 hover:bg-amber-100'
+            : 'bg-slate-50 text-slate-700 border-slate-200/80 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200';
+        return `
+          <button
+            data-index="${idx}"
+            class="${baseClasses} ${activeClasses}"
+            aria-label="حرف ${item.upper}"
+          >
+            ${item.upper}${item.lower}
+          </button>
+        `;
+      }).join('');
+
+      // Attach listeners
+      letterTabsEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopAutoPlay();
+          selectLetter(parseInt(btn.dataset.index, 10), true);
+        });
+      });
+
+      // Scroll active tab into view smoothly
+      const activeBtn = letterTabsEl.querySelector(`[data-index="${currentIndex}"]`);
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    // Render the Detail View for the current letter
+    function selectLetter(index, autoSpeak = false) {
+      currentIndex = (index + ALPHABET_DATA.length) % ALPHABET_DATA.length;
+      const item = ALPHABET_DATA[currentIndex];
+
+      // Refresh tabs highlight
+      renderTabs();
+
+      // Re-trigger gentle panel animation
+      detailContainer.classList.remove('animate-panel');
+      void detailContainer.offsetWidth;
+      detailContainer.classList.add('animate-panel');
+
+      // Progress bar
+      const pct = ((currentIndex + 1) / ALPHABET_DATA.length) * 100;
+      progressBar.style.width = `${pct}%`;
+      progressLabel.innerHTML = `الحرف الحالي: <strong class="text-indigo-600 font-english text-sm">${item.upper}${item.lower}</strong> (${currentIndex + 1} من 26)`;
+
+      // Hero card
+      heroUpper.textContent = item.upper;
+      heroLower.textContent = item.lower;
+      heroName.textContent = `Name: ${item.nameIpa}`;
+      heroIpa.textContent = `IPA: ${item.ipa}`;
+      heroArabicName.innerHTML = `يُنطق اسم الحرف: <span class="text-indigo-600">${item.nameAr} (${item.upper})</span>`;
+      letterOrderBadge.textContent = `#${String(currentIndex + 1).padStart(2, '0')} / 26`;
+
+      // Type badge styling
+      letterTypeBadge.textContent = item.typeLabel;
+      if (item.type === 'vowel') {
+        letterTypeBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+      } else if (item.type === 'semi-vowel') {
+        letterTypeBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-fuchsia-100 text-fuchsia-800';
+      } else {
+        letterTypeBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700';
+      }
+
+      // Example Cards
+      const cardConfigs = [
+        { key: 'start', title: 'كلمة تبدأ بالحرف', badge: 'بداية الكلمة', badgeColor: 'bg-emerald-100 text-emerald-700', border: 'hover:border-emerald-300' },
+        { key: 'middle', title: 'كلمة في وسطها الحرف', badge: 'وسط الكلمة', badgeColor: 'bg-sky-100 text-sky-700', border: 'hover:border-sky-300' },
+        { key: 'end', title: 'كلمة في آخرها الحرف', badge: 'نهاية الكلمة', badgeColor: 'bg-violet-100 text-violet-700', border: 'hover:border-violet-300' }
+      ];
+
+      examplesGrid.innerHTML = cardConfigs.map(cfg => {
+        const ex = item.examples[cfg.key];
+        const highlightedWord = highlightLetterInWord(ex.word, item.upper, cfg.key);
+        return `
+          <div class="example-card group bg-white rounded-3xl shadow-soft border border-slate-100 ${cfg.border} p-5 transition-all duration-200 hover:-translate-y-1 cursor-pointer flex flex-col justify-between" data-word="${ex.word}">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${cfg.badgeColor}">${cfg.badge}</span>
+              <span class="w-9 h-9 rounded-xl bg-slate-50 group-hover:bg-indigo-600 group-hover:text-white text-slate-600 flex items-center justify-center transition text-base" title="استمع للكلمة">🔊</span>
+            </div>
+
+            <div class="flex items-center gap-4 my-2">
+              <div class="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 transition-transform">
+                ${ex.emoji}
+              </div>
+              <div class="min-w-0">
+                <div dir="ltr" class="font-english text-2xl sm:text-3xl font-bold text-slate-900 tracking-wide truncate">
+                  ${highlightedWord}
+                </div>
+                <div dir="ltr" class="text-xs font-outfit text-slate-400 font-medium mt-0.5">${ex.ipa}</div>
+                <div class="text-sm font-bold text-slate-600 mt-1">${ex.ar}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      examplesGrid.querySelectorAll('.example-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const word = card.dataset.word;
+          showToast(`نطق كلمة: ${word}`);
+          speakText(word, 0.85);
+        });
+      });
+
+      // Pronunciation Guide
+      guideLetterTitle.textContent = `${item.upper}${item.lower}`;
+      guideIpaBadge.textContent = item.ipa;
+      guidePlacement.textContent = item.placement;
+      guideRules.textContent = item.rules;
+      guideTip.textContent = `نصيحة سريعة: ${item.tip}`;
+
+      // Play handwriting animation
+      startHandwritingAnimation(item);
+
+      if (autoSpeak) {
+        speakText(item.upper, 0.85);
+      }
+    }
+
+    // Build and animate handwriting SVG strokes with hand cursor
+    function startHandwritingAnimation(item) {
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+
+      ghostGroup.innerHTML = '';
+      strokeGroup.innerHTML = '';
+      penCursor.setAttribute('opacity', '0');
+
+      const strokesToDraw = [];
+      if (drawMode === 'both' || drawMode === 'upper') {
+        const upPaths = STROKE_PATHS[item.upper] || [];
+        upPaths.forEach(d => strokesToDraw.push({ d, color: '#4f46e5', translateX: drawMode === 'upper' ? 105 : 0 }));
+      }
+      if (drawMode === 'both' || drawMode === 'lower') {
+        const lowPaths = STROKE_PATHS[item.lower] || [];
+        lowPaths.forEach(d => strokesToDraw.push({ d, color: '#8b5cf6', translateX: drawMode === 'lower' ? -115 : 0 }));
+      }
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const pathEntries = [];
+
+      // Create ghost guide paths and animated ink paths
+      strokesToDraw.forEach(stroke => {
+        const ghost = document.createElementNS(svgNS, 'path');
+        ghost.setAttribute('d', stroke.d);
+        ghost.setAttribute('stroke', '#e2e8f0');
+        ghost.setAttribute('stroke-width', '18');
+        ghost.setAttribute('class', 'trace-stroke');
+        if (stroke.translateX) {
+          ghost.setAttribute('transform', `translate(${stroke.translateX}, 0)`);
+        }
+        ghostGroup.appendChild(ghost);
+
+        const ink = document.createElementNS(svgNS, 'path');
+        ink.setAttribute('d', stroke.d);
+        ink.setAttribute('stroke', stroke.color);
+        ink.setAttribute('stroke-width', '14');
+        ink.setAttribute('class', 'trace-stroke');
+        if (stroke.translateX) {
+          ink.setAttribute('transform', `translate(${stroke.translateX}, 0)`);
+        }
+        strokeGroup.appendChild(ink);
+
+        const totalLength = ink.getTotalLength();
+        ink.style.strokeDasharray = totalLength;
+        ink.style.strokeDashoffset = totalLength;
+        pathEntries.push({ ink, totalLength, translateX: stroke.translateX });
+      });
+
+      if (pathEntries.length === 0) return;
+
+      let strokeIdx = 0;
+      let startTime = null;
+      animStatusText.textContent = 'جاري كتابة الحرف...';
+      penCursor.setAttribute('opacity', '1');
+
+      function animateStep(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const entry = pathEntries[strokeIdx];
+        // Duration scales with path length and selected speed
+        const duration = Math.max(420, (entry.totalLength * 5.2) / animSpeed);
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // Reveal stroke progressively
+        const drawLen = entry.totalLength * progress;
+        entry.ink.style.strokeDashoffset = entry.totalLength - drawLen;
+
+        // Move hand/pen icon along the stroke path
+        const pt = entry.ink.getPointAtLength(drawLen);
+        penCursor.setAttribute('transform', `translate(${pt.x + entry.translateX}, ${pt.y})`);
+
+        if (progress < 1) {
+          animFrameId = requestAnimationFrame(animateStep);
+        } else {
+          strokeIdx++;
+          if (strokeIdx < pathEntries.length) {
+            startTime = null;
+            setTimeout(() => {
+              animFrameId = requestAnimationFrame(animateStep);
+            }, 180 / animSpeed);
+          } else {
+            animStatusText.textContent = 'اكتملت الكتابة ✓';
+            setTimeout(() => {
+              penCursor.setAttribute('opacity', '0');
+            }, 400);
+          }
+        }
+      }
+
+      animFrameId = requestAnimationFrame(animateStep);
+    }
+
+    // Auto-Play cycle through A-Z
+    function runAutoPlayStep() {
+      if (!isAutoPlaying) return;
+      const item = ALPHABET_DATA[currentIndex];
+      selectLetter(currentIndex, false);
+
+      // Speak letter then its 3 example words, then advance to next letter
+      const sequenceText = `${item.upper}. ${item.examples.start.word}. ${item.examples.middle.word}. ${item.examples.end.word}.`;
+      speakText(sequenceText, 0.85, () => {
+        if (!isAutoPlaying) return;
+        autoPlayTimer = setTimeout(() => {
+          if (!isAutoPlaying) return;
+          if (currentIndex < ALPHABET_DATA.length - 1) {
+            currentIndex++;
+          } else {
+            currentIndex = 0;
+          }
+          runAutoPlayStep();
+        }, 1200);
+      });
+    }
+
+    function startAutoPlay() {
+      isAutoPlaying = true;
+      autoPlayBtn.classList.remove('from-emerald-500', 'to-teal-500', 'hover:from-emerald-600', 'hover:to-teal-600');
+      autoPlayBtn.classList.add('from-rose-500', 'to-orange-500', 'hover:from-rose-600', 'hover:to-orange-600', 'playing-ring');
+      autoPlayIcon.textContent = '⏸';
+      autoPlayText.textContent = 'إيقاف التشغيل التلقائي';
+      autoPlayStatus.textContent = 'التشغيل التلقائي نشط ●';
+      autoPlayStatus.className = 'font-bold text-emerald-600';
+      showToast('تم بدء التشغيل التلقائي للحروف A–Z');
+      runAutoPlayStep();
+    }
+
+    function stopAutoPlay() {
+      if (!isAutoPlaying) return;
+      isAutoPlaying = false;
+      clearTimeout(autoPlayTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      autoPlayBtn.classList.add('from-emerald-500', 'to-teal-500', 'hover:from-emerald-600', 'hover:to-teal-600');
+      autoPlayBtn.classList.remove('from-rose-500', 'to-orange-500', 'hover:from-rose-600', 'hover:to-orange-600', 'playing-ring');
+      autoPlayIcon.textContent = '▶';
+      autoPlayText.textContent = 'تشغيل تلقائي (A–Z)';
+      autoPlayStatus.textContent = 'الوضع اليدوي';
+      autoPlayStatus.className = 'font-semibold text-slate-400';
+    }
+
+    // Event Listeners
+    autoPlayBtn.addEventListener('click', () => {
+      if (isAutoPlaying) stopAutoPlay();
+      else startAutoPlay();
+    });
+
+    document.getElementById('prevLetterBtn').addEventListener('click', () => {
+      stopAutoPlay();
+      selectLetter(currentIndex - 1, true);
+    });
+
+    document.getElementById('nextLetterBtn').addEventListener('click', () => {
+      stopAutoPlay();
+      selectLetter(currentIndex + 1, true);
+    });
+
+    document.getElementById('speakLetterBtn').addEventListener('click', () => {
+      const item = ALPHABET_DATA[currentIndex];
+      showToast(`نطق الحرف: ${item.upper}`);
+      speakText(item.upper, 0.8);
+    });
+
+    document.getElementById('speakAllExamplesBtn').addEventListener('click', () => {
+      const item = ALPHABET_DATA[currentIndex];
+      const text = `${item.examples.start.word}. ${item.examples.middle.word}. ${item.examples.end.word}.`;
+      showToast(`نطق أمثلة الحرف ${item.upper}`);
+      speakText(text, 0.85);
+    });
+
+    document.getElementById('replayAnimBtn').addEventListener('click', () => {
+      startHandwritingAnimation(ALPHABET_DATA[currentIndex]);
+    });
+
+    document.getElementById('speedToggleBtn').addEventListener('click', () => {
+      if (animSpeed === 1) {
+        animSpeed = 1.6;
+        speedLabel.textContent = 'السرعة: سريعة (1.6x)';
+      } else if (animSpeed === 1.6) {
+        animSpeed = 0.6;
+        speedLabel.textContent = 'السرعة: بطيئة (0.6x)';
+      } else {
+        animSpeed = 1;
+        speedLabel.textContent = 'السرعة: عادية (1x)';
+      }
+      startHandwritingAnimation(ALPHABET_DATA[currentIndex]);
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        drawMode = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.className = 'mode-btn px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 transition';
+        });
+        btn.className = 'mode-btn px-3 py-1.5 rounded-xl bg-white text-indigo-700 shadow-sm transition';
+        startHandwritingAnimation(ALPHABET_DATA[currentIndex]);
+      });
+    });
+
+    // Keyboard navigation support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        stopAutoPlay();
+        selectLetter(currentIndex + 1, false);
+      } else if (e.key === 'ArrowLeft') {
+        stopAutoPlay();
+        selectLetter(currentIndex - 1, false);
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        if (isAutoPlaying) stopAutoPlay();
+        else startAutoPlay();
+      }
+    });
+
+    // Initialize app on load
+    window.addEventListener('load', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+      selectLetter(0, false);
+    });
+  </script>
+</body>
+</html>
+```
