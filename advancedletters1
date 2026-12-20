@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Letters Interactive Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@400;600;700;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#0f0c29;
+    --bg2:#302b63;
+    --bg3:#24243e;
+    --accent:#ffd54f;
+    --accent2:#ff6b6b;
+    --accent3:#4ecdc4;
+    --accent4:#a78bfa;
+    --glass:rgba(255,255,255,0.08);
+    --glass-border:rgba(255,255,255,0.18);
+    --text:#f1f5ff;
+    --muted:#b8c4e0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Cairo','Poppins',sans-serif;
+    background:radial-gradient(circle at 20% 20%, #3a2f7a 0%, transparent 50%),
+               radial-gradient(circle at 80% 80%, #1e4a6e 0%, transparent 55%),
+               linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+    background-attachment:fixed;
+    color:var(--text);
+    padding:20px;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background-image:radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.4), transparent),
+                     radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,.5), transparent),
+                     radial-gradient(1.5px 1.5px at 80% 20%, rgba(255,255,255,.3), transparent),
+                     radial-gradient(1px 1px at 40% 90%, rgba(255,255,255,.4), transparent),
+                     radial-gradient(2px 2px at 90% 60%, rgba(255,255,255,.3), transparent);
+    background-size:200px 200px,300px 300px,250px 250px,180px 180px,220px 220px;
+    animation:stars 60s linear infinite;
+    pointer-events:none;
+    z-index:0;
+    opacity:.6;
+  }
+  @keyframes stars{
+    from{background-position:0 0,0 0,0 0,0 0,0 0}
+    to{background-position:200px 200px,300px 300px,250px 250px,180px 180px,220px 220px}
+  }
+  .container{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+
+  /* ===== Header ===== */
+  header{
+    text-align:center;
+    margin-bottom:22px;
+    position:relative;
+  }
+  h1{
+    font-family:'Poppins',sans-serif;
+    font-weight:800;
+    font-size:clamp(1.6rem,4vw,2.4rem);
+    background:linear-gradient(135deg,#ffd54f,#ff6b6b,#4ecdc4,#a78bfa);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 4px 30px rgba(255,213,79,.2);
+    margin-bottom:6px;
+    letter-spacing:-.5px;
+  }
+  .subtitle{
+    font-size:.95rem;
+    color:var(--muted);
+    font-weight:500;
+  }
+
+  /* ===== Control Panel ===== */
+  .control-panel{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:18px;
+    padding:14px 18px;
+    margin-bottom:20px;
+    backdrop-filter:blur(14px);
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 8px 32px rgba(0,0,0,.3);
+  }
+  .voice-selector{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:rgba(0,0,0,.2);
+    padding:6px;
+    border-radius:14px;
+  }
+  .voice-btn{
+    border:none;
+    background:transparent;
+    color:var(--text);
+    padding:8px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-family:inherit;
+    font-weight:700;
+    font-size:.9rem;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    transition:all .25s;
+    position:relative;
+  }
+  .voice-btn.active{
+    background:linear-gradient(135deg,#ff6b6b,#a78bfa);
+    box-shadow:0 4px 15px rgba(255,107,107,.4);
+  }
+  .voice-btn .avatar{
+    width:26px;height:26px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;
+    background:rgba(255,255,255,.15);
+  }
+  .voice-btn.active .avatar{background:rgba(255,255,255,.3)}
+  .voice-label{font-size:.75rem;color:var(--muted);margin-right:auto;font-weight:600}
+
+  .speed-control{
+    display:flex;align-items:center;gap:10px;
+    font-size:.85rem;color:var(--muted);font-weight:600;
+  }
+  .speed-control input[type=range]{
+    accent-color:var(--accent);
+    width:120px;
+    cursor:pointer;
+  }
+  .speed-val{color:var(--accent);font-family:'Poppins',sans-serif;font-weight:700;min-width:36px;text-align:center}
+
+  .icon-btn{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    color:var(--text);
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    font-family:inherit;
+    font-weight:700;
+    font-size:.85rem;
+    display:flex;align-items:center;gap:6px;
+    transition:all .25s;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+  .icon-btn:active{transform:scale(.96)}
+  .icon-btn.on{background:linear-gradient(135deg,#4ecdc4,#2a9d8f);color:#fff}
+
+  /* ===== Letter Board ===== */
+  .board-wrap{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:22px;
+    padding:18px;
+    margin-bottom:20px;
+    backdrop-filter:blur(14px);
+    box-shadow:0 8px 32px rgba(0,0,0,.3);
+  }
+  .board{
+    direction:ltr;
+    display:grid;
+    grid-template-columns:repeat(13,1fr);
+    gap:10px;
+  }
+  @media (max-width:900px){.board{grid-template-columns:repeat(7,1fr)}}
+  @media (max-width:560px){.board{grid-template-columns:repeat(5,1fr);gap:8px}}
+
+  .letter{
+    position:relative;
+    background:linear-gradient(145deg,#ffffff,#e8eefc);
+    color:#1e3c72;
+    border-radius:16px;
+    padding:14px 4px 10px;
+    text-align:center;
+    cursor:pointer;
+    transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+    box-shadow:0 6px 14px rgba(0,0,0,.25), inset 0 -3px 0 rgba(0,0,0,.08);
+    user-select:none;
+    overflow:hidden;
+    aspect-ratio:1/1.15;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .letter::before{
+    content:'';
+    position:absolute;inset:0;
+    background:radial-gradient(circle at 50% 0%, rgba(255,213,79,.25), transparent 60%);
+    opacity:0;transition:opacity .3s;
+  }
+  .letter:hover{
+    transform:translateY(-6px) scale(1.06);
+    box-shadow:0 14px 26px rgba(0,0,0,.4), inset 0 -3px 0 rgba(0,0,0,.08);
+  }
+  .letter:hover::before{opacity:1}
+  .letter:active{transform:scale(.95)}
+  .letter .char{
+    font-family:'Fredoka','Poppins',sans-serif;
+    font-size:clamp(1.4rem,2.6vw,2.1rem);
+    font-weight:700;
+    line-height:1;
+    display:block;
+    color:#1e3c72;
+    transition:color .2s;
+  }
+  .letter .name{
+    font-size:.72rem;
+    color:#546;
+    margin-top:5px;
+    display:block;
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+  }
+  .letter .phonetic{
+    font-family:'Poppins',sans-serif;
+    font-size:.6rem;
+    color:#7a8;
+    letter-spacing:.5px;
+    margin-top:2px;
+  }
+  .letter.playing{
+    background:linear-gradient(145deg,#ffd54f,#ffb300);
+    animation:pulse .7s ease;
+  }
+  .letter.playing .char{color:#1e3c72}
+  @keyframes pulse{
+    0%{transform:scale(1);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+    50%{transform:scale(1.15) rotate(-2deg);box-shadow:0 0 30px rgba(255,213,79,.8)}
+    100%{transform:scale(1);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+  }
+  .letter.learned{
+    background:linear-gradient(145deg,#4ecdc4,#2a9d8f);
+    color:#fff;
+  }
+  .letter.learned .char{color:#fff}
+  .letter.learned .name{color:#e0f7f5}
+  .letter .badge{
+    position:absolute;
+    top:4px;left:4px;
+    width:16px;height:16px;
+    background:#4ecdc4;
+    color:#fff;
+    border-radius:50%;
+    font-size:10px;
+    display:none;
+    align-items:center;justify-content:center;
+    font-weight:700;
+    box-shadow:0 2px 6px rgba(0,0,0,.3);
+  }
+  .letter.learned .badge{display:flex}
+
+  /* ===== Progress Bar ===== */
+  .progress-wrap{
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:12px;
+    font-size:.85rem;color:var(--muted);font-weight:700;
+  }
+  .progress-bar{
+    flex:1;
+    height:10px;
+    background:rgba(255,255,255,.1);
+    border-radius:10px;
+    overflow:hidden;
+    position:relative;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#4ecdc4,#a78bfa,#ff6b6b);
+    border-radius:10px;
+    transition:width .5s cubic-bezier(.34,1.56,.64,1);
+    box-shadow:0 0 12px rgba(167,139,250,.6);
+  }
+  .progress-text{color:var(--accent);font-family:'Poppins',sans-serif;min-width:60px;text-align:center}
+
+  /* ===== Rules Section ===== */
+  .section-title{
+    font-family:'Poppins',sans-serif;
+    font-weight:800;
+    font-size:1.3rem;
+    color:var(--accent);
+    margin:26px 0 14px;
+    display:flex;align-items:center;gap:10px;
+    text-shadow:0 2px 12px rgba(255,213,79,.3);
+  }
+  .section-title::after{
+    content:'';flex:1;height:2px;
+    background:linear-gradient(90deg,var(--accent),transparent);
+    border-radius:2px;
+  }
+  .search-box{
+    width:100%;
+    padding:12px 16px;
+    border-radius:14px;
+    border:1px solid var(--glass-border);
+    background:var(--glass);
+    color:var(--text);
+    font-family:inherit;
+    font-size:.95rem;
+    margin-bottom:14px;
+    outline:none;
+    transition:all .25s;
+    backdrop-filter:blur(10px);
+  }
+  .search-box:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(255,213,79,.2);
+  }
+  .search-box::placeholder{color:var(--muted)}
+
+  .rules{
+    display:grid;
+    gap:14px;
+  }
+  .rule-card{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:16px;
+    padding:16px 20px;
+    backdrop-filter:blur(14px);
+    transition:transform .25s, box-shadow .25s, border-color .25s;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+  }
+  .rule-card::before{
+    content:'';
+    position:absolute;
+    top:0;right:0;
+    width:4px;height:100%;
+    background:linear-gradient(180deg,#ffd54f,#ff6b6b,#a78bfa);
+    opacity:0;transition:opacity .3s;
+  }
+  .rule-card:hover{
+    transform:translateX(-4px);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    border-color:rgba(255,213,79,.4);
+  }
+  .rule-card:hover::before{opacity:1}
+  .rule-card h3{
+    font-family:'Cairo',sans-serif;
+    font-size:1.05rem;
+    color:var(--accent);
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .rule-card h3 .num{
+    background:linear-gradient(135deg,#ff6b6b,#a78bfa);
+    color:#fff;
+    width:26px;height:26px;
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Poppins',sans-serif;
+    font-size:.85rem;
+    font-weight:800;
+    flex-shrink:0;
+  }
+  .rule-card p{
+    font-size:.92rem;
+    line-height:1.85;
+    color:#e0e8ff;
+    margin-bottom:10px;
+  }
+  .examples{
+    display:flex;flex-wrap:wrap;gap:8px;
+  }
+  .example{
+    background:linear-gradient(135deg, rgba(255,213,79,.15), rgba(255,107,107,.1));
+    border:1px solid rgba(255,213,79,.35);
+    border-radius:22px;
+    padding:7px 14px;
+    font-size:.88rem;
+    cursor:pointer;
+    transition:all .25s;
+    color:#fff;
+    display:flex;align-items:center;gap:8px;
+    font-family:'Poppins',sans-serif;
+    font-weight:600;
+  }
+  .example .flag{
+    width:18px;height:18px;
+    background:linear-gradient(135deg,#012169,#C8102E);
+    border-radius:4px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:10px;
+    flex-shrink:0;
+  }
+  .example .ar{
+    color:var(--accent);
+    font-size:.8rem;
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+  }
+  .example:hover{
+    background:linear-gradient(135deg, rgba(255,213,79,.35), rgba(255,107,107,.25));
+    transform:translateY(-2px) scale(1.04);
+    box-shadow:0 6px 16px rgba(255,213,79,.3);
+  }
+  .example:active{transform:scale(.96)}
+  .example.playing{
+    background:linear-gradient(135deg,#ffd54f,#ffb300);
+    color:#1e3c72;
+    animation:shine .6s ease;
+  }
+  .example.playing .ar{color:#1e3c72}
+  @keyframes shine{
+    0%,100%{box-shadow:0 0 0 rgba(255,213,79,0)}
+    50%{box-shadow:0 0 20px rgba(255,213,79,.9)}
+  }
+
+  /* ===== Toast ===== */
+  .toast{
+    position:fixed;
+    bottom:24px;left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:linear-gradient(135deg,#4ecdc4,#2a9d8f);
+    color:#fff;
+    padding:12px 24px;
+    border-radius:14px;
+    font-weight:700;
+    font-size:.9rem;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+    opacity:0;
+    transition:all .35s cubic-bezier(.34,1.56,.64,1);
+    z-index:1000;
+    pointer-events:none;
+  }
+  .toast.show{
+    transform:translateX(-50%) translateY(0);
+    opacity:1;
+  }
+
+  /* ===== Footer ===== */
+  footer{
+    text-align:center;
+    padding:20px 0;
+    font-size:.85rem;
+    color:var(--muted);
+    font-weight:500;
+  }
+
+  /* ===== Hidden ===== */
+  .hidden{display:none !important}
+
+  /* ===== Scrollbar ===== */
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:rgba(255,255,255,.05)}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffd54f,#a78bfa);border-radius:10px}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🔤 English Letters Interactive Board</h1>
+    <p class="subtitle">✨ لوحة الأحرف الإنكليزية التفاعلية — تعلّم النطق الصحيح بلهجة بريطانية 🇬🇧</p>
+  </header>
+
+  <!-- Control Panel -->
+  <div class="control-panel">
+    <div class="voice-selector">
+      <span class="voice-label">الصوت:</span>
+      <button class="voice-btn active" data-voice="female">
+        <span class="avatar">👩</span> أنثى
+      </button>
+      <button class="voice-btn" data-voice="male">
+        <span class="avatar">👨</span> ذكر
+      </button>
+    </div>
+
+    <div class="speed-control">
+      <span>السرعة:</span>
+      <input type="range" id="speed" min="0.5" max="1.3" step="0.05" value="0.9">
+      <span class="speed-val" id="speedVal">0.9x</span>
+    </div>
+
+    <button class="icon-btn" id="autoPlayBtn" title="نطق كل الحروف تلقائياً">
+      ▶️ تشغيل تلقائي
+    </button>
+
+    <button class="icon-btn" id="resetBtn" title="إعادة تعيين التقدم">
+      🔄 إعادة تعيين
+    </button>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-wrap">
+    <span>التقدم:</span>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-text" id="progressText">0 / 26</span>
+  </div>
+
+  <!-- Letter Board -->
+  <div class="board-wrap">
+    <div class="board" id="board"></div>
+  </div>
+
+  <!-- Rules -->
+  <h2 class="section-title">📚 قواعد لفظ الحروف</h2>
+  <input type="text" class="search-box" id="searchBox" placeholder="🔍 ابحث في القواعد أو الأمثلة...">
+
+  <div class="rules" id="rules"></div>
+
+  <footer>
+    <p>💡 اضغط على أي حرف أو مثال لسماع النطق — يعمل مع Chrome / Edge</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   بيانات الأحرف
+   ============================================================ */
+const letters = [
+  {char:'A', name:'إيه', sound:'A', phonetic:'/eɪ/'},
+  {char:'B', name:'بي',  sound:'B', phonetic:'/biː/'},
+  {char:'C', name:'سي',  sound:'C', phonetic:'/siː/'},
+  {char:'D', name:'دي',  sound:'D', phonetic:'/diː/'},
+  {char:'E', name:'إي',  sound:'E', phonetic:'/iː/'},
+  {char:'F', name:'إف',  sound:'F', phonetic:'/ef/'},
+  {char:'G', name:'جي',  sound:'G', phonetic:'/dʒiː/'},
+  {char:'H', name:'إتش', sound:'H', phonetic:'/eɪtʃ/'},
+  {char:'I', name:'آي',  sound:'I', phonetic:'/aɪ/'},
+  {char:'J', name:'جيه', sound:'J', phonetic:'/dʒeɪ/'},
+  {char:'K', name:'كيه', sound:'K', phonetic:'/keɪ/'},
+  {char:'L', name:'إل',  sound:'L', phonetic:'/el/'},
+  {char:'M', name:'إم',  sound:'M', phonetic:'/em/'},
+  {char:'N', name:'إن',  sound:'N', phonetic:'/en/'},
+  {char:'O', name:'أو',  sound:'O', phonetic:'/oʊ/'},
+  {char:'P', name:'بي',  sound:'P', phonetic:'/piː/'},
+  {char:'Q', name:'كيو', sound:'Q', phonetic:'/kjuː/'},
+  {char:'R', name:'آر',  sound:'R', phonetic:'/ɑːr/'},
+  {char:'S', name:'إس',  sound:'S', phonetic:'/es/'},
+  {char:'T', name:'تي',  sound:'T', phonetic:'/tiː/'},
+  {char:'U', name:'يو',  sound:'U', phonetic:'/juː/'},
+  {char:'V', name:'في',  sound:'V', phonetic:'/viː/'},
+  {char:'W', name:'دبليو',sound:'W', phonetic:'/ˈdʌbəljuː/'},
+  {char:'X', name:'إكس', sound:'X', phonetic:'/eks/'},
+  {char:'Y', name:'واي', sound:'Y', phonetic:'/waɪ/'},
+  {char:'Z', name:'زد',  sound:'Z', phonetic:'/zed/'}
+];
+
+/* ============================================================
+   قواعد اللفظ
+   ============================================================ */
+const rulesData = [
+  {title:'حرف C — النطق (س) أو (ك)', text:'يُنطق C مثل (س) عندما يسبق e أو i أو y، ويُنطق (ك) في غير ذلك.', examples:[{word:'City',ar:'سيتي (مدينة)'},{word:'Cat',ar:'كات (قطة)'}]},
+  {title:'حرف G — النطق (ج) أو (غ)', text:'يُنطق G مثل (ج) عندما يسبق e أو i أو y، ويُنطق (غ) في غير ذلك.', examples:[{word:'Giraffe',ar:'جيراف (زرافة)'},{word:'Go',ar:'غو (اذهب)'}]},
+  {title:'حرف Y — صامت أو علة', text:'يُنطق Y مثل (ي) في بداية الكلمة، ومثل (آي) أو (إي) في نهاية الكلمة.', examples:[{word:'Yes',ar:'يس (نعم)'},{word:'Happy',ar:'هابي (سعيد)'}]},
+  {title:'حرف W — الصامت', text:'يُنطق W مثل (و)، لكنه صامت عندما يسبق حرف R في بعض الكلمات.', examples:[{word:'Water',ar:'واتر (ماء)'},{word:'Write',ar:'رايت (اكتب)'}]},
+  {title:'حرف H — الصامت', text:'يُنطق H مثل (ه)، لكنه صامت في كلمات مثل hour و honest.', examples:[{word:'Hello',ar:'هيلو (مرحباً)'},{word:'Hour',ar:'آور (ساعة)'}]},
+  {title:'حرف K — الصامت', text:'يُنطق K مثل (ك)، لكنه صامت عندما يسبق حرف N في بداية الكلمة.', examples:[{word:'Key',ar:'كي (مفتاح)'},{word:'Know',ar:'نو (يعرف)'}]},
+  {title:'حرف L — الصامت', text:'يُنطق L مثل (ل)، لكنه صامت في كلمات مثل walk و talk.', examples:[{word:'Love',ar:'لاف (حب)'},{word:'Walk',ar:'ووك (يمشي)'}]},
+  {title:'حرف B — الصامت', text:'يُنطق B مثل (ب)، لكنه صامت عندما يأتي بعد M في نهاية الكلمة.', examples:[{word:'Book',ar:'بوك (كتاب)'},{word:'Comb',ar:'كوم (مشط)'}]},
+  {title:'حرف T — الصامت', text:'يُنطق T مثل (ت)، لكنه صامت في كلمات مثل listen و castle.', examples:[{word:'Table',ar:'تيبل (طاولة)'},{word:'Listen',ar:'ليسن (يستمع)'}]},
+  {title:'حرف N — الصامت', text:'يُنطق N مثل (ن)، لكنه صامت بعد M في نهاية الكلمة.', examples:[{word:'Name',ar:'نيم (اسم)'},{word:'Autumn',ar:'أوتَم (خريف)'}]},
+  {title:'حرف P — الصامت', text:'يُنطق P مثل (ب) المهموسة، لكنه صامت في بداية كلمات مثل psychology.', examples:[{word:'Pen',ar:'بن (قلم)'},{word:'Psychology',ar:'سايكولوجي (علم النفس)'}]},
+  {title:'حرف S — النطق (س) أو (ز)', text:'يُنطق S مثل (س) عادةً، ومثل (ز) عندما يكون بين حرفين علة.', examples:[{word:'Sun',ar:'صن (شمس)'},{word:'Rose',ar:'روز (وردة)'}]},
+  {title:'حرف D — الصامت', text:'يُنطق D مثل (د)، لكنه صامت في كلمات مثل Wednesday و handsome.', examples:[{word:'Dog',ar:'دوغ (كلب)'},{word:'Wednesday',ar:'وينزدي (الأربعاء)'}]},
+  {title:'حرف R — النطق البريطاني', text:'يُنطق R مثل (ر) مرققة، وفي اللهجة البريطانية لا يُنطق في نهاية الكلمة.', examples:[{word:'Red',ar:'ريد (أحمر)'},{word:'Car',ar:'كا (سيارة)'}]},
+  {title:'حرف O — النطق (أو) أو (آ)', text:'يُنطق O مثل (أو) في الكلمات المفتوحة، ومثل (آ) في بعض الكلمات.', examples:[{word:'Go',ar:'غو (اذهب)'},{word:'Hot',ar:'هات (حار)'}]},
+  {title:'حرف U — النطق (يو) أو (أ)', text:'يُنطق U مثل (يو) في بداية الكلمة، ومثل (أ) في بعض الكلمات.', examples:[{word:'Umbrella',ar:'أمبريلا (مظلة)'},{word:'Cup',ar:'كاب (كوب)'}]},
+  {title:'حرف A — النطق (إيه) أو (آ)', text:'يُنطق A مثل (إيه) في الكلمات المفتوحة، ومثل (آ) في الكلمات المغلقة.', examples:[{word:'Name',ar:'نيم (اسم)'},{word:'Cat',ar:'كات (قطة)'}]},
+  {title:'حرف E — النطق (إي) أو (إ)', text:'يُنطق E مثل (إي) في الكلمات المفتوحة، ومثل (إ) في الكلمات المغلقة.', examples:[{word:'See',ar:'سي (يرى)'},{word:'Bed',ar:'بد (سرير)'}]},
+  {title:'حرف I — النطق (آي) أو (إ)', text:'يُنطق I مثل (آي) في الكلمات المفتوحة، ومثل (إ) في الكلمات المغلقة.', examples:[{word:'Time',ar:'تايم (وقت)'},{word:'Sit',ar:'سِت (يجلس)'}]},
+  {title:'تركيبة TH — النطق (ث) أو (ذ)', text:'تُنطق TH مثل (ث) في think، ومثل (ذ) في this.', examples:[{word:'Think',ar:'ثينك (يفكر)'},{word:'This',ar:'ذيس (هذا)'}]},
+  {title:'تركيبة SH — النطق (ش)', text:'تُنطق SH مثل (ش) في جميع الكلمات.', examples:[{word:'Ship',ar:'شيب (سفينة)'},{word:'She',ar:'شي (هي)'}]},
+  {title:'تركيبة CH — النطق (تش)', text:'تُنطق CH مثل (تش) في معظم الكلمات.', examples:[{word:'Chair',ar:'تشير (كرسي)'},{word:'Cheese',ar:'تشيز (جبن)'}]},
+  {title:'تركيبة PH — النطق (ف)', text:'تُنطق PH مثل (ف) في الكلمات اليونانية الأصل.', examples:[{word:'Phone',ar:'فون (هاتف)'},{word:'Photo',ar:'فوتو (صورة)'}]},
+  {title:'تركيبة GH — الصامتة', text:'تُنطق GH صامتة (غير منطوقة) في معظم الكلمات.', examples:[{word:'Night',ar:'نايت (ليل)'},{word:'Light',ar:'لايت (ضوء)'}]},
+  {title:'تركيبة OO — النطق (وو) أو (أُ)', text:'تُنطق OO مثل (وو) في moon، ومثل (أُ) في book.', examples:[{word:'Moon',ar:'مون (قمر)'},{word:'Book',ar:'بوك (كتاب)'}]},
+  {title:'تركيبة EA — النطق (إي) أو (إ)', text:'تُنطق EA مثل (إي) في sea، ومثل (إ) في bread.', examples:[{word:'Sea',ar:'سي (بحر)'},{word:'Bread',ar:'برد (خبز)'}]}
+];
+
+/* ============================================================
+   الحالة العامة
+   ============================================================ */
+const state = {
+  voice:'female',
+  speed:0.9,
+  learned:new Set(),
+  isPlaying:false,
+  currentUtterance:null
+};
+
+/* ============================================================
+   عناصر DOM
+   ============================================================ */
+const board = document.getElementById('board');
+const rulesContainer = document.getElementById('rules');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+const searchBox = document.getElementById('searchBox');
+const speedInput = document.getElementById('speed');
+const speedVal = document.getElementById('speedVal');
+const autoPlayBtn = document.getElementById('autoPlayBtn');
+const resetBtn = document.getElementById('resetBtn');
+const toast = document.getElementById('toast');
+
+/* ============================================================
+   Toast
+   ============================================================ */
+let toastTimer;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toast.classList.remove('show'),2000);
+}
+
+/* ============================================================
+   اختيار الصوت (أنثى / ذكر) باللهجة البريطانية
+   ============================================================ */
+let voices = [];
+function loadVoices(){
+  voices = window.speechSynthesis.getVoices();
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function pickBritishVoice(){
+  const lang = 'en-GB';
+  const isFemale = state.voice === 'female';
+  const femaleKeywords = ['female','woman','samantha','kate','serena','victoria','libby','sonia','hazel'];
+  const maleKeywords   = ['male','man','daniel','george','oliver','arthur','ryan','tom'];
+
+  // 1) تفضيل الأصوات البريطانية
+  let candidates = voices.filter(v => v.lang === lang || v.lang.startsWith('en-GB'));
+  if(candidates.length === 0) candidates = voices.filter(v => v.lang.startsWith('en'));
+
+  // 2) تصفية حسب الجنس
+  const keywords = isFemale ? femaleKeywords : maleKeywords;
+  const gendered = candidates.filter(v => {
+    const n = v.name.toLowerCase();
+    return keywords.some(k => n.includes(k));
+  });
+
+  if(gendered.length > 0) return gendered[0];
+  if(candidates.length > 0) return candidates[0];
+  return null;
+}
+
+/* ============================================================
+   النطق
+   ============================================================ */
+function speak(text, onEnd){
+  if(!('speechSynthesis' in window)){
+    showToast('⚠️ المتصفح لا يدعم النطق الصوتي');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  const voice = pickBritishVoice();
+  if(voice) utter.voice = voice;
+  utter.lang = 'en-GB';
+  utter.rate = state.speed;
+  utter.pitch = state.voice === 'female' ? 1.15 : 0.85;
+  utter.onend = () => { if(onEnd) onEnd(); };
+  state.currentUtterance = utter;
+  window.speechSynthesis.speak(utter);
+}
+
+/* ============================================================
+   بناء لوحة الأحرف
+   ============================================================ */
+function buildBoard(){
+  board.innerHTML = '';
+  letters.forEach(letter => {
+    const div = document.createElement('div');
+    div.className = 'letter';
+    if(state.learned.has(letter.char)) div.classList.add('learned');
+    div.innerHTML = `
+      <span class="badge">✓</span>
+      <span class="char">${letter.char}</span>
+      <span class="name">${letter.name}</span>
+      <span class="phonetic">${letter.phonetic}</span>
+    `;
+    div.dataset.char = letter.char;
+    div.addEventListener('click', () => {
+      if(state.isPlaying) return;
+      speak(letter.sound);
+      animateLetter(div);
+      markLearned(letter.char);
+    });
+    board.appendChild(div);
+  });
+  updateProgress();
+}
+
+function animateLetter(el){
+  el.classList.add('playing');
+  setTimeout(()=>el.classList.remove('playing'),700);
+}
+
+function markLearned(char){
+  if(state.learned.has(char)) return;
+  state.learned.add(char);
+  const el = board.querySelector(`.letter[data-char="${char}"]`);
+  if(el) el.classList.add('learned');
+  updateProgress();
+  if(state.learned.size === 26){
+    showToast('🎉 أحسنت! أكملت جميع الأحرف الـ 26');
+  }
+}
+
+function updateProgress(){
+  const total = 26;
+  const done = state.learned.size;
+  const pct = (done/total)*100;
+  progressFill.style.width = pct + '%';
+  progressText.textContent = `${done} / ${total}`;
+}
+
+/* ============================================================
+   بناء قواعد اللفظ
+   ============================================================ */
+function buildRules(filter = ''){
+  const q = filter.trim().toLowerCase();
+  const filtered = rulesData.filter(r => {
+    if(!q) return true;
+    return r.title.toLowerCase().includes(q)
+        || r.text.toLowerCase().includes(q)
+        || r.examples.some(e => e.word.toLowerCase().includes(q) || e.ar.toLowerCase().includes(q));
+  });
+
+  rulesContainer.innerHTML = '';
+  if(filtered.length === 0){
+    rulesContainer.innerHTML = `<div class="rule-card" style="text-align:center;color:var(--muted)">لا توجد نتائج مطابقة 🔍</div>`;
+    return;
+  }
+
+  filtered.forEach((rule, idx) => {
+    const card = document.createElement('div');
+    card.className = 'rule-card';
+    card.innerHTML = `
+      <h3><span class="num">${idx+1}</span> ${rule.title}</h3>
+      <p>${rule.text}</p>
+      <div class="examples">
+        ${rule.examples.map(ex => `
+          <span class="example" data-word="${ex.word}">
+            <span class="flag">🇬🇧</span>
+            <span>${ex.word}</span>
+            <span class="ar">${ex.ar}</span>
+          </span>
+        `).join('')}
+      </div>
+    `;
+    rulesContainer.appendChild(card);
+  });
+
+  // ربط أحداث الأمثلة
+  rulesContainer.querySelectorAll('.example').forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      speak(el.dataset.word);
+      el.classList.add('playing');
+      setTimeout(()=>el.classList.remove('playing'),700);
+    });
+  });
+}
+
+/* ============================================================
+   أحداث عناصر التحكم
+   ============================================================ */
+// تبديل الصوت
+document.querySelectorAll('.voice-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.voice-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.voice = btn.dataset.voice;
+    // نطق تجريبي
+    speak(state.voice === 'female' ? 'Hello, I am your female teacher' : 'Hello, I am your male teacher');
+    showToast(state.voice === 'female' ? '👩 تم اختيار الصوت الأنثوي' : '👨 تم اختيار الصوت الذكري');
+  });
+});
+
+// السرعة
+speedInput.addEventListener('input', () => {
+  state.speed = parseFloat(speedInput.value);
+  speedVal.textContent = state.speed.toFixed(2).replace(/0$/,'') + 'x';
+});
+
+// البحث
+searchBox.addEventListener('input', () => buildRules(searchBox.value));
+
+// إعادة تعيين
+resetBtn.addEventListener('click', () => {
+  if(state.isPlaying) return;
+  state.learned.clear();
+  document.querySelectorAll('.letter').forEach(l => l.classList.remove('learned'));
+  updateProgress();
+  showToast('🔄 تم إعادة تعيين التقدم');
+});
+
+// تشغيل تلقائي
+autoPlayBtn.addEventListener('click', () => {
+  if(state.isPlaying){
+    window.speechSynthesis.cancel();
+    state.isPlaying = false;
+    autoPlayBtn.classList.remove('on');
+    autoPlayBtn.textContent = '▶️ تشغيل تلقائي';
+    showToast('⏹️ تم إيقاف التشغيل');
+    return;
+  }
+  state.isPlaying = true;
+  autoPlayBtn.classList.add('on');
+  autoPlayBtn.textContent = '⏹️ إيقاف';
+  showToast('▶️ جاري تشغيل جميع الأحرف...');
+
+  let i = 0;
+  const playNext = () => {
+    if(!state.isPlaying || i >= letters.length){
+      state.isPlaying = false;
+      autoPlayBtn.classList.remove('on');
+      autoPlayBtn.textContent = '▶️ تشغيل تلقائي';
+      if(i >= letters.length) showToast('✅ اكتمل التشغيل التلقائي');
+      return;
+    }
+    const letter = letters[i];
+    const el = board.querySelector(`.letter[data-char="${letter.char}"]`);
+    if(el){
+      animateLetter(el);
+      el.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    markLearned(letter.char);
+    speak(letter.sound, () => {
+      i++;
+      setTimeout(playNext, 300);
+    });
+  };
+  playNext();
+});
+
+// إيقاف الصوت عند مغادرة الصفحة
+window.addEventListener('beforeunload', () => window.speechSynthesis.cancel());
+
+// اختصار مسافة لإيقاف الصوت
+document.addEventListener('keydown', e => {
+  if(e.code === 'Space' && e.target === document.body){
+    e.preventDefault();
+    window.speechSynthesis.cancel();
+  }
+});
+
+/* ============================================================
+   التهيئة
+   ============================================================ */
+buildBoard();
+buildRules();
+
+// حفظ التقدم في localStorage
+const saved = localStorage.getItem('englishLettersProgress');
+if(saved){
+  try{
+    const arr = JSON.parse(saved);
+    arr.forEach(c => state.learned.add(c));
+    document.querySelectorAll('.letter').forEach(l => {
+      if(state.learned.has(l.dataset.char)) l.classList.add('learned');
+    });
+    updateProgress();
+  }catch(e){}
+}
+
+// حفظ عند كل تحديث
+const origMark = markLearned;
+setInterval(()=>{
+  localStorage.setItem('englishLettersProgress', JSON.stringify([...state.learned]));
+}, 1000);
+</script>
+</body>
+</html>
